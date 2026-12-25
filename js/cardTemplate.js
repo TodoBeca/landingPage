@@ -8,11 +8,11 @@ function obtenerDescripcionDificultad(dificultad) {
   if (!dificultad) return "No especificado";
 
   const niveles = {
-    1: { texto: "Muy baja", iconos: "🟢" },
-    2: { texto: "Baja", iconos: "🟢🟢" },
-    3: { texto: "Media", iconos: "🟡🟡🟡" },
-    4: { texto: "Alta", iconos: "🔴🔴🔴🔴" },
-    5: { texto: "Muy alta", iconos: "🔴🔴🔴🔴🔴" },
+    1: { texto: "Muy baja", iconos: nivelCompetencia(1) },
+    2: { texto: "Baja", iconos: nivelCompetencia(2) },
+    3: { texto: "Media", iconos: nivelCompetencia(3) },
+    4: { texto: "Alta", iconos: nivelCompetencia(4) },
+    5: { texto: "Muy alta", iconos: nivelCompetencia(5) },
   };
 
   return niveles[dificultad] || { texto: "No especificado", iconos: "" };
@@ -32,7 +32,7 @@ function renderCardDesktop(beca, ReqMeet) {
         <div class="card-content">
           ${portadaBeca(beca)}
           <div class="row justify-content-between align-items-end px-3">
-            <span class="cardBeca-badge">Deadline: ${
+            <span class="cardBeca-badge">Cierre: ${
               formatearFecha(beca.fechaFinAplicacion) || "No disponible"
             }</span>
             ${
@@ -63,12 +63,12 @@ function renderCardDesktop(beca, ReqMeet) {
           ${
             isLoggedIn
               ? ReqMeet === true
-                ? `<div><p class="cardBeca-badge-ok">Cumple con los requisitos</p></div>`
+                ? `<div><p class="requisito requisito-si"><i class="fa-solid fa-check"></i>Cumplís los requisitos</p></div>`
                 : ReqMeet === "Faltan Datos"
-                ? `<div><p class="cardBeca-badge-warning">Cargar perfil para determinar si cumplís con los requisitos</p></div>`
-                : `<div><p class="cardBeca-badge-danger">No cumple con los requisitos</p></div>`
+                ? `<div><p class="requisito requisito-falta"><i class="fa-solid fa-user-pen"></i>Completá tu perfil para saber si cumplís</p></div>`
+                : `<div><p class="requisito requisito-no"><i class="fa-solid fa-xmark"></i>No cumplís los requisitos</p></div>`
               : `<p class="card-info font-weight-light text-primary m-0">
-                  <a href="login.html">Para saber si cumplís con los requisitos, inicia sesión.</a>
+                  <a href="login.html">Iniciá sesión para saber si cumplís los requisitos.</a>
                  </p>`
           }
         </div>
@@ -93,7 +93,7 @@ function renderCardMobile(beca) {
     <p class="card-type text-secondary m-0">${
       beca.tipoBeca || "No especificado"
     }</p>
-    <p class="text-muted m-0" style="font-size: 0.85rem;">Deadline: ${
+    <p class="text-muted m-0" style="font-size: 0.85rem;">Cierre: ${
       formatearFecha(beca.fechaFinAplicacion) || "No disponible"
     }</p>
   </div>

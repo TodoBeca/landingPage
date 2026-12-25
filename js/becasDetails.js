@@ -80,7 +80,7 @@ async function fetchBecaDetails(becaId) {
     document.getElementById("beca-entidad").textContent = beca.entidadBecaria;
     document.getElementById(
       "beca-nivel-minimo"
-    ).textContent = `Titulo de ${beca.requisitos.nivelAcademicoMin}`;
+    ).textContent = `Título de ${beca.requisitos.nivelAcademicoMin}`;
     document.getElementById("beca-universidad-destino").textContent =
       beca.universidadDestino;
     document.getElementById("beca-tipo").textContent = beca.tipoBeca;
@@ -105,7 +105,7 @@ async function fetchBecaDetails(becaId) {
     //Requerimientos
     document.getElementById(
       "beca-nivel-minimo-req"
-    ).textContent = `Titulo de ${beca.requisitos.nivelAcademicoMin}`;
+    ).textContent = `Título de ${beca.requisitos.nivelAcademicoMin}`;
     document.getElementById("beca-edad-req").textContent = beca.requisitos
       .edadMax
       ? `${beca.requisitos.edadMax} años`
@@ -231,11 +231,11 @@ function obtenerDescripcionDificultad(dificultad) {
   }
 
   const niveles = [
-    { texto: "Muy baja", iconos: "🟢", clase: "difficulty-very-easy" },
-    { texto: "Baja", iconos: "🟢🟢", clase: "difficulty-easy" },
-    { texto: "Media", iconos: "🟡🟡🟡", clase: "difficulty-medium" },
-    { texto: "Alta", iconos: "🔴🔴🔴🔴", clase: "difficulty-hard" },
-    { texto: "Muy alta", iconos: "🔴🔴🔴🔴🔴", clase: "difficulty-very-hard" },
+    { texto: "Muy baja", iconos: nivelCompetencia(1), clase: "difficulty-very-easy" },
+    { texto: "Baja", iconos: nivelCompetencia(2), clase: "difficulty-easy" },
+    { texto: "Media", iconos: nivelCompetencia(3), clase: "difficulty-medium" },
+    { texto: "Alta", iconos: nivelCompetencia(4), clase: "difficulty-hard" },
+    { texto: "Muy alta", iconos: nivelCompetencia(5), clase: "difficulty-very-hard" },
   ];
 
   return niveles[dificultad - 1];

@@ -23,3 +23,8 @@ function portadaBeca(beca) {
   portada.querySelector(".portada-destino").textContent = destino;
   return portada.outerHTML;
 }
+
+// Nivel de competencia, de 1 a 5, en barritas
+function nivelCompetencia(nivel) {
+  return `<span class="nivel nivel-${nivel}" aria-hidden="true">${"<i></i>".repeat(5)}</span>`;
+}

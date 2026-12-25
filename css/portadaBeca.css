@@ -30,7 +30,6 @@
 .cardBeca::before, .cardBeca::after { content: none; }
 .cardBeca:hover { box-shadow: 0 10px 26px rgba(5, 15, 69, 0.16); transform: translateY(-3px); }
 .cardBeca .card-difficulty { white-space: nowrap; }
-.cardBeca .difficulty-icons { font-size: 9px; letter-spacing: 1px; vertical-align: 1px; }
 .cardBeca .difficulty-text { font-size: 13.5px; }
 /* Cada dato siempre a la misma altura: el nombre ocupa 4 renglones, tenga los que tenga */
 .cardBeca .card-country { height: 21px; margin: 8px 0 0; overflow: hidden; line-height: 21px; text-overflow: ellipsis; white-space: nowrap; }
@@ -38,3 +37,35 @@
 .cardBeca .card-type { height: 21px; margin-top: 8px !important; overflow: hidden; line-height: 21px; text-overflow: ellipsis; white-space: nowrap; }
 .cardBeca .card-difficulty { height: 21px; margin-top: 6px !important; line-height: 21px; }
 .cardBeca .card-back { margin-top: 6px; }
+
+/* Competencia en barritas */
+.nivel { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; margin-right: 6px; vertical-align: -2px; }
+.nivel i { width: 5px; border-radius: 2px; background: #dfe5ec; }
+.nivel i:nth-child(1) { height: 6px; }
+.nivel i:nth-child(2) { height: 8px; }
+.nivel i:nth-child(3) { height: 11px; }
+.nivel i:nth-child(4) { height: 13px; }
+.nivel i:nth-child(5) { height: 16px; }
+.nivel-1 i:nth-child(-n + 1), .nivel-2 i:nth-child(-n + 2) { background: #3aa899; }
+.nivel-3 i:nth-child(-n + 3) { background: #e3a92b; }
+.nivel-4 i:nth-child(-n + 4) { background: #e2763f; }
+.nivel-5 i { background: #cf4455; }
+
+/* Si la persona cumple o no los requisitos */
+.cardBeca p.requisito { display: inline-block; margin: 4px 0 0; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.requisito i { margin-right: 7px; }
+.cardBeca p.requisito-si { background: #e2f6ec; color: #17694a; }
+.cardBeca p.requisito-no { background: #fbeaec; color: #a03142; }
+.cardBeca p.requisito-falta { background: #fdf3dc; color: #7a5608; }
+
+/* Invitaciones a crear la cuenta */
+.leyenda-filtro { padding: 0 20px; font-size: 14px; font-weight: 400; text-transform: none; }
+.invitacion { padding: 24px 20px; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(5, 15, 69, 0.14); color: #56606e; line-height: 1.5; }
+.invitacion strong { display: block; margin-bottom: 6px; color: #050f45; font-size: 18px; }
+.invitacion span { display: block; margin-bottom: 16px; }
+.invitacion a { display: block; color: #050f45; font-weight: 600; }
+.invitacion .invitacion-boton { margin-bottom: 12px; padding: 11px 16px; border-radius: 24px; background: #050f45; color: #fff; }
+.invitacion .invitacion-boton:hover { background: #14226e; }
+.leyenda-fuera-de-foco, .leyenda-fuera-de-foco-resumen, .leyenda-mobile { width: max-content; max-width: 90%; font-weight: 500 !important; text-transform: none !important; }
+.invitacion-corta { margin: 0; padding: 12px 20px; border-radius: 24px; background: #fff; box-shadow: 0 6px 22px rgba(5, 15, 69, 0.14); color: #56606e !important; font-size: 15px; line-height: 1.5; text-align: center; }
+.invitacion-corta a { color: #050f45; font-weight: 700; text-decoration: underline; }
