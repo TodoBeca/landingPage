@@ -1,3 +1,8 @@
+// La sesión se guarda aparte de los datos de la persona
+function tokenSesion() {
+  return localStorage.getItem("token") || sessionStorage.getItem("token");
+}
+
 // Función global para actualizar el usuario en el servidor
 async function updateUser(updatedData) {
   const usuario =
@@ -15,7 +20,7 @@ async function updateUser(updatedData) {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${usuario.token}`,
+          Authorization: `Bearer ${tokenSesion()}`,
         },
         // El servidor pide el email para aceptar el cambio
         body: JSON.stringify({ ...updatedData, userEmail: usuario.email }),
@@ -52,7 +57,7 @@ async function obtenerUsuarioPorEmail(email) {
       )}&timestamp=${Date.now()}`,
       {
         method: "GET",
-        headers: { "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${tokenSesion()}` },
       }
     );
 
@@ -820,7 +825,7 @@ document.addEventListener("DOMContentLoaded", function () {
               method: "PUT",
               headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${usuario.token}`,
+                Authorization: `Bearer ${tokenSesion()}`,
               },
               body: JSON.stringify({
                 imagen: result.secure_url,

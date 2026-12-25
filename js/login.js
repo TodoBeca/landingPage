@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (response.ok) {
           // Obtener datos del usuario desde la API
-          const userData = await obtenerUsuarioPorEmail(email);
+          const userData = await obtenerUsuarioPorEmail(email, data.token);
 
           if (!userData) {
             alert("Error al obtener la información del usuario.");
@@ -210,15 +210,13 @@ document.addEventListener("DOMContentLoaded", function () {
  * @param {string} email - Email del usuario
  * @returns {Object|null} - Datos del usuario o null en caso de error
  */
-async function obtenerUsuarioPorEmail(email) {
+async function obtenerUsuarioPorEmail(email, token) {
   try {
     const response = await fetch(
       `${CONFIG.API_URL_GET_USER}?userEmail=${encodeURIComponent(email)}`,
       {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { Authorization: `Bearer ${token}` },
       }
     );
 
