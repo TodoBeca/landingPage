@@ -187,6 +187,14 @@ async function fetchBecaDetails(becaId) {
 
     document.getElementById("beca-idiomas-req").textContent = idiomasRequeridos;
 
+    // Enlace a la convocatoria: solo con sesión iniciada, como el resto del detalle
+    const sitio = beca.informacionAdicional?.sitioWeb || "";
+    if (estaLogueado() && /^https?:\/\//i.test(sitio)) {
+      const enlace = document.getElementById("enlace-convocatoria");
+      enlace.querySelector("a").href = sitio;
+      enlace.hidden = false;
+    }
+
     return beca;
   } catch (error) {
     console.error("Error en fetchBecaDetails:", error);
