@@ -52,21 +52,9 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/paginas.css" />
-    <style>
-      .profile-photo-container {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .profile-photo-container img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    </style>
+    <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   </head>
   <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
@@ -76,7 +64,16 @@
             <span class="icon-close2 js-menu-toggle"></span>
           </div>
         </div>
-        <div class="site-mobile-menu-body"></div>
+        <div class="site-mobile-menu-body">
+          <ul class="site-nav-wrap">
+            <li><a href="/index.html" class="nav-link">Inicio</a></li>
+            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
+            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li><a href="/index.html#servicio" class="nav-link">Quiero asesoramiento</a></li>
+            <div id="mobileAuthContainer"></div>
+          </ul>
+        </div>
       </div>
 
       <header
@@ -85,441 +82,349 @@
       >
         <div class="container-fluid">
           <div class="d-flex align-items-center">
-            <div class="site-logo mr-auto w-25">
+            <div class="site-logo mr-auto w-lg-25">
               <a href="index.html"
                 ><img
                   alt=""
                   src="https://res.cloudinary.com/didtocmoz/image/upload/v1743888185/IsoLogoX_fwdgf4.png"
               /></a>
             </div>
-            <div class="ml-auto w-50 text-right">
-              <button
-                id="logout-btn-profile"
-                class="btn-logout btn-primary w-25 btn-pill"
-                onclick="cerrarSesionProfile()"
+
+            <div class="mx-auto w-lg-50 text-center">
+              <nav
+                class="site-navigation position-relative text-right"
+                role="navigation"
               >
-                Cerrar Sesión
-              </button>
+                <ul
+                  class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
+                >
+                  <li>
+                    <a class="p-1" href="/index.html"
+                      ><div class="btn-bis btn-primary px-4">Inicio</div></a
+                    >
+                  </li>
+
+                  <li>
+                    <a class="p-1" href="/About.html"
+                      ><div class="btn-bis btn-primary">Quiénes somos</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/Informes.html"
+                      ><div class="btn-bis btn-primary">
+                        Informes de países
+                      </div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/FAQ.html"
+                      ><div class="btn-bis btn-primary">FAQ</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="index.html#contact-section"
+                      ><div class="btn-bis btn-primary contact">
+                        Quiero asesoramiento
+                      </div></a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div id="authContainer" class="ml-auto w-lg-25 text-right"></div>
+
+            <div class="d-inline-block d-lg-none ml-auto">
+              <a href="#" class="site-menu-toggle js-menu-toggle text-black" aria-label="Menú">
+                <span class="icon-menu h3"></span>
+              </a>
             </div>
           </div>
         </div>
       </header>
 
-      <div class="intro-section-register" id="home-section">
-        <div
-          class="row align-items-center justify-content-center profile-card w-100"
-          id="profile-detail-section"
-        >
-          <div
-            class="col-lg-11 col-xl-10 no-madding"
-            data-aos="fade-up"
-            data-aos-delay="500"
-          >
-            <div class="card shadow-lg bg-white rounded">
-              <div class="container rounded bg-white p-5 no-madding-top">
-                <div class="row">
-                  <div class="col-lg-4 col-xl-3 border-right no-border">
-                    <div
-                      class="d-flex flex-column justify-content-center align-items-center text-center no-madding"
-                    >
-                      <div class="position-relative mb-3">
-                        <div class="profile-photo-container">
-                          <img
-                            id="profilePhoto"
-                            class="profile-photo"
-                            src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
-                            alt="Foto de perfil"
-                          />
-                        </div>
-                        <label for="photoInput" class="camera-icon-label">
-                          <span class="icon-camera text-white"></span>
-                        </label>
-                        <input
-                          type="file"
-                          id="photoInput"
-                          accept="image/*"
-                          class="d-none"
-                        />
-                      </div>
-                      <span class="font-weight-bold" id="userFullName"></span>
-                      <span class="text-black-50" id="userEmail"></span>
-                    </div>
-                  </div>
+      <main class="perfil" id="perfil" hidden>
+        <div class="perfil-columnas">
+          <aside class="perfil-lado">
+            <div class="perfil-foto">
+              <img id="perfil-imagen" alt="Tu foto" hidden />
+              <div class="iniciales" id="perfil-iniciales"></div>
+              <label title="Cambiar foto"><i class="fa-solid fa-camera" aria-hidden="true"></i><input type="file" id="perfil-archivo" accept="image/*" aria-label="Cambiar foto" /></label>
+            </div>
+            <strong id="perfil-nombre"></strong>
+            <small id="perfil-email"></small>
+            <div class="perfil-resultado" id="perfil-resultado"></div>
+          </aside>
+          <div>
+            <h1>Tu perfil</h1>
+            <p class="perfil-bajada">Con tres partes te decimos en qué becas cumplís los requisitos. El resto es para ayudarte a destacar.</p>
 
-                  <div class="col-lg-8 col-xl-9">
-                    <div class="p-3">
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <h4 class="text-right text-primary">
-                          Perfil de Usuario
-                        </h4>
-                      </div>
-
-                      <span class="text-muted small">
-                        Cuanta más información completes en tu perfil, mejor
-                        podremos encontrar la beca que mejor se adapte a tus
-                        necesidades y objetivos académicos.
-                      </span>
-
-                      <div
-                        class="d-flex justify-content-between align-items-center mt-4"
-                      >
-                        <h5 class="text-right">Información Personal</h5>
-                      </div>
-                      <div class="row mt-1">
-                        <div class="col-md-6">
-                          <label class="labels">Nombre</label>
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="Nombre"
-                            name="personalData.firstName"
-                          />
-                        </div>
-                        <div class="col-md-6">
-                          <label class="labels">Apellido</label>
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="Apellido"
-                            name="personalData.lastName"
-                          />
-                        </div>
-                      </div>
-                      <div class="row mt-3">
-                        <div class="col-md-6">
-                          <label class="labels">Fecha de Nacimiento</label>
-                          <input
-                            type="date"
-                            class="form-control"
-                            name="personalData.birthDate"
-                          />
-                        </div>
-                        <div class="col-md-6">
-                          <label class="labels">Género</label>
-                          <select
-                            class="form-control"
-                            name="personalData.gender"
-                          >
-                            <option value="">Selecciona tu género</option>
-                            <option value="M">Masculino</option>
-                            <option value="F">Femenino</option>
-                            <option value="O">Otro</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="row mt-3">
-                        <div class="col-md-6">
-                          <label class="labels">Número de Teléfono</label>
-                          <div class="d-flex">
-                            <!-- Campo para el código de país -->
-                            <div class="col-3 p-0">
-                              <select
-                                class="form-control"
-                                name="personalData.paisCode"
-                                id="paisCode"
-                              >
-                                <option value="">+0</option>
-                              </select>
-                            </div>
-                            <!-- Campo para el número de teléfono -->
-                            <div class="col-9 p-0">
-                              <input
-                                type="number"
-                                class="form-control"
-                                placeholder="Número de Teléfono"
-                                name="personalData.phone"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-md-6">
-                          <label class="labels">Ciudad de Residencia</label>
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="Ciudad de Residencia"
-                            name="personalData.currentCity"
-                          />
-                        </div>
-                      </div>
-                      <div class="row mt-3">
-                        <div class="col-md-6">
-                          <label class="labels">Nacionalidad</label>
-                          <select
-                            id="nationalitySelect"
-                            class="form-control"
-                            name="personalData.nationality"
-                          >
-                            <!-- Las opciones se cargarán dinámicamente -->
-                          </select>
-                        </div>
-
-                        <div class="col-md-6">
-                          <label class="labels">Nacionalidad Adicional</label>
-                          <select
-                            id="additionalCitizenshipSelect"
-                            class="form-control"
-                            name="personalData.additionalCitizenship"
-                          >
-                            <!-- Las opciones se cargarán dinámicamente -->
-                          </select>
-                        </div>
-                      </div>
-
-                      <!-- INFO ACADEMICA -->
-                      <hr class="filter-divider w-100 my-4" />
-
-                      <div
-                        class="d-flex justify-content-between align-items-center mt-2"
-                      >
-                        <h5 class="text-right mb-0">Educación</h5>
-                        <span class="icon-plus" id="openEducationModal"></span>
-                      </div>
-                      <div id="educacion"></div>
-
-                      <!-- IDIOMAS -->
-                      <hr class="filter-divider w-100 my-4" />
-
-                      <div
-                        class="d-flex justify-content-between align-items-center mt-2"
-                      >
-                        <h5 class="text-right mb-0">Idiomas</h5>
-                        <span class="icon-plus" id="openLanguageModal"></span>
-                      </div>
-                      <div id="language"></div>
-
-                      <!-- REDES SOCIALES -->
-                      <hr class="filter-divider w-100 my-4" />
-
-                      <div
-                        class="d-flex justify-content-between align-items-center mt-2"
-                      >
-                        <h5 class="text-right">Redes Sociales</h5>
-                      </div>
-                      <div class="row mt-1 align-items-center">
-                        <div class="col-auto pr-0">
-                          <span class="icon-instagram"></span>
-                        </div>
-                        <div class="col">
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="https://www.instagram.com/tu_usuario"
-                            name="socialMedia.instagram"
-                          />
-                        </div>
-                      </div>
-                      <div class="row mt-1 align-items-center">
-                        <div class="col-auto pr-0">
-                          <span class="icon-twitter"></span>
-                        </div>
-                        <div class="col">
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="https://twitter.com/tu_usuario"
-                            name="socialMedia.twitter"
-                          />
-                        </div>
-                      </div>
-                      <div class="row mt-1 align-items-center">
-                        <div class="col-auto pr-0">
-                          <span class="icon-linkedin"></span>
-                        </div>
-                        <div class="col">
-                          <input
-                            type="text"
-                            class="form-control"
-                            placeholder="https://www.linkedin.com/in/tu_usuario"
-                            name="socialMedia.linkedin"
-                          />
-                        </div>
-                      </div>
-
-                      <div class="mt-5 text-center">
-                        <button
-                          id="profile-button"
-                          class="btn btn-primary profile-button"
-                          type="submit"
-                        >
-                          Guardar cambios
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+            <h2>Para saber qué becas podés pedir</h2>
+            <p>Edad, nacionalidad, título e idioma: es lo que piden casi todas.</p>
+            <details class="parte" id="parte-datos">
+              <summary><span>1. Sobre vos</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <form>
+                <div class="campos">
+                  <label class="campo">Nombre
+                    <input type="text" class="form-control" name="personalData.firstName" required autocomplete="given-name" />
+                  </label>
+                  <label class="campo">Apellido
+                    <input type="text" class="form-control" name="personalData.lastName" required autocomplete="family-name" />
+                  </label>
+                  <label class="campo">Fecha de nacimiento
+                    <input type="date" class="form-control" name="personalData.birthDate" required />
+                  </label>
+                  <label class="campo">Género <small>opcional</small>
+                    <select class="form-control" name="personalData.gender" >
+                      <option value="">Elegí una opción</option>
+                      <option value="F">Femenino</option>
+                      <option value="M">Masculino</option>
+                      <option value="O">Otro</option>
+                    </select>
+                  </label>
+                  <label class="campo">Nacionalidad
+                    <input type="text" class="form-control" name="personalData.nationality" required list="paises" placeholder="Escribí tu país" autocomplete="off" />
+                  </label>
+                  <label class="campo">Otra nacionalidad <small>opcional</small>
+                    <input type="text" class="form-control" name="personalData.additionalCitizenship" list="paises" placeholder="Si tenés doble ciudadanía" autocomplete="off" />
+                  </label>
+                  <label class="campo">Ciudad donde vivís <small>opcional</small>
+                    <input type="text" class="form-control" name="personalData.currentCity" autocomplete="address-level2" />
+                  </label>
+                  <label class="campo">Teléfono <small>opcional</small>
+                    <span class="juntos">
+                      <input type="text" class="form-control" name="personalData.paisCode" placeholder="+54" style="width: 90px" aria-label="Código de país" />
+                      <input type="tel" class="form-control" name="personalData.phone" placeholder="Número" />
+                    </span>
+                  </label>
                 </div>
+                <div class="acciones"><button type="submit" class="servicio-boton">Guardar y seguir</button></div>
+              </form>
               </div>
-            </div>
+            </details>
+            <details class="parte" id="parte-estudios">
+              <summary><span>2. Tus estudios</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Agregá tu secundario y todos tus títulos, también el que estés cursando.</p>
+              <div data-lista="estudios">
+                <div class="filas"></div>
+                <button type="button" class="enlace abrir" data-primero="Agregar un título" data-otro="Agregar otro título">Agregar un título</button>
+                <form class="lista-agregar" hidden>
+                <div class="campos">
+                  <label class="campo">Nivel
+                    <select class="form-control" name="degree" required>
+                      <option value="">Elegí una opción</option>
+                      <option value="Secundario">Secundario</option>
+                      <option value="Grado">Grado o licenciatura</option>
+                      <option value="Posgrado">Posgrado o especialización</option>
+                      <option value="Maestría">Maestría</option>
+                      <option value="Doctorado">Doctorado</option>
+                      <option value="Posdoctorado">Posdoctorado</option>
+                    </select>
+                  </label>
+                  <label class="campo">Carrera o disciplina
+                    <input type="text" class="form-control" name="discipline" required placeholder="Por ejemplo: Biología" />
+                  </label>
+                  <label class="campo ancho">Institución
+                    <input type="text" class="form-control" name="institution" required list="universidades" autocomplete="off" placeholder="Universidad o escuela" />
+                  </label>
+                  <label class="campo">Cuándo terminaste, o cuándo vas a terminar
+                    <span class="juntos">
+                      <select class="form-control" name="endMonth" required aria-label="Mes"><option value="">Mes</option></select>
+                      <input type="number" class="form-control" name="endYear" required min="1950" max="2045" placeholder="Año" aria-label="Año" />
+                    </span>
+                  </label>
+                  <label class="campo">Promedio <small>algunas becas lo piden</small>
+                    <span class="juntos">
+                      <input type="text" inputmode="decimal" class="form-control" name="average" placeholder="Por ejemplo: 8,5" aria-label="Promedio" />
+                      <select class="form-control" name="averageScale" aria-label="Escala">
+                        <option value="10">sobre 10</option><option value="4">sobre 4</option><option value="5">sobre 5</option><option value="7">sobre 7</option><option value="20">sobre 20</option><option value="100">sobre 100</option>
+                      </select>
+                    </span>
+                  </label>
+                </div>
+                  <div class="acciones">
+                    <button type="submit" class="servicio-boton">Guardar</button>
+                    <button type="button" class="enlace cancelar">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="acciones"><button type="button" class="servicio-boton" data-seguir="estudios">Seguir</button></div>
+              </div>
+            </details>
+            <details class="parte" id="parte-idiomas">
+              <summary><span>3. Tus idiomas</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Si nunca rendiste un examen, poné el nivel que creés tener. Casi todas las becas que piden inglés piden B2.</p>
+              <div data-lista="idiomas">
+                <div class="filas"></div>
+                <button type="button" class="enlace abrir" data-primero="Agregar un idioma" data-otro="Agregar otro idioma">Agregar un idioma</button>
+                <form class="lista-agregar" hidden>
+                <div class="campos">
+                  <label class="campo">Idioma
+                    <select class="form-control" name="language" required>
+                      <option value="">Elegí una opción</option>
+                      <option value="Español">Español</option>
+                      <option value="Inglés">Inglés</option>
+                      <option value="Portugués">Portugués</option>
+                      <option value="Francés">Francés</option>
+                      <option value="Alemán">Alemán</option>
+                      <option value="Italiano">Italiano</option>
+                      <option value="Chino Mandarín">Chino Mandarín</option>
+                      <option value="Japonés">Japonés</option>
+                      <option value="Coreano">Coreano</option>
+                      <option value="Ruso">Ruso</option>
+                      <option value="Árabe">Árabe</option>
+                      <option value="Neerlandés">Neerlandés</option>
+                      <option value="Turco">Turco</option>
+                      <option value="Hindi">Hindi</option>
+                      <option value="Bengalí">Bengalí</option>
+                      <option value="Urdu">Urdu</option>
+                      <option value="Panyabí">Panyabí</option>
+                      <option value="Persa">Persa</option>
+                      <option value="Tamil">Tamil</option>
+                      <option value="Vietnamita">Vietnamita</option>
+                    </select>
+                  </label>
+                  <label class="campo">Nivel
+                    <select class="form-control" name="level" required>
+                      <option value="">Elegí una opción</option>
+                      <option value="A1">A1, principiante</option>
+                      <option value="A2">A2, elemental</option>
+                      <option value="B1">B1, intermedio</option>
+                      <option value="B2">B2, intermedio alto</option>
+                      <option value="C1">C1, avanzado</option>
+                      <option value="C2">C2, casi nativo</option>
+                    </select>
+                  </label>
+                </div>
+                  <div class="acciones">
+                    <button type="submit" class="servicio-boton">Guardar</button>
+                    <button type="button" class="enlace cancelar">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+              <p class="subtitulo">Exámenes que ya rendiste <small>(opcional)</small></p>
+              <div data-lista="examenes">
+                <div class="filas"></div>
+                <button type="button" class="enlace abrir" data-primero="Agregar un examen" data-otro="Agregar otro examen">Agregar un examen</button>
+                <form class="lista-agregar" hidden>
+                <div class="campos">
+                  <label class="campo">Examen
+                    <input type="text" class="form-control" name="name" required list="examenes" placeholder="Por ejemplo: IELTS" />
+                  </label>
+                  <label class="campo">Resultado
+                    <input type="text" class="form-control" name="score" required placeholder="Por ejemplo: 7" />
+                  </label>
+                  <label class="campo">Año <small>opcional</small>
+                    <input type="number" class="form-control" name="year" min="1990" max="2045" />
+                  </label>
+                </div>
+                  <div class="acciones">
+                    <button type="submit" class="servicio-boton">Guardar</button>
+                    <button type="button" class="enlace cancelar">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="acciones"><button type="button" class="servicio-boton" data-seguir="idiomas">Seguir</button></div>
+              </div>
+            </details>
+
+            <h2>Para destacarte</h2>
+            <p>Es opcional, pero suma mucho al armar tu postulación.</p>
+            <details class="parte" id="parte-documentos">
+              <summary><span>Lo que algunas becas piden</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Marcá lo que ya tenés o podrías conseguir. Si no tenés nada todavía, no pasa nada: te ayudamos a prepararlo.</p>
+              <form>
+                <label class="tilde"><input type="checkbox" name="scholarshipProfile.recommendationLetters" /><span>Tengo quién me escriba una carta de recomendación<small>Un docente, un jefe o alguien que te haya dirigido.</small></span></label>
+                <label class="tilde"><input type="checkbox" name="scholarshipProfile.homeUniversitySupport" /><span>Mi universidad o mi trabajo me daría un aval<small>Una carta que diga que apoyan tu postulación.</small></span></label>
+                <label class="tilde"><input type="checkbox" name="scholarshipProfile.destinationAdmission" /><span>Ya tengo admisión o contacto con la universidad de destino<small>Una carta de aceptación o alguien que te quiera recibir.</small></span></label>
+                <label class="tilde"><input type="checkbox" name="scholarshipProfile.economicVulnerability" /><span>Necesito ayuda económica para poder estudiar<small>Hay becas que priorizan esta situación.</small></span></label>
+                <div class="acciones"><button type="submit" class="servicio-boton">Guardar y seguir</button></div>
+              </form>
+              </div>
+            </details>
+            <details class="parte" id="parte-experiencia">
+              <summary><span>Tu experiencia</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Es lo que suele marcar la diferencia en la carta y en la entrevista: ayudantías, proyectos, trabajos, voluntariados, instituciones de las que sos parte, premios.</p>
+              <div data-lista="experiencia">
+                <div class="filas"></div>
+                <button type="button" class="enlace abrir" data-primero="Agregar una experiencia" data-otro="Agregar otra experiencia">Agregar una experiencia</button>
+                <form class="lista-agregar" hidden>
+                <div class="campos">
+                  <label class="campo">Qué fue
+                    <select class="form-control" name="kind" required>
+                      <option value="">Elegí una opción</option>
+                      <option value="Ayudantía o docencia">Ayudantía o docencia</option>
+                      <option value="Investigación">Investigación</option>
+                      <option value="Trabajo">Trabajo</option>
+                      <option value="Voluntariado">Voluntariado</option>
+                      <option value="Institución u organización">Institución u organización</option>
+                      <option value="Publicación o congreso">Publicación o congreso</option>
+                      <option value="Premio o beca">Premio o beca</option>
+                      <option value="Deporte o arte">Deporte o arte</option>
+                      <option value="Otra">Otra</option>
+                    </select>
+                  </label>
+                  <label class="campo">Tu rol o el nombre
+                    <input type="text" class="form-control" name="title" required placeholder="Por ejemplo: Ayudante de Química I" />
+                  </label>
+                  <label class="campo">Dónde <small>opcional</small>
+                    <input type="text" class="form-control" name="place" placeholder="Universidad, empresa u organización" />
+                  </label>
+                  <label class="campo">Cuándo <small>opcional</small>
+                    <input type="text" class="form-control" name="period" placeholder="Por ejemplo: 2022 a 2024" />
+                  </label>
+                  <label class="campo ancho">Contalo en una o dos frases <small>opcional</small>
+                    <textarea class="form-control" name="detail" maxlength="400" placeholder="Qué hacías y qué lograste"></textarea>
+                  </label>
+                </div>
+                  <div class="acciones">
+                    <button type="submit" class="servicio-boton">Guardar</button>
+                    <button type="button" class="enlace cancelar">Cancelar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="acciones"><button type="button" class="servicio-boton" data-seguir="experiencia">Seguir</button></div>
+              </div>
+            </details>
+            <details class="parte" id="parte-redes">
+              <summary><span>Tus redes y lo que buscás</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Muchos comités miran tu LinkedIn. Y contarnos qué buscás nos ayuda a orientarte mejor.</p>
+              <form>
+                <div class="campos">
+                  <label class="campo">LinkedIn
+                    <input type="text" class="form-control" name="socialMedia.linkedin" placeholder="linkedin.com/in/tu-usuario" />
+                  </label>
+                  <label class="campo">Página o portfolio
+                    <input type="text" class="form-control" name="socialMedia.web" placeholder="tu-pagina.com" />
+                  </label>
+                  <label class="campo">ORCID o Google Scholar <small>si investigás</small>
+                    <input type="text" class="form-control" name="socialMedia.orcid"  />
+                  </label>
+                  <label class="campo">Instagram
+                    <input type="text" class="form-control" name="socialMedia.instagram" placeholder="@tu_usuario" />
+                  </label>
+                  <label class="campo ancho">¿Qué te gustaría estudiar y por qué?
+                    <textarea class="form-control" name="scholarshipProfile.motivation" maxlength="1200" rows="4" placeholder="No hace falta que esté perfecto: es un buen comienzo para tu carta de motivación"></textarea>
+                  </label>
+                </div>
+                <div class="acciones"><button type="submit" class="servicio-boton">Guardar</button></div>
+              </form>
+              </div>
+            </details>
           </div>
         </div>
-      </div>
+        <datalist id="paises"></datalist>
+        <datalist id="universidades"></datalist>
+        <datalist id="examenes"><option value="IELTS"></option><option value="TOEFL iBT"></option><option value="Duolingo English Test"></option><option value="Cambridge"></option><option value="PTE Academic"></option><option value="DELF"></option><option value="DALF"></option><option value="TestDaF"></option><option value="Goethe-Zertifikat"></option><option value="HSK"></option><option value="JLPT"></option><option value="TOPIK"></option><option value="CELPE-Bras"></option><option value="GRE"></option><option value="GMAT"></option><option value="SAT"></option></datalist>
+      </main>
     </div>
-
-    <!-- MODAL EDUACION -->
-    <div id="educationModal" class="modal">
-      <div class="modal-content-educacion">
-        <div class="row justify-content-between px-3">
-          <h2 class="text-primary">Añadir educación</h2>
-          <span class="close" id="closeEducationModal">&times;</span>
-        </div>
-        <form>
-          <div class="form-group dropdown mb-1 no-madding">
-            <label for="institution" class="labels mb-0 mt-1"
-              >Institución educativa*</label
-            >
-            <input
-              type="text"
-              id="institution"
-              class="form-control dropdown-toggle"
-              placeholder="P. ej. Universidad de Salamanca"
-              required
-              autocomplete="off"
-              data-bs-toggle="dropdown"
-            />
-            <div id="suggestionsContainer" class="dropdown-menu"></div>
-          </div>
-
-          <label for="degree" class="labels mb-0">Título*</label>
-          <select id="degree" class="form-control" required>
-            <option value="">Tipo de título</option>
-            <option value="Secundario">Secundario</option>
-            <option value="Grado">Grado</option>
-            <option value="Posgrado">Posgrado</option>
-            <option value="Maestría">Maestría</option>
-            <option value="Doctorado">Doctorado</option>
-            <option value="Posdoctorado">Posdoctorado</option>
-          </select>
-
-          <label for="discipline" class="labels mb-0 mt-2"
-            >Disciplina académica*</label
-          >
-          <input
-            type="text"
-            id="discipline"
-            class="form-control"
-            required
-            placeholder="P. ej. Empresariales"
-          />
-
-          <label for="start-date" class="labels mb-0 mt-2"
-            >Fecha de inicio*</label
-          >
-          <div class="row">
-            <div class="col-md-6 mb-2">
-              <select id="start-month" class="form-control" required>
-                <option value="">Mes</option>
-                <option value="1">Enero</option>
-                <option value="2">Febrero</option>
-                <option value="3">Marzo</option>
-                <option value="4">Abril</option>
-                <option value="5">Mayo</option>
-                <option value="6">Junio</option>
-                <option value="7">Julio</option>
-                <option value="8">Agosto</option>
-                <option value="9">Septiembre</option>
-                <option value="10">Octubre</option>
-                <option value="11">Noviembre</option>
-                <option value="12">Diciembre</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <select id="start-year" class="form-control" required>
-                <option value="">Año</option>
-              </select>
-            </div>
-          </div>
-
-          <label for="end-date" class="labels mb-0 mt-2"
-            >Fecha de finalización (o fecha prevista)*</label
-          >
-          <div class="row">
-            <div class="col-md-6 mb-2">
-              <select id="end-month" class="form-control" required>
-                <option value="">Mes</option>
-                <option value="1">Enero</option>
-                <option value="2">Febrero</option>
-                <option value="3">Marzo</option>
-                <option value="4">Abril</option>
-                <option value="5">Mayo</option>
-                <option value="6">Junio</option>
-                <option value="7">Julio</option>
-                <option value="8">Agosto</option>
-                <option value="9">Septiembre</option>
-                <option value="10">Octubre</option>
-                <option value="11">Noviembre</option>
-                <option value="12">Diciembre</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <select id="end-year" class="form-control" required>
-                <option value="">Año</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="mt-2 text-center">
-            <button class="btn btn-primary profile-button" type="submit">
-              Guardar
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- MODAL IDIOMAS -->
-    <div id="languageModal" class="modal">
-      <div class="modal-content-language">
-        <div class="row justify-content-between px-3">
-          <h2 class="text-primary">Añadir idioma</h2>
-          <span class="close" id="closeLanguageModal">&times;</span>
-        </div>
-        <form>
-          <label for="languageValue" class="labels mb-0 mt-1">Idioma*</label>
-          <select id="languageValue" class="form-control" required>
-            <option value="">Selecciona un idioma</option>
-            <option value="Español">Español</option>
-            <option value="Chino Mandarín">Chino Mandarín</option>
-            <option value="Inglés">Inglés</option>
-            <option value="Hindi">Hindi</option>
-            <option value="Bengalí">Bengalí</option>
-            <option value="Portugués">Portugués</option>
-            <option value="Ruso">Ruso</option>
-            <option value="Japonés">Japonés</option>
-            <option value="Alemán">Alemán</option>
-            <option value="Francés">Francés</option>
-            <option value="Italiano">Italiano</option>
-            <option value="Turco">Turco</option>
-            <option value="Árabe">Árabe</option>
-            <option value="Urdu">Urdu</option>
-            <option value="Panyabí">Panyabí</option>
-            <option value="Neerlandés">Neerlandés</option>
-            <option value="Coreano">Coreano</option>
-            <option value="Vietnamita">Vietnamita</option>
-            <option value="Tamil">Tamil</option>
-            <option value="Persa">Persa (Farsi)</option>
-          </select>
-
-          <label for="level" class="labels mb-0 mt-2">Competencia*</label>
-          <select id="level" class="form-control" required>
-            <option value="">Nivel de competencia</option>
-            <option value="A1">A1 (Principiante)</option>
-            <option value="A2">A2 (Elemental)</option>
-            <option value="B1">B1 (Intermedio)</option>
-            <option value="B2">B2 (Intermedio Alto)</option>
-            <option value="C1">C1 (Avanzado)</option>
-            <option value="C2">C2 (Casi Nativo)</option>
-          </select>
-
-          <div class="mt-2 text-center">
-            <button class="btn btn-primary profile-button" type="submit">
-              Guardar
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <div class="perfil-aviso" id="perfil-aviso" role="status" hidden></div>
 
     <script src="js/jquery-3.3.1.min.js"></script>
     <script src="js/jquery-migrate-3.0.1.min.js"></script>
@@ -536,11 +441,9 @@
     <script src="js/jquery.sticky.js"></script>
     <script src="config.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/login.js"></script>
-    <script src="js/userProfile.js"></script>
-    <script src="js/nationalities.js"></script>
-    <script src="js/codigoPaises.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/becasApi.js"></script>
+    <script src="js/calculoMatch.js"></script>
+    <script src="js/perfil.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

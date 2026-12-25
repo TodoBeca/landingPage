@@ -110,8 +110,13 @@ function mostrarBecasFiltradas() {
   container.innerHTML = "";
 
   if (becasFiltradas.length === 0) {
-    container.innerHTML =
-      "<p>No se encontraron becas con los filtros aplicados.</p>";
+    const sinPerfil =
+      document.getElementById("filtroCumpleRequisitos").checked &&
+      usuario &&
+      usuarioTieneInformacionCompleta(usuario) !== true;
+    container.innerHTML = sinPerfil
+      ? '<p><a href="/profile.html"><u>Completá tu perfil</u></a> y te mostramos en qué becas cumplís los requisitos.</p>'
+      : "<p>No se encontraron becas con los filtros aplicados.</p>";
     paginationContainer.innerHTML = "";
     return;
   }
@@ -488,7 +493,8 @@ function filtrarBecas() {
     }
 
     if (filtroCumpleRequisitos && usuario) {
-      if (!cumpleRequisitos(usuario, beca)) {
+      // Si falta un dato del perfil no se puede afirmar que cumple
+      if (cumpleRequisitos(usuario, beca) !== true) {
         return false;
       }
     }
@@ -769,6 +775,20 @@ async function fetchBecas() {
     mostrarBecasFiltradas();
 
     aplicarFiltroInicial();
+
+    // Viene de "Verlas", en el perfil
+    if (sessionStorage.getItem("verCumplo")) {
+      sessionStorage.removeItem("verCumplo");
+      document.getElementById("filtroCumpleRequisitos").checked = true;
+      filtrarBecas();
+      setTimeout(
+        () =>
+          document
+            .getElementById("site-section")
+            .scrollIntoView({ behavior: "smooth" }),
+        300
+      );
+    }
   } catch (error) {
     console.error("Error al obtener becas:", error);
     document.getElementById("becas-container").innerHTML =

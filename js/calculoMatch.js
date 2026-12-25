@@ -47,6 +47,29 @@ function usuarioTieneInformacionCompleta(usuario, requiereIdioma = false) {
   return true;
 }
 
+// Un título cuenta desde el mes en que se termina
+function tituloTerminado(item) {
+  if (!item.endYear) return false;
+  const hoy = new Date();
+  return (
+    item.endYear < hoy.getFullYear() ||
+    (item.endYear === hoy.getFullYear() &&
+      !!item.endMonth &&
+      item.endMonth <= hoy.getMonth() + 1)
+  );
+}
+
+// Promedio del título más alto que lo tenga cargado, llevado a una escala de 10
+function promedioSobreDiez(academicData) {
+  const niveles = ["Secundario", "Grado", "Posgrado", "Maestría", "Doctorado", "Posdoctorado"];
+  const conPromedio = (academicData || [])
+    .filter((item) => item.average)
+    .sort((a, b) => niveles.indexOf(b.degree) - niveles.indexOf(a.degree));
+  if (!conPromedio.length) return null;
+  const { average, averageScale } = conPromedio[0];
+  return (average * 10) / (averageScale || 10);
+}
+
 function obtenerNivelAcademicoMaximo(academicData) {
   const niveles = {
     Secundario: 0,
@@ -61,11 +84,7 @@ function obtenerNivelAcademicoMaximo(academicData) {
     return null;
   }
 
-  const añoActual = new Date().getFullYear();
-
-  const titulosCompletados = academicData.filter(
-    (item) => item.endYear && item.endYear < añoActual
-  );
+  const titulosCompletados = academicData.filter(tituloTerminado);
 
   if (titulosCompletados.length === 0) {
     return null;
@@ -117,7 +136,11 @@ function evaluarRequisitos(usuario, beca) {
   }
 
   if (Array.isArray(beca.paisPostulante)) {
-    if (!beca.paisPostulante.includes(usuario.personalData.nationality)) {
+    // Con doble ciudadanía alcanza con que una de las dos sirva
+    const nacionalidades = [usuario.personalData.nationality].concat(
+      usuario.personalData.additionalCitizenship || []
+    );
+    if (!nacionalidades.some((n) => beca.paisPostulante.includes(n))) {
       motivos.push("nacionalidad");
     }
   }
@@ -139,6 +162,13 @@ function evaluarRequisitos(usuario, beca) {
       motivos.push("título (es para una primera carrera)");
     } else if (niveles[nivelUsuario] < niveles[minimo]) {
       motivos.push(`título (pide ${minimo})`);
+    }
+  }
+
+  if (requisitos.promedioMin) {
+    const promedio = promedioSobreDiez(usuario.academicData);
+    if (promedio !== null && promedio < requisitos.promedioMin) {
+      motivos.push(`promedio (pide ${requisitos.promedioMin})`);
     }
   }
 

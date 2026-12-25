@@ -1,0 +1,78 @@
+/* Perfil: qué falta completar, por partes */
+.perfil { max-width: 1080px; margin: 0 auto; padding: 130px 20px 90px; color: #56606e; }
+.perfil[hidden], .perfil [hidden] { display: none !important; }
+.perfil h1 { margin: 0; color: #050f45; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.perfil-columnas { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 48px; align-items: start; }
+
+.perfil-lado { position: sticky; top: 100px; text-align: center; }
+.perfil-foto { position: relative; width: 104px; height: 104px; margin: 0 auto 14px; }
+.perfil-foto img, .perfil-foto .iniciales { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #e2f6f2; color: #1d8577; font-size: 34px; font-weight: 700; object-fit: cover; }
+.perfil-foto label { position: absolute; right: -2px; bottom: -2px; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; border: 3px solid #fff; border-radius: 50%; background: #050f45; color: #fff; font-size: 13px; cursor: pointer; }
+.perfil-foto input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.perfil-lado > strong { display: block; color: #050f45; font-size: 18px; font-weight: 700; }
+.perfil-lado > small { display: block; overflow-wrap: anywhere; font-size: 14px; font-weight: 400; }
+.perfil-resultado { margin-top: 24px; padding: 24px 20px; border-radius: 16px; background: #f3f8f8; font-size: 15px; font-weight: 400; line-height: 1.5; }
+.perfil-resultado b { display: block; color: #050f45; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.perfil-resultado p { margin: 8px 0 0; }
+.perfil-resultado .servicio-boton { margin-top: 18px; padding: 11px 22px; font-size: 15px; }
+.perfil .servicio-boton { --azul: #050f45; border: 0; cursor: pointer; }
+.perfil-barra { height: 8px; margin: 0 0 12px; border-radius: 4px; background: #dcebe8; overflow: hidden; }
+.perfil-barra i { display: block; height: 100%; border-radius: 4px; background: #3aa899; transition: width 0.4s; }
+
+.perfil-bajada { margin: 10px 0 30px; font-size: 17px; font-weight: 400; line-height: 1.55; }
+.perfil h2 { margin: 38px 0 4px; color: #050f45; font-size: 21px; font-weight: 800; }
+.perfil h2 + p { margin: 0 0 16px; font-size: 15px; font-weight: 400; }
+
+.parte { margin-bottom: 12px; border: 1px solid #dfe5ec; border-radius: 14px; background: #fff; }
+.parte[open] { border-color: #b9c4d3; }
+.parte > summary { display: flex; align-items: center; gap: 14px; padding: 18px 22px; color: #050f45; font-size: 17px; font-weight: 700; cursor: pointer; list-style: none; }
+.parte > summary::-webkit-details-marker { display: none; }
+.parte > summary::after { content: "+"; color: #1d8577; font-size: 22px; line-height: 1; }
+.parte[open] > summary::after { content: "−"; }
+.parte > summary span { flex: 1; }
+.estado { padding: 4px 11px; border-radius: 12px; background: #eef1f5; color: #56606e; font-size: 13px; font-style: normal; font-weight: 600; line-height: 1.4; }
+.estado.listo { background: #e2f6ec; color: #17694a; }
+.estado.falta { background: #fdf3dc; color: #7a5608; }
+.parte-cuerpo { padding: 4px 22px 24px; }
+.parte-cuerpo > p { margin: 0 0 16px; font-size: 15px; font-weight: 400; line-height: 1.55; }
+
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.campos .ancho { grid-column: 1 / -1; }
+.perfil .campo { margin: 0; color: #2b3444; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.campo small { color: #7a8391; font-size: 13px; font-weight: 400; }
+.campo > input, .campo > select, .campo > textarea, .campo > .juntos { display: block; margin-top: 6px; }
+.perfil .form-control { height: 46px; border: 1px solid #ccd5e0; border-radius: 10px; color: #2b3444; font-size: 16px; font-weight: 400; }
+.perfil textarea.form-control { height: auto; min-height: 96px; }
+.perfil .form-control:focus { border-color: #1d8577; box-shadow: 0 0 0 3px rgba(104, 213, 192, 0.25); }
+.campo > .juntos { display: flex; gap: 8px; }
+.perfil .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
+.perfil .acciones .servicio-boton { padding: 12px 26px; font-size: 15px; }
+.enlace { padding: 0; border: 0; background: none; color: #050f45; font-size: 15px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+.fila { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-top: 1px solid #e9edf2; }
+.fila > div { flex: 1; min-width: 0; font-size: 15px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.fila strong { display: block; color: #050f45; font-size: 16px; font-weight: 700; }
+.fila .enlace { font-size: 14px; }
+.lista-agregar { margin-top: 14px; padding: 18px; border-radius: 12px; background: #f6f9fb; }
+.subtitulo { margin: 26px 0 4px !important; color: #050f45; font-size: 16px !important; font-weight: 700 !important; }
+
+.perfil .tilde { display: flex; gap: 12px; margin: 0; padding: 13px 0; border-top: 1px solid #e9edf2; color: #2b3444; font-size: 16px; font-weight: 500; line-height: 1.45; cursor: pointer; }
+.perfil .tilde:first-of-type { border-top: 0; }
+.tilde input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: #1d8577; }
+.tilde small { display: block; color: #7a8391; font-size: 14px; font-weight: 400; }
+
+.perfil-aviso { position: fixed; z-index: 2000; bottom: 28px; left: 50%; max-width: calc(100% - 32px); transform: translateX(-50%); padding: 13px 24px; border-radius: 26px; background: #050f45; color: #fff; font-size: 15px; font-weight: 600; text-align: center; box-shadow: 0 8px 26px rgba(5, 15, 69, 0.25); }
+.perfil-aviso.mal { background: #a03142; }
+
+@media (max-width: 991.98px) {
+  .perfil { padding-top: 110px; }
+  .perfil-columnas { grid-template-columns: 1fr; gap: 28px; }
+  .perfil-lado { position: static; }
+}
+@media (max-width: 575px) {
+  .perfil h1 { font-size: 29px; }
+  .campos { grid-template-columns: 1fr; }
+  .parte > summary { gap: 10px; padding: 16px; font-size: 16px; }
+  .parte-cuerpo { padding: 2px 16px 20px; }
+  .lista-agregar { padding: 14px; }
+}
