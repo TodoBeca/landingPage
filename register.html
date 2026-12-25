@@ -51,9 +51,12 @@
     <link rel="stylesheet" href="css/aos.css" />
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/servicio.css" />
     <link rel="stylesheet" href="css/paginas.css" />
+    <link rel="stylesheet" href="css/cuenta.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   </head>
-  <body class="pagina-limpia pagina-cuenta" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+  <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
       <div class="site-mobile-menu site-navbar-target">
         <div class="site-mobile-menu-header">
@@ -61,7 +64,16 @@
             <span class="icon-close2 js-menu-toggle"></span>
           </div>
         </div>
-        <div class="site-mobile-menu-body"></div>
+        <div class="site-mobile-menu-body">
+          <ul class="site-nav-wrap">
+            <li><a href="/index.html" class="nav-link">Inicio</a></li>
+            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
+            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li><a href="/index.html#servicio" class="nav-link">Quiero asesoramiento</a></li>
+            <div id="mobileAuthContainer"></div>
+          </ul>
+        </div>
       </div>
 
       <header
@@ -69,23 +81,29 @@
         role="banner"
       >
         <div class="container-fluid">
-          <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
             <div class="site-logo mr-auto w-lg-25">
-              <a href="index.html">
-                <img
+              <a href="index.html"
+                ><img
+                  alt=""
                   src="https://res.cloudinary.com/didtocmoz/image/upload/v1743888185/IsoLogoX_fwdgf4.png"
-                />
-              </a>
+              /></a>
             </div>
 
-            <div class="w-lg-50 text-center">
+            <div class="mx-auto w-lg-50 text-center">
               <nav
                 class="site-navigation position-relative text-right"
                 role="navigation"
               >
                 <ul
-                  class="site-menu main-menu js-clone-nav mx-auto d-none d-lg-block m-0 p-0"
+                  class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
                 >
+                  <li>
+                    <a class="p-1" href="/index.html"
+                      ><div class="btn-bis btn-primary px-4">Inicio</div></a
+                    >
+                  </li>
+
                   <li>
                     <a class="p-1" href="/About.html"
                       ><div class="btn-bis btn-primary">Quiénes somos</div></a
@@ -100,7 +118,7 @@
                   </li>
                   <li>
                     <a class="p-1" href="/FAQ.html"
-                      ><div class="btn-bis btn-primary px-4">FAQ</div></a
+                      ><div class="btn-bis btn-primary">FAQ</div></a
                     >
                   </li>
                   <li>
@@ -114,174 +132,75 @@
               </nav>
             </div>
 
-            <div class="w-25 text-right">
-              <nav class="site-navigation position-relative" role="navigation">
-                <ul
-                  class="site-menu main-menu js-clone-nav d-none d-lg-block m-0 p-0"
-                >
-                  <li>
-                    <a href="/index.html">
-                      <div>Volver a inicio</div>
-                    </a>
-                  </li>
-                </ul>
-              </nav>
+            <div id="authContainer" class="ml-auto w-lg-25 text-right"></div>
+
+            <div class="d-inline-block d-lg-none ml-auto">
+              <a href="#" class="site-menu-toggle js-menu-toggle text-black" aria-label="Menú">
+                <span class="icon-menu h3"></span>
+              </a>
             </div>
           </div>
         </div>
       </header>
 
-      <div class="intro-section-register" id="home-section">
-        <div class="container">
-          <div
-            class="row align-items-center justify-content-center register-card"
-          >
-            <div class="col-md-8" data-aos="fade-up" data-aos-delay="500">
-              <div class="card p-4 shadow-lg bg-white rounded">
-                <h2 class="text-center mb-4">Registro</h2>
-
-                <form action="/register" method="POST" id="simpleRegisterForm">
-                  <div
-                    class="row align-items-center justify-content-around mobile-block"
-                  >
-                    <div class="form-group w-50 px-2 w-full">
-                      <label>Nombre *</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        name="firstName"
-                        required
-                      />
-                    </div>
-
-                    <div class="form-group w-50 px-2 w-full">
-                      <label>Apellido *</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        name="lastName"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div
-                    class="row align-items-center justify-content-around mobile-block"
-                  >
-                    <div class="form-group w-50 px-2 w-full">
-                      <label>Correo Electrónico *</label>
-                      <input
-                        type="email"
-                        class="form-control"
-                        name="email"
-                        id="email"
-                        required
-                      />
-                    </div>
-
-                    <div class="form-group w-50 px-2 w-full">
-                      <label>Confirmar Correo Electrónico *</label>
-                      <input
-                        type="email"
-                        class="form-control"
-                        name="confirmEmail"
-                        id="confirmEmail"
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div
-                    id="emailError"
-                    class="text-danger mb-3"
-                    style="display: none"
-                  >
-                    ⚠️ Los correos electrónicos no coinciden.
-                  </div>
-
-                  <div
-                    class="row align-items-center justify-content-around mobile-block"
-                  >
-                    <div class="form-group w-50 px-2 position-relative w-full">
-                      <label>Contraseña *</label>
-                      <div class="input-group">
-                        <input
-                          type="password"
-                          class="form-control password-input"
-                          name="password"
-                          id="password"
-                          required
-                        />
-                        <span
-                          class="toggle-password icon-eye"
-                          data-target="password"
-                        ></span>
-                      </div>
-                    </div>
-
-                    <div class="form-group w-50 px-2 position-relative w-full">
-                      <label>Confirmar Contraseña *</label>
-                      <div class="input-group">
-                        <input
-                          type="password"
-                          class="form-control password-input"
-                          name="confirmPassword"
-                          id="confirmPassword"
-                          required
-                        />
-                        <span
-                          class="toggle-password icon-eye"
-                          data-target="confirmPassword"
-                        ></span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    id="passwordError"
-                    class="text-danger mb-3"
-                    style="display: none"
-                  >
-                    ⚠️ Las contraseñas no coinciden.
-                  </div>
-
-                  <div class="form-group">
-                    <div class="form-check">
-                      <input
-                        type="checkbox"
-                        class="form-check-input"
-                        id="terms"
-                        name="terms"
-                      />
-                      <label class="form-check-label" for="terms"
-                        >Acepto los
-                        <a href="/Condiciones.html" target="_blank"
-                          >términos y condiciones</a
-                        >
-                        *</label
-                      >
-                    </div>
-                  </div>
-
-                  <div
-                    id="termsError"
-                    class="text-danger mb-3"
-                    style="display: none"
-                  >
-                    ⚠️ Debe aceptar los términos y condiciones.
-                  </div>
-
-                  <div class="text-center">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                      Registrar
-                    </button>
-                  </div>
-                </form>
+      <main class="cuenta" id="registro">
+        <div class="cuenta-columnas">
+          <div class="cuenta-motivos">
+            <h1>Creá tu cuenta y descubrí qué becas podés pedir</h1>
+            <p>Es gratis y te lleva un minuto.</p>
+            <ul>
+              <li><i class="fa-solid fa-user-check" aria-hidden="true"></i><div><strong>Sabés en cuáles cumplís</strong>Comparamos tu perfil con los requisitos de cada beca.</div></li>
+              <li><i class="fa-solid fa-list-check" aria-hidden="true"></i><div><strong>Ves la información completa</strong>Qué cubre, qué pide y quién la otorga.</div></li>
+              <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><div><strong>Usás todos los filtros</strong>Por lo que querés estudiar, región y tipo de beca.</div></li>
+              </ul>
+          </div>
+          <form class="cuenta-caja" id="form-registro" novalidate>
+            <div class="dato-doble">
+              <div class="dato">
+                <label for="firstName">Nombre</label>
+                <input type="text" class="form-control" name="firstName" id="firstName" autocomplete="given-name" aria-describedby="error-firstName" />
+                
+                <small class="error" id="error-firstName" role="alert"></small>
+              </div>
+              <div class="dato">
+                <label for="lastName">Apellido</label>
+                <input type="text" class="form-control" name="lastName" id="lastName" autocomplete="family-name" aria-describedby="error-lastName" />
+                
+                <small class="error" id="error-lastName" role="alert"></small>
               </div>
             </div>
-          </div>
+              <div class="dato">
+                <label for="email">Correo electrónico</label>
+                <input type="email" class="form-control" name="email" id="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" aria-describedby="error-email" />
+                
+                <small class="error" id="error-email" role="alert"></small>
+              </div>
+              <div class="dato">
+                <label for="password">Contraseña</label>
+                <span class="con-ojo"><input type="password" class="form-control" name="password" id="password" autocomplete="new-password" aria-describedby="error-password" /><button type="button" class="ver-clave" aria-label="Mostrar contraseña"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></span>
+                <small class="ayuda">Al menos 8 caracteres.</small>
+                <small class="error" id="error-password" role="alert"></small>
+              </div>
+              <div class="dato">
+                <label class="acepto"><input type="checkbox" id="terms" /> <span>Acepto los <a href="/Condiciones.html" target="_blank">términos y condiciones</a></span></label>
+                <small class="error" id="error-terms" role="alert"></small>
+              </div>
+              <p class="error general" id="error-general" role="alert"></p>
+              <button type="submit" class="servicio-boton">Crear mi cuenta gratis</button>
+              <p class="cuenta-otra">¿Ya tenés cuenta? <a href="/login.html">Iniciá sesión</a></p>
+          </form>
         </div>
-      </div>
+      </main>
+
+      <main class="cuenta cuenta-centro" id="revisar" hidden>
+        <i class="fa-regular fa-envelope cuenta-icono" aria-hidden="true"></i>
+        <h1>Revisá tu correo</h1>
+        <p id="revisar-texto"></p>
+        <p class="chico">Puede tardar unos minutos. Si no lo ves, buscalo en spam o en promociones.</p>
+        <button type="button" class="servicio-boton" id="reenviar">Volver a enviar el correo</button>
+        <p class="cuenta-otra" id="revisar-estado" role="status"></p>
+        <p class="cuenta-otra">¿Escribiste mal el correo? <a href="/register.html">Empezá de nuevo</a></p>
+      </main>
     </div>
 
     <script src="js/jquery-3.3.1.min.js"></script>
@@ -298,9 +217,10 @@
     <script src="js/jquery.fancybox.min.js"></script>
     <script src="js/jquery.sticky.js"></script>
     <script src="config.js"></script>
-    <script src="js/fetchBecas.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/registerValidation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cuenta.js"></script>
+    <script src="js/registro.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

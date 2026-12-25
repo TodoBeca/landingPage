@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Confirmá tu correo | TodoBeca.com</title>
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Encontrá oportunidades para estudiar en el exterior con filtros, información clara y asesoramiento personalizado."
+    />
+    <meta
+      name="keywords"
+      content="becas, estudiar en el exterior, becas latinoamérica, becas universitarias, oportunidades académicas, becas internacionales"
+    />
+    <meta name="author" content="TodoBeca" />
+    <meta
+      property="og:title"
+      content="TodoBeca.com - El portal de becas para estudiantes latinoamericanos"
+    />
+    <meta
+      property="og:description"
+      content="Accedé a convocatorias de becas actualizadas y asesoramiento personalizado para estudiar en el exterior."
+    />
+    <meta
+      property="og:image"
+      content="https://todobeca.com/images/banner-og.jpg"
+    />
+    <meta property="og:url" content="https://todobeca.com/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/images/Favicon.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="fonts/icomoon/style.css" />
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/jquery-ui.css" />
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css" />
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css" />
+
+    <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
+
+    <link rel="stylesheet" href="css/aos.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/paginas.css" />
+    <link rel="stylesheet" href="css/cuenta.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  </head>
+  <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+    <div class="site-wrap">
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close mt-3">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body">
+          <ul class="site-nav-wrap">
+            <li><a href="/index.html" class="nav-link">Inicio</a></li>
+            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
+            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li><a href="/index.html#servicio" class="nav-link">Quiero asesoramiento</a></li>
+            <div id="mobileAuthContainer"></div>
+          </ul>
+        </div>
+      </div>
+
+      <header
+        class="site-navbar py-4 js-sticky-header site-navbar-target"
+        role="banner"
+      >
+        <div class="container-fluid">
+          <div class="d-flex align-items-center">
+            <div class="site-logo mr-auto w-lg-25">
+              <a href="index.html"
+                ><img
+                  alt=""
+                  src="https://res.cloudinary.com/didtocmoz/image/upload/v1743888185/IsoLogoX_fwdgf4.png"
+              /></a>
+            </div>
+
+            <div class="mx-auto w-lg-50 text-center">
+              <nav
+                class="site-navigation position-relative text-right"
+                role="navigation"
+              >
+                <ul
+                  class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
+                >
+                  <li>
+                    <a class="p-1" href="/index.html"
+                      ><div class="btn-bis btn-primary px-4">Inicio</div></a
+                    >
+                  </li>
+
+                  <li>
+                    <a class="p-1" href="/About.html"
+                      ><div class="btn-bis btn-primary">Quiénes somos</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/Informes.html"
+                      ><div class="btn-bis btn-primary">
+                        Informes de países
+                      </div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/FAQ.html"
+                      ><div class="btn-bis btn-primary">FAQ</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="index.html#contact-section"
+                      ><div class="btn-bis btn-primary contact">
+                        Quiero asesoramiento
+                      </div></a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div id="authContainer" class="ml-auto w-lg-25 text-right"></div>
+
+            <div class="d-inline-block d-lg-none ml-auto">
+              <a href="#" class="site-menu-toggle js-menu-toggle text-black" aria-label="Menú">
+                <span class="icon-menu h3"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="cuenta cuenta-centro" id="confirmar">
+        <i class="fa-solid fa-spinner fa-spin cuenta-icono" id="confirmar-icono" aria-hidden="true"></i>
+        <h1 id="confirmar-titulo">Confirmando tu correo…</h1>
+        <p id="confirmar-texto"></p>
+        <a href="/login.html" class="servicio-boton" id="confirmar-boton" hidden>Iniciar sesión</a>
+      </main>
+    </div>
+
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.countdown.min.js"></script>
+    <script src="js/bootstrap-datepicker.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.sticky.js"></script>
+    <script src="config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cuenta.js"></script>
+    <script src="js/confirmar.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "TodoBeca",
+        "url": "https://todobeca.com",
+        "logo": "https://todobeca.com/images/Favicon.png",
+        "sameAs": [
+          "https://www.facebook.com/...",
+          "https://www.instagram.com/...",
+          "https://www.linkedin.com/company/..."
+        ],
+        "description": "Portal de becas para estudiantes latinoamericanos. Asesoramiento y oportunidades actualizadas."
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+/* Crear cuenta, iniciar sesión y confirmar el correo */
+.cuenta { max-width: 1040px; margin: 0 auto; padding: 140px 20px 80px; color: #56606e; }
+.cuenta[hidden], .cuenta [hidden] { display: none !important; }
+.cuenta h1 { margin: 0 0 14px; color: #050f45; font-size: 38px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
+.cuenta p { font-size: 17px; font-weight: 400; line-height: 1.6; }
+.cuenta a:not(.servicio-boton) { color: #050f45; font-weight: 600; text-decoration: underline; }
+.cuenta .servicio-boton { --azul: #050f45; border: 0; cursor: pointer; }
+.cuenta .servicio-boton:disabled { opacity: 0.6; cursor: default; }
+.cuenta-columnas { display: grid; grid-template-columns: 1fr 440px; gap: 70px; align-items: center; }
+.cuenta-motivos ul { margin: 32px 0 0; padding: 0; list-style: none; }
+.cuenta-motivos li { display: flex; gap: 16px; margin-bottom: 20px; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.cuenta-motivos li i { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #e2f6f2; color: #1d8577; font-size: 17px; }
+.cuenta-motivos strong { display: block; color: #050f45; font-weight: 700; }
+
+.cuenta-caja { padding: 32px; border: 1px solid #dfe5ec; border-radius: 18px; background: #fff; }
+.cuenta-caja .servicio-boton { width: 100%; }
+.cuenta-angosta { max-width: 500px; }
+.cuenta-angosta h1 { margin-bottom: 24px; font-size: 30px; text-align: center; }
+.dato { margin-bottom: 16px; }
+.dato-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.dato > label:not(.acepto) { display: block; margin: 0 0 6px; color: #2b3444; font-size: 15px; font-weight: 600; }
+.dato .form-control { height: 48px; border: 1px solid #ccd5e0; border-radius: 10px; color: #2b3444; font-size: 16px; font-weight: 400; }
+.dato .form-control:focus { border-color: #1d8577; box-shadow: 0 0 0 3px rgba(104, 213, 192, 0.25); }
+.dato.mal .form-control { border-color: #c33c4f; }
+.con-ojo { position: relative; display: block; }
+.con-ojo .form-control { padding-right: 50px; }
+.ver-clave { position: absolute; top: 0; right: 0; width: 48px; height: 48px; border: 0; background: none; color: #56606e; cursor: pointer; }
+.dato small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.dato .ayuda { color: #7a8391; }
+.dato.mal .ayuda { display: none; }
+.cuenta .error { color: #a03142; font-weight: 500; }
+.cuenta .error:empty { display: none; }
+.cuenta .error.general { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: #fbeaec; font-size: 15px; line-height: 1.5; }
+.acepto { display: flex; gap: 10px; margin: 0; color: #56606e; font-size: 15px; font-weight: 400; cursor: pointer; }
+.acepto input { flex: none; width: 19px; height: 19px; margin-top: 2px; accent-color: #1d8577; }
+.dato.entre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 15px; }
+.cuenta p.cuenta-otra { margin: 20px 0 0; font-size: 15px; text-align: center; }
+
+.cuenta-centro { max-width: 600px; padding-top: 170px; text-align: center; }
+.cuenta-icono { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 0 auto 26px; border-radius: 50%; background: #e2f6f2; color: #1d8577; font-size: 30px; }
+.cuenta-centro .servicio-boton { margin-top: 14px; }
+.cuenta-centro p.chico { font-size: 15px; }
+
+@media (max-width: 991.98px) {
+  .cuenta { padding-top: 116px; }
+  .cuenta-columnas { grid-template-columns: 1fr; gap: 28px; max-width: 520px; margin: 0 auto; }
+  .cuenta h1 { font-size: 29px; }
+  .cuenta-columnas .cuenta-motivos { text-align: center; }
+  .cuenta-motivos p { margin-bottom: 0; }
+  .cuenta-motivos ul { display: none; }
+}
+@media (max-width: 575px) {
+  .cuenta-caja { padding: 22px 18px; }
+}

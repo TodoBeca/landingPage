@@ -5,6 +5,7 @@ const CONFIG = {
   API_URL_GET_PARAMETROS:
     "https://backend-8vsm.onrender.com/parametros/getParametros",
   API_URL_POST_USUARIO: "https://backend-8vsm.onrender.com/auth/createUser",
+  API_URL_CONFIRMAR: "https://backend-8vsm.onrender.com/auth/confirmarEmail",
   API_URL_POST_LOGIN: "https://backend-8vsm.onrender.com/auth/userLogin",
   API_URL_RESEND_VERIFICATION:
     "https://backend-8vsm.onrender.com/auth/sendVerificationEmail",

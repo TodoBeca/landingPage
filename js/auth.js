@@ -65,6 +65,7 @@ function actualizarUI() {
   } else {
     // Si no hay usuario, mostrar el botón de "Iniciar Sesión"
     document.getElementById("authContainer").innerHTML = `
+          <a href="/register.html" class="crear-cuenta">Crear cuenta gratis</a>
           <button id="btn-auth" class="btn btn-auth btn-pill" onclick="window.location.href='/login.html'">
             Iniciar Sesión
           </button>
@@ -72,6 +73,7 @@ function actualizarUI() {
 
     // Actualizar vista mobile - mostrar como enlace normal
     document.getElementById("mobileAuthContainer").innerHTML = `
+          <li><a href="/register.html" class="nav-link font-weight-bold">Crear cuenta gratis</a></li>
           <li><a href="#" id="mobileLoginLink" class="nav-link font-weight-bold">Iniciar Sesión</a></li>
         `;
 
