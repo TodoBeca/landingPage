@@ -1,25 +1,5 @@
 let paisesDetalles = [];
 
-function agregarBadge(text, container, type) {
-  if (document.querySelector(`[data-${type}="${text}"]`)) return;
-
-  const badge = document.createElement("span");
-  badge.classList.add("badge-item");
-  badge.setAttribute(`data-${type}`, text);
-  badge.innerHTML = `
-    ${text} 
-    <button class="delete-btn">&times;</button>
-  `;
-
-  badge.querySelector(".delete-btn").addEventListener("click", function () {
-    badge.remove();
-    limpiarInfoPais();
-  });
-
-  container.appendChild(badge);
-  mostrarInfoPais(text); // Mostrar de inmediato cuando se agrega el badge
-}
-
 function limpiarInfoPais() {
   const elementos = [
     "capital",
@@ -151,33 +131,119 @@ function mostrarInfoPais(nombrePais) {
     clima.enchufes_y_voltaje || "-";
 }
 
-function actualizarDropdownPaises(paises) {
-  const dropdown = document.getElementById("dropdownPaises");
-  dropdown.innerHTML = "";
+// Para comparar sin importar tildes ni mayúsculas
+function normalizar(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
-  if (!paises || paises.length === 0) {
-    dropdown.innerHTML =
-      "<p class='dropdown-item'>No hay países disponibles</p>";
-    return;
+function iniciarBuscadorPaises(paises) {
+  const input = document.getElementById("buscador-pais");
+  const lista = document.getElementById("lista-paises");
+  const limpiar = document.getElementById("limpiar-pais");
+  const nombres = paises
+    .map((p) => p.nombre)
+    .sort((a, b) => a.localeCompare(b, "es"));
+  let elegido = "";
+  let activo = 0;
+
+  const opciones = () => [...lista.querySelectorAll('[role="option"]')];
+
+  function marcar(indice) {
+    const ops = opciones();
+    if (!ops.length) return;
+    activo = (indice + ops.length) % ops.length;
+    ops.forEach((op, i) => op.setAttribute("aria-selected", i === activo));
+    input.setAttribute("aria-activedescendant", ops[activo].id);
+    ops[activo].scrollIntoView({ block: "nearest" });
   }
 
-  paises.sort((a, b) => a.nombre.localeCompare(b.nombre));
+  function cerrar() {
+    lista.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
 
-  paises.forEach((pais) => {
-    const item = document.createElement("a");
-    item.classList.add("dropdown-item");
-    item.href = "#";
-    item.textContent = pais.nombre;
-
-    item.addEventListener("click", (e) => {
-      e.preventDefault();
-      const container = document.getElementById("selected-paises");
-      container.innerHTML = "";
-      agregarBadge(pais.nombre, container, "pais");
+  function abrir(texto) {
+    const buscado = normalizar(texto);
+    const hallados = nombres.filter((n) => normalizar(n).includes(buscado));
+    // Primero los que empiezan con lo escrito
+    hallados.sort(
+      (a, b) =>
+        normalizar(b).startsWith(buscado) - normalizar(a).startsWith(buscado)
+    );
+    lista.innerHTML = "";
+    if (!hallados.length) {
+      const aviso = document.createElement("div");
+      aviso.textContent = "No se encontró ningún país";
+      lista.appendChild(aviso);
+    }
+    hallados.forEach((nombre, i) => {
+      const op = document.createElement("div");
+      op.id = `pais-opcion-${i}`;
+      op.setAttribute("role", "option");
+      op.textContent = nombre;
+      op.addEventListener("mousedown", (e) => e.preventDefault()); // no perder el foco
+      op.addEventListener("click", () => elegir(nombre));
+      lista.appendChild(op);
     });
+    lista.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    input.removeAttribute("aria-activedescendant");
+    marcar(0);
+  }
 
-    dropdown.appendChild(item);
+  function elegir(nombre) {
+    elegido = nombre;
+    input.value = nombre;
+    limpiar.hidden = false;
+    cerrar();
+    mostrarInfoPais(nombre);
+  }
+
+  input.addEventListener("focus", () => {
+    input.select();
+    abrir("");
   });
+  input.addEventListener("click", () => {
+    if (lista.hidden) abrir("");
+  });
+  input.addEventListener("input", () => {
+    limpiar.hidden = !input.value;
+    abrir(input.value);
+  });
+  input.addEventListener("blur", () => {
+    cerrar();
+    input.value = elegido; // si no eligió otro, vuelve el país que se está viendo
+    limpiar.hidden = !elegido;
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (lista.hidden) abrir("");
+      else marcar(activo + (e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter" && !lista.hidden) {
+      e.preventDefault();
+      const op = opciones()[activo];
+      if (op) elegir(op.textContent);
+    } else if (e.key === "Escape") {
+      cerrar();
+    }
+  });
+  limpiar.addEventListener("mousedown", (e) => e.preventDefault());
+  limpiar.addEventListener("click", () => {
+    elegido = "";
+    input.value = "";
+    limpiar.hidden = true;
+    limpiarInfoPais();
+    if (document.activeElement === input) abrir("");
+    else input.focus();
+  });
+
+  if (document.activeElement === input) abrir(input.value);
 }
 
 async function fetchPaises() {
@@ -193,7 +259,7 @@ async function fetchPaises() {
 
     const data = await response.json();
     paisesDetalles = data;
-    actualizarDropdownPaises(data);
+    iniciarBuscadorPaises(data);
   } catch (error) {
     console.error("Error al obtener países:", error);
   }
