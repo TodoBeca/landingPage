@@ -1,0 +1,55 @@
+/* Home: ofrecimiento del servicio, debajo de las becas */
+.servicio { --azul: #050f45; --verde: #68d5c0; --verde-osc: #1d8577; --gris: #56606e; padding: 80px 0; color: var(--gris); }
+.servicio h2 { max-width: 720px; margin: 0 auto 14px; color: var(--azul); font-size: 34px; font-weight: 800; line-height: 1.25; text-align: center; text-wrap: balance; }
+.servicio h3 { margin: 0 0 8px; color: var(--azul); font-size: 18px; font-weight: 700; }
+.servicio p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.6; }
+.servicio .bajada { max-width: 640px; margin: 0 auto 44px; font-size: 18px; text-align: center; }
+.servicio-boton { display: inline-block; padding: 14px 30px; border-radius: 30px; background: var(--azul); color: #fff; font-size: 16px; font-weight: 700; }
+.servicio-boton:hover, .servicio-boton:focus { background: #14226e; color: #fff; }
+.servicio-centro { margin-top: 44px; text-align: center; }
+
+.servicio-ayuda { margin-top: 56px; background: #f3f8f8; }
+.servicio-tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.servicio-tarjetas > div { padding: 28px 24px; border-radius: 16px; background: #fff; box-shadow: 0 4px 18px rgba(5, 15, 69, 0.06); }
+.servicio-tarjetas i { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: #e2f6f2; color: var(--verde-osc); font-size: 20px; }
+
+.servicio-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.servicio-pasos li { position: relative; counter-increment: paso; }
+.servicio-pasos li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--azul); color: #fff; font-size: 18px; font-weight: 700; }
+.servicio-pasos li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 58px; right: -14px; border-top: 2px dashed #b9e6dd; }
+
+.servicio-dudas { background: #f3f8f8; }
+.servicio-dudas .lista { max-width: 760px; margin: 30px auto 0; }
+.servicio-dudas details { margin-bottom: 12px; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(5, 15, 69, 0.05); }
+.servicio-dudas summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; color: var(--azul); font-weight: 700; cursor: pointer; list-style: none; }
+.servicio-dudas summary::-webkit-details-marker { display: none; }
+.servicio-dudas summary::after { content: "+"; color: var(--verde-osc); font-size: 22px; line-height: 1; }
+.servicio-dudas details[open] summary::after { content: "−"; }
+.servicio-dudas details p { padding: 0 22px 20px; }
+.servicio-dudas .servicio-centro { margin-top: 28px; }
+.servicio-dudas .servicio-centro a { color: var(--azul); font-weight: 700; text-decoration: underline; }
+
+.servicio-reunion { background: var(--azul); }
+.servicio-reunion .columnas { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+.servicio-reunion h2 { margin: 0 0 16px; color: #fff; text-align: left; }
+.servicio-reunion p, .servicio-reunion li { color: #d5dbea; font-size: 17px; }
+.servicio-reunion ul { margin: 22px 0 0; padding: 0; list-style: none; }
+.servicio-reunion li { margin-bottom: 10px; }
+.servicio-reunion li i { margin-right: 10px; color: var(--verde); }
+.servicio-reunion form { padding: 32px; border-radius: 16px; background: #fff; }
+.servicio-reunion form .form-group { margin-bottom: 14px; }
+.servicio-reunion form input[type="submit"] { width: 100%; border: 0; cursor: pointer; }
+
+@media (max-width: 1199px) {
+  .servicio-tarjetas, .servicio-pasos { grid-template-columns: repeat(2, 1fr); }
+  .servicio-pasos li::after { display: none; }
+}
+@media (max-width: 767px) {
+  .servicio { padding: 52px 0; }
+  .servicio h2 { font-size: 26px; }
+  .servicio .bajada { margin-bottom: 30px; font-size: 16px; }
+  .servicio-tarjetas, .servicio-pasos, .servicio-reunion .columnas { grid-template-columns: 1fr; }
+  .servicio-tarjetas > div { padding: 22px; }
+  .servicio-reunion .columnas { gap: 32px; }
+  .servicio-reunion form { padding: 22px 18px; }
+}

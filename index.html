@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="css/aos.css" />
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/servicio.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -100,7 +101,7 @@
             </li>
             <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
             <li>
-              <a href="#contact-section" class="nav-link"
+              <a href="#servicio" class="nav-link"
                 >Quiero asesoramiento</a
               >
             </li>
@@ -149,7 +150,7 @@
                     >
                   </li>
                   <li>
-                    <a class="p-1" href="#contact-section"
+                    <a class="p-1" href="#servicio"
                       ><div class="btn-bis btn-primary contact">
                         Quiero asesoramiento
                       </div></a
@@ -505,20 +506,109 @@
         </div>
       </div>
 
-      <section class="site-section" id="contact-section">
+      <section class="servicio servicio-ayuda" id="servicio">
         <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-md-7">
-              <h2 class="section-title mb-3">Contactanos</h2>
-              <p class="mb-5">
-                ¿Tenés dudas o querés saber más? Estamos para ayudarte a cumplir
-                tus metas. Escribinos, agenda con nosotros una primera reunión
-                sin cargo y enterate cómo podemos acompañarte en tu camino.
-              </p>
+          <h2>¿Encontraste tu beca? Te ayudamos a postularte</h2>
+          <p class="bajada">
+            Encontrar la convocatoria es el primer paso. Te acompañamos en lo
+            que sigue, según lo que necesites.
+          </p>
+          <div class="servicio-tarjetas">
+            <div>
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <h3>Elegir la beca</h3>
+              <p>Buscamos con vos las convocatorias que mejor van con tu perfil.</p>
+            </div>
+            <div>
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <h3>CV y carta de motivación</h3>
+              <p>Los armamos o los revisamos según lo que pide cada beca.</p>
+            </div>
+            <div>
+              <i class="fa-solid fa-comments" aria-hidden="true"></i>
+              <h3>Preparar la entrevista</h3>
+              <p>Practicamos juntos para que llegues con seguridad.</p>
+            </div>
+            <div>
+              <i class="fa-solid fa-route" aria-hidden="true"></i>
+              <h3>Estrategia completa</h3>
+              <p>Ordenamos todo el proceso, del primer papel al envío.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <section class="servicio">
+        <div class="container">
+          <h2>Cómo trabajamos</h2>
+          <p class="bajada">Sin vueltas y sin compromiso para empezar.</p>
+          <ol class="servicio-pasos">
+            <li>
+              <h3>Escribinos</h3>
+              <p>Contanos qué querés estudiar y a qué país te gustaría ir.</p>
+            </li>
+            <li>
+              <h3>Reunión gratis</h3>
+              <p>Una videollamada de 20 minutos para ver tu caso y sacarte dudas.</p>
+            </li>
+            <li>
+              <h3>Elegís cómo seguir</h3>
+              <p>Te proponemos un plan según la ayuda que necesites. Vos decidís.</p>
+            </li>
+            <li>
+              <h3>Te postulás</h3>
+              <p>Preparamos la postulación con vos, para que llegues a tiempo.</p>
+            </li>
+          </ol>
+          <div class="servicio-centro">
+            <a href="#contact-section" class="servicio-boton"
+              >Pedir mi reunión gratis</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="servicio servicio-dudas">
+        <div class="container">
+          <h2>Preguntas frecuentes</h2>
+          <div class="lista">
+            <details>
+              <summary>¿Tiene costo?</summary>
+              <p>Buscar becas y ver tu compatibilidad es gratis, y la primera reunión también. El asesoramiento personalizado es pago y depende del plan que elijas.</p>
+            </details>
+            <details>
+              <summary>¿Me garantizan conseguir la beca?</summary>
+              <p>No. La decisión es siempre de la institución que la otorga. Lo que hacemos es ayudarte a presentar una postulación más clara y mejor preparada.</p>
+            </details>
+            <details>
+              <summary>No sé nada de becas, ¿puedo empezar igual?</summary>
+              <p>Sí. No hace falta tener todo definido. En la reunión vemos qué opciones hay para vos y por dónde conviene empezar.</p>
+            </details>
+            <div class="servicio-centro">
+              <a href="/FAQ.html">Ver todas las preguntas</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="servicio servicio-reunion" id="contact-section">
+        <div class="container">
+          <div class="columnas">
+            <div>
+              <h2>Contanos tu caso en una reunión gratis</h2>
+              <p>
+                Dejanos tus datos y te escribimos para coordinar. Si solo tenés
+                una duda, también podés mandarla por acá.
+              </p>
+              <ul>
+                <li><i class="fa-solid fa-check"></i>20 minutos, por videollamada</li>
+                <li><i class="fa-solid fa-check"></i>Sin costo ni compromiso</li>
+                <li><i class="fa-solid fa-check"></i>Pensada para estudiantes de América Latina</li>
+              </ul>
+            </div>
+            <div>
               <form
                 method="POST"
-                data-aos="fade"
                 name="contact"
                 action="https://formsubmit.co/info@todobeca.com"
               >
@@ -578,8 +668,8 @@
                       class="form-control"
                       id="message"
                       cols="30"
-                      rows="10"
-                      placeholder="Escriba su mensaje aquí."
+                      rows="5"
+                      placeholder="Contanos qué querés estudiar y dónde"
                       name="Mensaje"
                       required
                     ></textarea>
@@ -587,11 +677,11 @@
                 </div>
 
                 <div class="form-group row">
-                  <div class="col-md-6">
+                  <div class="col-md-12">
                     <input
                       type="submit"
-                      class="btn btn-primary py-3 px-5 btn-block btn-pill"
-                      value="Enviar Mensaje"
+                      class="servicio-boton"
+                      value="Pedir mi reunión gratis"
                     />
                   </div>
                 </div>
