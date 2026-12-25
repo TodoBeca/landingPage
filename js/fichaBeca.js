@@ -79,9 +79,14 @@ const CON_ARTICULO = {
   Taiwan: "Taiwán",
 };
 
+// Becas cargadas con todos los países de Europa
+const esTodaEuropa = (beca) =>
+  sinDuplicar(beca.paisDestino).length > 30 && [].concat(beca.regionDestino).includes("Europa");
+
 function enQuePais(beca) {
   const paises = sinDuplicar(beca.paisDestino);
   if (!paises.length) return "en el exterior";
+  if (esTodaEuropa(beca)) return "en Europa";
   if (paises.length > 3) return `en ${paises.length} países`;
   return `en ${unir(paises.map((p) => CON_ARTICULO[p] || p))}`;
 }
@@ -109,59 +114,31 @@ function dondeSeEstudia(beca) {
     // "universidades turcas que…" ya dice el país
     return /^universidades (que )?particip/.test(sede) ? `en ${sede}, ${enQuePais(beca)}` : `en ${sede}`;
   }
-  if (/^consorcio/i.test(sede)) return paises.length > 1 ? `con el ${sede}, en ${lugar}` : `con el ${sede}, ${enQuePais(beca)}`;
+  if (/^consorcio/i.test(sede)) return `con el ${sede}, ${enQuePais(beca)}`;
   if (/^(universidad|academia) /i.test(sede)) sede = `la ${sede}`;
   if (/^(instituto|programa) /i.test(sede)) sede = `el ${sede}`;
   const yaLoDice = paises.length === 1 && sede.toLowerCase().includes(lugar.toLowerCase());
   return yaLoDice || !paises.length || /\)/.test(sede) && paises.length > 1 ? `en ${sede}` : `en ${sede}, ${enQuePais(beca)}`;
 }
 
-function quienLaOtorga(beca) {
+// "el Gobierno de Japón", "la Unión Europea, a través de Erasmus Mundus"…
+function nombreEntidad(beca) {
   let entidad = limpio(beca.entidadBecaria).replace(/\.$/, "");
   if (!entidad) return "";
-  if (entidad === limpio(beca.universidadDestino)) return "La otorga la misma institución.";
   if (/^(universidades|instituciones|centros) /i.test(entidad)) {
-    return `La otorgan ${entidad[0].toLowerCase()}${entidad.slice(1)}.`;
+    return entidad[0].toLowerCase() + entidad.slice(1);
   }
   entidad = entidad
     .replace(/^Erasmus Mundus \/ Consorcio/i, "Erasmus Mundus, a través del Consorcio")
     .replace(/^((?:Gobierno|Unión) [^—]*?) — (?=.*Council)/, "$1, a través del ")
     .replace(/^((?:Gobierno|Unión) [^—]*?) — /, "$1, a través de ");
   const articulo =
-    /^(gobierno|ministerio|instituto|consejo|banco|consorcio|programa) /i.test(entidad) || /^[^,(]*council/i.test(entidad)
+    /^(gobierno|ministerio|instituto|consejo|banco|consorcio|programa|fondo) /i.test(entidad) || /^[^,(]*council/i.test(entidad)
       ? "el "
       : /^(unión|embajada|fundación|universidad|organización|agencia|comisión|academia|asociación) /i.test(entidad)
       ? "la "
       : "";
-  return `La otorga ${articulo}${entidad}.`;
-}
-
-const QUE_ES = {
-  Grado: "una beca para hacer una carrera de grado",
-  Maestría: "una beca para hacer una maestría",
-  Posgrado: "una beca para hacer un posgrado",
-  Doctorado: "una beca para hacer un doctorado",
-  Posdoctorado: "una beca para hacer un posdoctorado",
-  "Estancia de investigación": "una beca para hacer una estancia de investigación",
-  "Fondos para investigación": "un fondo para investigar",
-};
-
-// completo: con sesión iniciada también dice dónde, quién la da y cuántos lugares hay
-function presentacion(beca, completo) {
-  const area = limpio(beca.areaEstudio);
-  const donde = completo ? dondeSeEstudia(beca) : enQuePais(beca);
-  const frases = [`Es ${QUE_ES[beca.tipoBeca] || "una beca para estudiar"} ${donde}.`];
-
-  if (!area || /^abiert/i.test(area)) frases.push("Está abierta a distintas áreas de estudio.");
-  else if (/multidisciplin/i.test(area)) frases.push("Es para proyectos multidisciplinarios.");
-  else frases.push(`El área es ${area}.`);
-
-  if (completo) {
-    frases.push(quienLaOtorga(beca));
-    if (beca.cantCupos === 1) frases.push("Hay un solo lugar.");
-    else if (beca.cantCupos > 1) frases.push(`Hay ${beca.cantCupos} lugares.`);
-  }
-  return frases.filter(Boolean).join(" ");
+  return articulo + entidad;
 }
 
 function queCubre(beca) {
@@ -270,8 +247,12 @@ function mostrarFicha(beca, conSesion) {
 
   // Presentación
   const intro = porId("ficha-intro");
-  intro.innerHTML = "<p></p>";
-  intro.querySelector("p").textContent = presentacion(beca, conSesion);
+  intro.innerHTML = "";
+  relatoBeca(beca, conSesion).forEach((texto) => {
+    const p = document.createElement("p");
+    p.textContent = texto;
+    intro.appendChild(p);
+  });
   if (destinos.length > 3) ponerDesplegable(intro, `Ver los ${destinos.length} países de destino`, unir(destinos));
   const sede = limpio(beca.universidadDestino);
   if (conSesion && listaDeSedes(sede)) ponerDesplegable(intro, "Ver las universidades", sede);

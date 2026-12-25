@@ -8,7 +8,8 @@
 .ficha .ayuda-beca p { font-size: 15px; line-height: 1.5; }
 .ficha-cuerpo[hidden] { display: none; }
 
-.ficha .ficha-intro > p { max-width: 760px; color: #2b3444; font-size: 20px; line-height: 1.6; }
+.ficha .ficha-intro > p { max-width: 780px; color: #2b3444; font-size: 19px; line-height: 1.65; }
+.ficha .ficha-intro > p + p { margin-top: 16px; }
 .ficha details { margin-top: 10px; }
 .ficha summary { color: #1d8577; font-size: 15px; font-weight: 600; cursor: pointer; }
 .ficha details p { margin-top: 6px; font-size: 15px; line-height: 1.6; }
