@@ -1,5 +1,5 @@
-// Buscador del filtro "país de destino" de la home.
-// fetchBecas.js sigue armando la lista (un .dropdown-item por país, con su clic);
+// Filtros de la home donde se escribe: país, región, nacionalidad, área y tipo de beca.
+// fetchBecas.js sigue armando las listas (un .dropdown-item por opción, con su clic);
 // acá solo se filtra lo que se ve, se maneja el teclado y se muestra el total.
 (function () {
   const normalizar = (texto) =>
@@ -9,7 +9,7 @@
       .toLowerCase()
       .trim();
 
-  function iniciar(input, menu, elegidos, total) {
+  function iniciar({ input, menu, elegidos, total, vacio }) {
     let activo = null;
 
     const items = () => [...menu.querySelectorAll("a.dropdown-item")];
@@ -17,7 +17,7 @@
 
     const aviso = document.createElement("p");
     aviso.className = "buscador-aviso";
-    aviso.textContent = "No se encontró ningún país";
+    aviso.textContent = vacio;
 
     function marcar(item) {
       if (activo) activo.classList.remove("activo");
@@ -29,8 +29,9 @@
 
     function filtrar() {
       const buscado = normalizar(input.value);
-      const yaElegidos = [...elegidos.querySelectorAll("[data-pais]")].map(
-        (badge) => badge.getAttribute("data-pais")
+      const yaElegidos = [...elegidos.querySelectorAll(".badge-item")].map((badge) =>
+        // El valor está en data-pais, data-region, data-area…
+        Object.values(badge.dataset)[0]
       );
       items().forEach((item) => {
         item.hidden =
@@ -93,25 +94,31 @@
         [...c.addedNodes, ...c.removedNodes].every((n) => n === aviso)
       );
       if (soloAviso) return;
-      const n = items().length;
-      total.textContent = n
-        ? `${n} ${n === 1 ? "país" : "países"} con becas disponibles`
-        : "";
+      if (total) {
+        const n = items().length;
+        total.textContent = n
+          ? `${n} ${n === 1 ? "país" : "países"} con becas disponibles`
+          : "";
+      }
       if (menu.classList.contains("show")) filtrar();
     }).observe(menu, { childList: true });
   }
 
   const porId = (id) => document.getElementById(id);
-  iniciar(
-    porId("buscadorPaises"),
-    porId("dropdownPaises"),
-    porId("selected-paises"),
-    porId("totalPaises")
-  );
-  iniciar(
-    porId("buscadorPaisesMobile"),
-    porId("dropdownPaisesMobile"),
-    porId("selected-paises-mobile"),
-    porId("totalPaisesMobile")
+  [
+    ["buscadorPaises", "dropdownPaises", "selected-paises", "No se encontró ningún país", "totalPaises"],
+    ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile"],
+    ["buscadorRegion", "dropdownRegion", "selected-region", "No se encontró ninguna región"],
+    ["buscadorNacPostulante", "dropdownNacPostulante", "selected-nacPostulante", "No se encontró ningún país"],
+    ["buscadorArea", "dropdownArea", "selected-area", "No se encontró ningún área"],
+    ["buscadorTipoBeca", "dropdownTipoBeca", "selected-tipoBeca", "No se encontró ningún tipo de beca"],
+  ].forEach(([input, menu, elegidos, vacio, total]) =>
+    iniciar({
+      input: porId(input),
+      menu: porId(menu),
+      elegidos: porId(elegidos),
+      total: total && porId(total),
+      vacio,
+    })
   );
 })();
