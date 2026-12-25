@@ -30,12 +30,7 @@ async function fetchBecaDetails(becaId) {
     // Mostrar los detalles de la beca siempre
     document.getElementById("beca-nombre").textContent = beca.nombreBeca;
 
-    const imagenElement = document.getElementById("beca-imagen");
-    if (beca.imagen) {
-      imagenElement.innerHTML = `<img src="${beca.imagen}" alt="${beca.nombreBeca}" class="becaTemplate-image">`;
-    } else {
-      imagenElement.innerHTML = portadaBeca(beca);
-    }
+    document.getElementById("beca-imagen").innerHTML = portadaBeca(beca);
 
     const dificultadElement = document.getElementById("beca-dificultad");
     dificultadElement.innerHTML = `

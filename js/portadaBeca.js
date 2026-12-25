@@ -1,4 +1,4 @@
-// Portada para las becas sin foto: país de destino y tipo de beca,
+// Portada de las becas: país de destino y tipo de beca,
 // con un color y un ícono según el tipo.
 const PORTADAS = {
   Grado: ["grado", "fa-graduation-cap"],

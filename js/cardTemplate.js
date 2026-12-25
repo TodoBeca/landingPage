@@ -30,11 +30,7 @@ function renderCardDesktop(beca, ReqMeet) {
     <div class="card-inner">
       <div class="card-front">
         <div class="card-content">
-          ${
-            beca.imagen
-              ? `<div class="cardBeca-image" style="background-image: url('${beca.imagen}');"></div>`
-              : portadaBeca(beca)
-          }
+          ${portadaBeca(beca)}
           <div class="row justify-content-between align-items-end px-3">
             <span class="cardBeca-badge">Deadline: ${
               formatearFecha(beca.fechaFinAplicacion) || "No disponible"
@@ -109,11 +105,7 @@ function renderCardMobile(beca) {
     beca._id
   }" class="d-block text-decoration-none text-dark">
   <div class="cardBecaMobile shadow-sm bg-white rounded">
-    ${
-      beca.imagen
-        ? `<div style="background-image: url('${beca.imagen}'); height: 150px; background-size: cover; background-position: center;" class="rounded mb-2"></div>`
-        : portadaBeca(beca)
-    }
+    ${portadaBeca(beca)}
     <h6 class="card-title text-primary font-weight-bold m-0">${
       beca.nombreBeca
     }</h6>
