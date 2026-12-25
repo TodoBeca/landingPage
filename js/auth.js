@@ -62,6 +62,9 @@ function actualizarUI() {
         e.preventDefault();
         window.location.href = "profile.html";
       });
+  } else if (document.body.classList.contains("pagina-ingreso")) {
+    // En crear cuenta, iniciar sesión, etc. los botones ya están en la página
+    return;
   } else {
     // Si no hay usuario, mostrar el botón de "Iniciar Sesión"
     document.getElementById("authContainer").innerHTML = `
