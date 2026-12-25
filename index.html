@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <link rel="preconnect" href="https://backend-8vsm.onrender.com" crossorigin />
     <title>
       TodoBeca.com | Becas para Latinoamérica - Encontrá tu oportunidad
     </title>
@@ -61,8 +62,19 @@
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
     />
+    <script src="config.js"></script>
+    <script src="js/becasApi.js"></script>
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <style>
+      #map.leaflet-container { background: #fff; font-family: inherit; }
+      #map .leaflet-interactive { outline: none; }
+      #map path[fill="#e4e7ec"] { cursor: default; }
+      .mapa-leyenda { padding: 10px 14px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(5, 15, 69, 0.12); color: #343a40; font-size: 12px; text-align: left; }
+      .mapa-leyenda strong, .mapa-leyenda span { display: block; }
+      .mapa-leyenda i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; vertical-align: -3px; }
+      .mapa-regiones button { margin-left: 6px; padding: 6px 12px; border: 1px solid #050f45; border-radius: 20px; background: #fff; color: #050f45; font-size: 12px; font-weight: 600; cursor: pointer; }
+      .mapa-regiones button:hover, .mapa-regiones button:focus { background: #050f45; color: #fff; }
+      .mapa-aviso { position: absolute; z-index: 500; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 20px; background: #050f45; color: #fff; font-size: 14px; }
       .buscador-paises { position: relative; }
       .buscador-paises input { text-align: center; height: 44px; padding: 0 18px; border-radius: 30px; font-size: 16px; }
       .buscador-paises .dropdown-menu { top: 48px; left: 0; right: 0; width: 100%; max-width: none; margin: 0; transform: none; }
@@ -720,9 +732,7 @@
     <script src="js/jquery.sticky.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
-    <script src="config.js"></script>
     <script src="js/map.js"></script>
-    <script src="js/locations.js"></script>
     <script src="js/buscadorPaises.js"></script>
     <script src="js/fetchBecas.js"></script>
     <script src="js/cardTemplate.js"></script>
@@ -732,7 +742,6 @@
     <script src="js/contact.js"></script>
     <script src="js/asesoramiento.js"></script>
     <script src="js/screen-detection.js"></script>
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <script src="js/popUp.js"></script>
     <script src="js/chat.js"></script>
     <script type="application/ld+json">

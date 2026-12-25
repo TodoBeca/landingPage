@@ -553,13 +553,7 @@ function actualizarContadorBecas(total) {
 
 async function fetchBecas() {
   try {
-    const response = await fetch(CONFIG.API_URL_GET_BECAS);
-
-    if (!response.ok) {
-      throw new Error(`Error en la petición: ${response.status}`);
-    }
-
-    const rawBecas = await response.json();
+    const rawBecas = await becasPromesa;
 
     const fechaActual = new Date().toISOString().split("T")[0];
 
