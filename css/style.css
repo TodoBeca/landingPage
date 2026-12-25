@@ -2907,9 +2907,3 @@ input:checked ~ .slider {
   padding-left: 0;
   margin-left: 0;
 }
-
-/* Encabezado: crear cuenta, al lado de iniciar sesión */
-.crear-cuenta { margin-right: 14px; color: #050f45; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.crear-cuenta:hover { color: #1d8577; }
-#authContainer { white-space: nowrap; }
-@media (max-width: 1299px) { .crear-cuenta { margin-right: 10px; font-size: 13px; } }
