@@ -1,0 +1,65 @@
+/* La home en celular y tablet, lo más parecida posible a la de computadora */
+.mas-filtros { display: none; }
+
+@media (max-width: 1199px) {
+  #map { display: block !important; width: 100%; height: 420px; margin-top: 24px; }
+  .pregunta .pregunta-ayuda span { display: block; }
+  .mobile-list { display: none !important; }
+
+  #orden-container { display: flex; max-width: none; margin: 0 auto; flex: 0 0 100%; }
+  #filtros-ordenamiento { margin-bottom: 24px !important; }
+
+  #filter-container-1 { display: block; }
+  #becas-container { justify-content: center; align-items: stretch; }
+  .course { max-width: 240px; }
+  #chat-widget { display: block; }
+}
+
+@media (max-width: 991.98px) {
+  /* Primero los filtros, después las becas */
+  #filter-container-1 { order: -1; margin-bottom: 26px; }
+  .filter-container { max-width: 480px; margin: 0 auto; }
+  .filter-container h4 { padding: 0; text-align: center; }
+  .filter-container label { text-align: left; }
+  #filtros-extra { display: none; }
+  #filtros-extra.abierto { display: block; }
+  .mas-filtros { display: block; margin: 16px auto 0; padding: 9px 22px; border: 1px solid #050f45; border-radius: 24px; background: #fff; color: #050f45; font-size: 15px; font-weight: 600; }
+  .mas-filtros[aria-expanded="true"] { margin-bottom: 20px; }
+}
+
+@media (max-width: 767px) {
+  #map { height: 300px; }
+  /* Controles del mapa: el color arriba y las regiones abajo, en una fila que se desliza */
+  #map .leaflet-bottom.leaflet-left { top: 0; bottom: auto; right: 0; }
+  #map .mapa-leyenda { justify-content: center; margin: 0 auto; float: none; }
+  #map .leaflet-bottom.leaflet-right { left: 0; justify-content: center; }
+  #map .mapa-regiones { display: flex; margin: 0 !important; overflow-x: auto; scrollbar-width: none; }
+  #map .mapa-regiones button { flex: none; margin: 0; padding: 7px 6px; font-size: 12px; }
+  #map .leaflet-control-zoom { display: none; }
+
+  #orden-title { flex: 0 0 100%; max-width: 100%; margin-bottom: 10px; padding: 0 !important; text-align: center; font-size: 18px; }
+  #filtros-ordenamiento { flex-wrap: nowrap; gap: 6px; margin-left: 0; margin-right: 0; }
+  #filtros-ordenamiento .btn { padding: 11px 12px; font-size: 11px; white-space: nowrap; }
+
+  /* La misma tarjeta, a lo ancho */
+  .course { max-width: 420px; }
+  .cardBeca { max-width: none; height: auto; padding: 14px 14px 18px; }
+  .cardBeca .portada { height: 130px; }
+  .cardBeca .portada-destino { font-size: 24px; }
+  .cardBeca .card-title { height: auto; font-size: 18px; line-height: 1.3; }
+  .cardBeca p:not(.heading), .cardBeca .difficulty-text { font-size: 15px; }
+  .cardBeca p.requisito { font-size: 14px; }
+
+  #chat-widget .tooltip { display: none; }
+}
+
+/* Chat y cartel del perfil: que entren en la pantalla */
+@media (max-width: 767px) {
+  #chat-icon { width: 52px; height: 52px; }
+  #chat-container { position: fixed; right: 10px; bottom: 84px; left: 10px; width: auto; height: auto; max-height: none; top: 90px; }
+  #chat-messages { flex: 1; height: auto; }
+  .popup-container { width: calc(100% - 32px); max-width: 420px; max-height: calc(100vh - 32px); padding: 24px 20px; overflow-y: auto; box-sizing: border-box; }
+  .popup-container .popup-title { padding: 0 20px; font-size: 20px; }
+  .popup-container .popup-image { width: 100%; }
+  .popup-container .btn { display: block; margin: 8px 0 0; }
+}

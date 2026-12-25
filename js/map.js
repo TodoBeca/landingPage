@@ -27,9 +27,9 @@
     Tuvalu: [-8.5, 179.2],
   };
 
+  const tactil = window.matchMedia("(pointer: coarse)").matches;
   let mapa;
   let conteo = {};
-  let iniciado = false;
 
   const color = (n) =>
     (NIVELES.find((nivel) => n >= nivel.desde) || { color: SIN_BECAS }).color;
@@ -150,8 +150,6 @@
   }
 
   async function iniciar() {
-    if (iniciado) return;
-    iniciado = true;
     const aviso = document.createElement("div");
     aviso.className = "mapa-aviso";
     aviso.textContent = "Buscando becas en cada país…";
@@ -166,7 +164,9 @@
         scrollWheelZoom: false,
         zoomControl: false,
         zoomSnap: 0.25,
-        minZoom: 1,
+        minZoom: tactil ? 0 : 1,
+        // Con un dedo se baja por la página; el mapa se mueve con dos
+        dragging: !tactil,
         maxZoom: 7,
         maxBounds: [[-75, -200], [85, 200]],
         attributionControl: false,
@@ -190,8 +190,5 @@
     }
   }
 
-  // En pantallas chicas el mapa está oculto: no se carga hasta que haga falta
-  const pantallaGrande = window.matchMedia("(min-width: 1200px)");
-  if (pantallaGrande.matches) iniciar();
-  else pantallaGrande.addEventListener("change", (e) => e.matches && iniciar());
+  iniciar();
 })();

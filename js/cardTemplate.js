@@ -1,9 +1,5 @@
 const isLoggedIn = estaLogueado();
 
-function isMobileDevice() {
-  return window.innerWidth <= 992; // más preciso que screen.width para layouts
-}
-
 function obtenerDescripcionDificultad(dificultad) {
   if (!dificultad) return "No especificado";
 
@@ -18,8 +14,8 @@ function obtenerDescripcionDificultad(dificultad) {
   return niveles[dificultad] || { texto: "No especificado", iconos: "" };
 }
 
-// 🎯 Tarjeta para escritorio
-function renderCardDesktop(beca, ReqMeet) {
+// Tarjeta de una beca, igual en computadora y celular
+function cardBeca(beca, ReqMeet) {
   const dificultadInfo = obtenerDescripcionDificultad(beca.dificultad);
 
   return `
@@ -85,35 +81,3 @@ function avisoRequisitos(ReqMeet) {
   }
   return `<p class="requisito requisito-falta"><i class="fa-solid fa-user-pen"></i>Completá tu perfil para saber si cumplís</p>`;
 }
-
-// 📱 Tarjeta simplificada para mobile
-function renderCardMobile(beca, ReqMeet) {
-  return `
-<a href="/templateBeca.html?id=${
-    beca._id
-  }" class="d-block text-decoration-none text-dark">
-  <div class="cardBecaMobile shadow-sm bg-white rounded">
-    ${portadaBeca(beca)}
-    <h6 class="card-title text-primary font-weight-bold m-0">${
-      beca.nombreBeca
-    }</h6>
-    <p class="card-type text-secondary m-0">${
-      beca.tipoBeca || "No especificado"
-    }</p>
-    <p class="text-muted m-0" style="font-size: 0.85rem;">Cierre: ${
-      formatearFecha(beca.fechaFinAplicacion) || "No disponible"
-    }</p>
-    ${isLoggedIn ? avisoRequisitos(ReqMeet) : ""}
-  </div>
-</a>
-  `;
-}
-
-// 🌐 Decide qué tipo de tarjeta renderizar
-const cardBeca = (beca, ReqMeet) => {
-  if (isMobileDevice()) {
-    return renderCardMobile(beca, ReqMeet);
-  } else {
-    return renderCardDesktop(beca, ReqMeet);
-  }
-};
