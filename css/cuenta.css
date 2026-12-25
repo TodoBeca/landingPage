@@ -61,3 +61,7 @@
 /* Chrome pinta de celeste los datos guardados */
 .dato .form-control:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #fff inset; -webkit-text-fill-color: #2b3444; }
 @media (max-width: 400px) { .cuenta p.cuenta-separa { gap: 10px; font-size: 14px; } }
+/* Sin botones a la derecha, el menú queda igual al centro */
+@media (min-width: 992px) {
+  .pagina-ingreso .site-logo, .pagina-ingreso #authContainer { flex: 1 1 0; }
+}
