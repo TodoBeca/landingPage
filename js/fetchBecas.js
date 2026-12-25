@@ -1,5 +1,6 @@
 let becas = [];
 let becasFiltradas = [];
+let areasElegidas = []; // áreas del filtro "¿Qué querés estudiar?"
 
 // Estados para el ordenamiento
 let ordenDestacadas = null; // null, "asc", "desc"
@@ -132,7 +133,19 @@ function mostrarBecasFiltradas() {
   const becasPagina = becasFiltradas.slice(inicio, fin);
 
   // Mostrar las becas de la página actual
+  let grupo = null;
   becasPagina.forEach((beca) => {
+    if (areasElegidas.length > 0) {
+      const nivel = cercaniaArea(beca, areasElegidas);
+      if (nivel !== grupo) {
+        grupo = nivel;
+        const delGrupo = becasFiltradas.filter(
+          (b) => cercaniaArea(b, areasElegidas) === nivel
+        );
+        container.appendChild(tituloGrupoArea(nivel, delGrupo, areasElegidas));
+      }
+    }
+
     const card = document.createElement("div");
     const ReqMeet = usuario ? cumpleRequisitos(usuario, beca) : null;
 
@@ -463,7 +476,7 @@ function filtrarBecas() {
       return false;
     }
 
-    if (selectedArea.length > 0 && !selectedArea.includes(beca.areaEstudio)) {
+    if (selectedArea.length > 0 && !cercaniaArea(beca, selectedArea)) {
       return false;
     }
 
@@ -483,8 +496,16 @@ function filtrarBecas() {
     return true;
   });
 
+  areasElegidas = selectedArea;
+
   // Aplicar ordenamientos
   becasFiltradas.sort((a, b) => {
+    // Primero las del área elegida, después las cercanas y al final las abiertas
+    if (selectedArea.length > 0) {
+      const dif = cercaniaArea(a, selectedArea) - cercaniaArea(b, selectedArea);
+      if (dif) return dif;
+    }
+
     if (ordenDestacadas === "asc") {
       if (a.destacada && !b.destacada) return -1;
       if (!a.destacada && b.destacada) return 1;
