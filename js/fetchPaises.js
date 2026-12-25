@@ -147,6 +147,8 @@ function iniciarBuscadorPaises(paises) {
   const nombres = paises
     .map((p) => p.nombre)
     .sort((a, b) => a.localeCompare(b, "es"));
+  document.getElementById("total-paises").textContent =
+    `${nombres.length} países disponibles`;
   let elegido = "";
   let activo = 0;
 
