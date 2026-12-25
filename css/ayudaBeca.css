@@ -1,16 +1,20 @@
 /* Página de una beca: si cumplís los requisitos y botón de asesoramiento */
-.ayuda-beca { display: flex; align-items: center; gap: 16px; margin: 10px 15px 26px; padding: 16px 0; border-top: 1px solid #e3e8ee; border-bottom: 1px solid #e3e8ee; }
+.ayuda-beca { display: flex; align-items: center; gap: 18px; margin: 10px 15px 26px; padding: 22px 0; border-top: 1px solid #e3e8ee; border-bottom: 1px solid #e3e8ee; }
 .ayuda-beca[hidden] { display: none; }
 .ayuda-beca > i { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #eef2f6; color: #56606e; font-size: 16px; }
 .ayuda-si > i { background: #e2f6ec; color: #17694a; }
 .ayuda-no > i { background: #fbeaec; color: #a03142; }
 .ayuda-beca > div { flex: 1; min-width: 0; }
-.ayuda-beca strong { color: #050f45; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.ayuda-beca > .ayuda-accion { flex: none; margin-left: 20px; text-align: center; }
+.ayuda-accion small { display: block; margin-top: 7px; color: #56606e; font-size: 13.5px; }
+.ayuda-beca strong { color: #050f45; font-size: 18px; font-weight: 700; line-height: 1.35; }
 .ayuda-beca p { margin: 1px 0 0; color: #56606e; font-size: 15px; font-weight: 400; line-height: 1.5; }
 .ayuda-beca a { color: #050f45; font-weight: 600; text-decoration: underline; }
 .ayuda-boton { flex: none; padding: 11px 24px; border: 0; border-radius: 24px; background: #050f45; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
 .ayuda-boton:hover, .ayuda-boton:focus { background: #14226e; }
 @media (max-width: 767px) {
   .ayuda-beca { flex-wrap: wrap; gap: 12px 14px; margin: 12px 0 22px; }
+  .ayuda-beca { align-items: flex-start; }
+  .ayuda-beca > .ayuda-accion { width: 100%; flex: 1 1 100%; margin: 4px 0 0; }
   .ayuda-boton { width: 100%; }
 }
