@@ -62,6 +62,15 @@
       href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
     />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+      .buscador-paises { position: relative; }
+      .buscador-paises input { height: 44px; padding: 0 18px; border-radius: 30px; font-size: 16px; }
+      .buscador-paises .dropdown-menu { top: 48px; left: 0; right: 0; width: 100%; max-width: none; margin: 0; transform: none; }
+      .buscador-paises .dropdown-item[hidden] { display: none; }
+      .buscador-paises .dropdown-item.activo { background: #e9ecef; }
+      .buscador-aviso { margin: 0; padding: 8px 18px; font-size: 14px; }
+      .total-paises { display: block; margin: 6px 0 0 18px; color: #6c757d; }
+    </style>
   </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
@@ -267,26 +276,24 @@
         <div class="mobile-list" style="display: none">
           <div class="dropdown-container">
             <div class="dropdown">
-              <label for="select-pais-mobile"
+              <label for="buscadorPaisesMobile"
                 >Elegí el pais en el que te gustaría estudiar</label
               >
 
-              <div class="dropdown">
-                <button
-                  class="btn btn-primary dropdown-toggle btn-pill w-100"
-                  type="button"
-                  id="dropdownMenuButton"
-                  data-toggle="dropdown"
-                  aria-haspopup="true"
+              <div class="dropdown buscador-paises">
+                <input
+                  type="text"
+                  id="buscadorPaisesMobile"
+                  class="form-control"
+                  placeholder="Escribí un país"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
                   aria-expanded="false"
-                >
-                  Seleccionar país
-                </button>
-                <div
-                  class="dropdown-menu"
-                  id="dropdownPaisesMobile"
-                  aria-labelledby="dropdownMenuButton"
-                ></div>
+                  aria-controls="dropdownPaisesMobile"
+                />
+                <div class="dropdown-menu" id="dropdownPaisesMobile"></div>
+                <small id="totalPaisesMobile" class="total-paises"></small>
               </div>
 
               <div
@@ -312,24 +319,22 @@
             <h4 class="">Filtrar Busqueda</h4>
             <div class="dropdown-container">
               <div class="dropdown">
-                <label for="select-pais">Filtrar por país de destino</label>
+                <label for="buscadorPaises">Filtrar por país de destino</label>
 
-                <div class="dropdown">
-                  <button
-                    class="btn btn-primary dropdown-toggle btn-pill w-100"
-                    type="button"
-                    id="dropdownMenuButton"
-                    data-toggle="dropdown"
-                    aria-haspopup="true"
+                <div class="dropdown buscador-paises">
+                  <input
+                    type="text"
+                    id="buscadorPaises"
+                    class="form-control"
+                    placeholder="Escribí un país"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
                     aria-expanded="false"
-                  >
-                    Seleccionar país
-                  </button>
-                  <div
-                    class="dropdown-menu"
-                    id="dropdownPaises"
-                    aria-labelledby="dropdownMenuButton"
-                  ></div>
+                    aria-controls="dropdownPaises"
+                  />
+                  <div class="dropdown-menu" id="dropdownPaises"></div>
+                  <small id="totalPaises" class="total-paises"></small>
                 </div>
 
                 <div
@@ -718,6 +723,7 @@
     <script src="config.js"></script>
     <script src="js/map.js"></script>
     <script src="js/locations.js"></script>
+    <script src="js/buscadorPaises.js"></script>
     <script src="js/fetchBecas.js"></script>
     <script src="js/cardTemplate.js"></script>
     <script src="js/logFilter.js"></script>
