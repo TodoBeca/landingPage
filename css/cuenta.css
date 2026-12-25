@@ -52,3 +52,12 @@
 @media (max-width: 575px) {
   .cuenta-caja { padding: 22px 18px; }
 }
+
+.cuenta p.cuenta-bajada { margin: -12px 0 26px; font-size: 16px; line-height: 1.5; text-align: center; }
+.cuenta p.cuenta-separa { display: flex; align-items: center; gap: 14px; margin: 26px 0 16px; font-size: 15px; white-space: nowrap; }
+.cuenta-separa::before, .cuenta-separa::after { content: ""; flex: 1; border-top: 1px solid #e3e8ee; }
+.cuenta .servicio-boton.claro { padding: 12px 30px; border: 1.5px solid #050f45; background: #fff; color: #050f45; text-align: center; }
+.cuenta .servicio-boton.claro:hover { background: #f3f8f8; }
+/* Chrome pinta de celeste los datos guardados */
+.dato .form-control:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #fff inset; -webkit-text-fill-color: #2b3444; }
+@media (max-width: 400px) { .cuenta p.cuenta-separa { gap: 10px; font-size: 14px; } }
