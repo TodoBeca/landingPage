@@ -175,7 +175,7 @@ function cuando(beca) {
   if (dias <= 1) return `Cierra ${dias ? "mañana" : "hoy"}: si te interesa, es ahora.`;
   if (dias <= 30) return `Cierra ${fecha}, así que es momento de ponerse en marcha.`;
   if (dias <= 90) return `Cierra ${fecha}: estás a tiempo de preparar una buena postulación.`;
-  return `Cierra ${fecha} de ${f.anio}, así que podés prepararla con calma y llegar con una gran postulación.`;
+  return `La convocatoria cierra ${fecha} de ${f.anio}. Las postulaciones que se destacan se empiezan a preparar meses antes, y ese momento es ahora.`;
 }
 
 // Devuelve los párrafos. Sin sesión no se dice la institución, qué cubre ni qué pide.
