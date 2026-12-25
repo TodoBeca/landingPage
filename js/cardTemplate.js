@@ -39,31 +39,12 @@ function renderCardDesktop(beca, ReqMeet) {
               beca.destacada ? '<span class="cardBeca-destacada">⭐</span>' : ""
             }
           </div>
-          <p class="card-country text-secondary m-0 ${
-            Array.isArray(beca.paisDestino) &&
-            beca.paisDestino.length > 1 &&
-            Array.isArray(beca.regionDestino) &&
-            beca.regionDestino.length > 1
-              ? "mt-1"
-              : "mt-2"
-          }">
-            ${
-              Array.isArray(beca.paisDestino)
-                ? beca.paisDestino.length > 1
-                  ? "Multiples destinos"
-                  : beca.paisDestino[0]
-                : beca.paisDestino
-            }
-            -
-            ${
-              Array.isArray(beca.regionDestino)
-                ? beca.regionDestino.length > 1
-                  ? "Multiples regiones"
-                  : beca.regionDestino[0]
-                : beca.regionDestino
-            }
-          </p>
-          <h6 class="card-title text-primary font-weight-bold m-0 mt-2">${
+          <p class="card-country text-secondary">${
+            [].concat(beca.regionDestino).length > 1
+              ? "Varias regiones"
+              : [].concat(beca.regionDestino)[0] || ""
+          }</p>
+          <h6 class="card-title text-primary font-weight-bold" title="${beca.nombreBeca.replace(/"/g, "&quot;")}">${
             beca.nombreBeca
           }</h6>
           <p class="card-type text-secondary m-0 mt-2 font-weight-bold">${

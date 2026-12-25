@@ -26,9 +26,15 @@
 }
 
 /* Tarjetas del listado: borde fino en lugar del resplandor */
-.cardBeca { height: auto; min-height: 400px; border: 1px solid #dfe5ec; background: #fff; box-shadow: 0 3px 12px rgba(5, 15, 69, 0.07); transition: box-shadow 0.2s, transform 0.2s; }
+.cardBeca { height: 400px; border: 1px solid #dfe5ec; background: #fff; box-shadow: 0 3px 12px rgba(5, 15, 69, 0.07); transition: box-shadow 0.2s, transform 0.2s; }
 .cardBeca::before, .cardBeca::after { content: none; }
 .cardBeca:hover { box-shadow: 0 10px 26px rgba(5, 15, 69, 0.16); transform: translateY(-3px); }
 .cardBeca .card-difficulty { white-space: nowrap; }
 .cardBeca .difficulty-icons { font-size: 9px; letter-spacing: 1px; vertical-align: 1px; }
 .cardBeca .difficulty-text { font-size: 13.5px; }
+/* Cada dato siempre a la misma altura: el nombre ocupa 4 renglones, tenga los que tenga */
+.cardBeca .card-country { height: 21px; margin: 8px 0 0; overflow: hidden; line-height: 21px; text-overflow: ellipsis; white-space: nowrap; }
+.cardBeca .card-title { display: -webkit-box; height: 78px; margin: 6px 0 0; overflow: hidden; font-size: 16px; line-height: 19.5px; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.cardBeca .card-type { height: 21px; margin-top: 8px !important; overflow: hidden; line-height: 21px; text-overflow: ellipsis; white-space: nowrap; }
+.cardBeca .card-difficulty { height: 21px; margin-top: 6px !important; line-height: 21px; }
+.cardBeca .card-back { margin-top: 6px; }
