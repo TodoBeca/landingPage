@@ -56,6 +56,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portadaBeca.css" />
     <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/pregunta.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -180,21 +181,17 @@
           <div class="site-section" id="map-section">
             <div class="row justify-content-center" data-aos="fade-up">
               <div id="index-container" class="col-lg-11 text-center pt-5 px-5">
-                <div class="container text-center">
-                  <div id="title-section" class="mx-auto w-75">
-                    <h1 id="index-title" class="text-primary">
-                      El portal de becas para estudiantes latinoamericanos
-                    </h1>
-
-                    <p class="text-primary m-0">
-                      Encontrá oportunidades para estudiar en el exterior en un
-                      solo lugar.
-                    </p>
-                    <p class="text-primary pb-2">
-                      Accedé a convocatorias actualizadas y herramientas que te
-                      acercan a tu próximo destino académico.
-                    </p>
+                <div class="pregunta">
+                  <p class="pregunta-lema">
+                    El portal de becas para estudiantes latinoamericanos
+                  </p>
+                  <h1>¿A dónde querés ir a estudiar?</h1>
+                  <div class="pregunta-datos">
+                    <div><strong id="dato-becas">&nbsp;</strong>becas abiertas</div>
+                    <div><strong id="dato-paises">&nbsp;</strong>países de destino</div>
                   </div>
+                  <p class="pregunta-ayuda">Tocá un país en el mapa y mirá sus becas.</p>
+                  <a href="#site-section" class="pregunta-boton">Ver todas las becas</a>
                 </div>
 
                 <div id="map" class="rounded d-xl-block" style="display: none">
@@ -813,6 +810,7 @@
     <script src="js/map.js"></script>
     <script src="js/buscadorPaises.js"></script>
     <script src="js/fetchBecas.js"></script>
+    <script src="js/pregunta.js"></script>
     <script src="js/portadaBeca.js"></script>
     <script src="js/cardTemplate.js"></script>
     <script src="js/logFilter.js"></script>

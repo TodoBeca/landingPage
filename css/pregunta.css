@@ -1,0 +1,37 @@
+/* Encabezado de la home: la pregunta a un costado y el mapa al otro */
+.map-section { height: auto; min-height: 0; }
+#map-section { padding-bottom: 20px; }
+#site-section { scroll-margin-top: 60px; }
+.pregunta { text-align: left; }
+.pregunta .pregunta-lema { margin: 0 0 14px; color: #1d8577; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.pregunta h1 { margin: 0; color: #050f45; font-size: 50px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+.pregunta-datos { display: flex; gap: 26px; margin: 28px 0 24px; }
+.pregunta-datos[hidden] { display: none; }
+.pregunta-datos div { padding-left: 14px; border-left: 4px solid #68d5c0; color: #56606e; font-size: 15px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+.pregunta-datos strong { display: block; min-width: 1.6em; color: #050f45; font-size: 54px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.pregunta .pregunta-ayuda { margin: 0 0 22px; color: #56606e; font-size: 17px; font-weight: 400; }
+.pregunta-boton { display: inline-block; padding: 14px 30px; border-radius: 30px; background: #050f45; color: #fff; font-size: 16px; font-weight: 700; }
+.pregunta-boton:hover, .pregunta-boton:focus { background: #14226e; color: #fff; }
+
+@media (min-width: 1200px) {
+  #index-container { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; align-items: center; padding-top: 34px !important; }
+  #map { width: 100%; height: 540px; }
+}
+@media (min-width: 1200px) and (max-width: 1299px) {
+  #index-container { grid-template-columns: 330px minmax(0, 1fr); gap: 16px; padding-left: 15px !important; padding-right: 15px !important; }
+  .pregunta h1 { font-size: 46px; }
+  .pregunta-datos strong { font-size: 48px; }
+  .pregunta-datos { gap: 18px; }
+}
+/* Sin mapa a la vista: más compacto */
+@media (max-width: 1199px) {
+  .pregunta { padding: 10px 15px 0; text-align: center; }
+  .pregunta-datos { justify-content: center; text-align: left; }
+  .pregunta .pregunta-ayuda { display: none; }
+}
+@media (max-width: 575px) {
+  .pregunta .pregunta-lema { font-size: 14px; }
+  .pregunta h1 { font-size: 36px; }
+  .pregunta-datos { margin: 22px 0 22px; }
+  .pregunta-datos strong { font-size: 46px; }
+}

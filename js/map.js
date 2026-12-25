@@ -13,7 +13,7 @@
   ];
   const SIN_BECAS = "#e4e7ec";
   const REGIONES = {
-    Mundo: [[-54, -128], [71, 156]],
+    Mundo: [[-54, -168], [72, 179]],
     Europa: [[35, -12], [66, 42]],
     "América Latina": [[-54, -115], [32, -34]],
     Asia: [[-9, 30], [54, 148]],
