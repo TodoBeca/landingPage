@@ -17,7 +17,8 @@ async function updateUser(updatedData) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${usuario.token}`,
         },
-        body: JSON.stringify(updatedData),
+        // El servidor pide el email para aceptar el cambio
+        body: JSON.stringify({ ...updatedData, userEmail: usuario.email }),
       }
     );
 
@@ -821,7 +822,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${usuario.token}`,
               },
-              body: JSON.stringify({ imagen: result.secure_url }),
+              body: JSON.stringify({
+                imagen: result.secure_url,
+                userEmail: usuario.email,
+              }),
             }
           );
 
