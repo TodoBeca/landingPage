@@ -63,6 +63,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const userData = {
       email: getValue("email"),
       password: getValue("password"),
+      // El servidor pide el nombre también acá
+      firstName: getValue("firstName", ""),
+      lastName: getValue("lastName", ""),
       personalData: {
         firstName: getValue("firstName", ""),
         lastName: getValue("lastName", ""),

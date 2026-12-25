@@ -101,14 +101,18 @@ document.addEventListener("DOMContentLoaded", function () {
             sessionStorage.setItem("usuario", JSON.stringify(usuarioData));
           }
 
-          const referrer = document.referrer || "";
-          if (referrer.includes("reset-password.html")) {
-            window.location.href = "/index.html";
-          } else if (referrer !== "") {
-            window.location.href = referrer;
-          } else {
-            window.location.href = "/index.html";
-          }
+          // Se vuelve a la página del sitio donde estaba, salvo a las de la cuenta
+          let volver = "/index.html";
+          try {
+            const anterior = new URL(document.referrer);
+            if (
+              anterior.origin === window.location.origin &&
+              !/(login|register|recover|reset-password)/.test(anterior.pathname)
+            ) {
+              volver = anterior.href;
+            }
+          } catch {} // sin página anterior
+          window.location.href = perfilIncompleto ? "/profile.html" : volver;
         } else if (response.status === 402) {
           // Mostrar modal de verificación
           const verificationModal = document.createElement("div");
