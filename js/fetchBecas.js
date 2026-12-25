@@ -597,6 +597,11 @@ async function fetchBecas() {
     becasFiltradas = [...becas];
     actualizarContadorBecas(becasFiltradas.length);
 
+    // Al destacar una beca desde el panel, el botón aparece solo
+    document.getElementById("btnOrdenDestacadas").hidden = !becas.some(
+      (beca) => beca.destacada
+    );
+
     const container = document.getElementById("becas-container");
     document.getElementById("selected-idiomas");
     const dropdownRegion = document.getElementById("dropdownRegion");
