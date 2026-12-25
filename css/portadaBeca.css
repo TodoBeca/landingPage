@@ -29,3 +29,6 @@
 .cardBeca { border: 1px solid #dfe5ec; background: #fff; box-shadow: 0 3px 12px rgba(5, 15, 69, 0.07); transition: box-shadow 0.2s, transform 0.2s; }
 .cardBeca::before, .cardBeca::after { content: none; }
 .cardBeca:hover { box-shadow: 0 10px 26px rgba(5, 15, 69, 0.16); transform: translateY(-3px); }
+.cardBeca .card-difficulty { white-space: nowrap; }
+.cardBeca .difficulty-icons { font-size: 9px; letter-spacing: 1px; vertical-align: 1px; }
+.cardBeca .difficulty-text { font-size: 13.5px; }
