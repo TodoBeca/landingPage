@@ -131,6 +131,15 @@ function apoyo(beca) {
   return empezar(gastos.length + (c.estipendio ? 1 : 0) >= 3 ? `${cubre}. Vos ocupate de ${investiga(beca) ? "investigar" : "estudiar"}.` : `${cubre}.`);
 }
 
+function tiempos(beca) {
+  const duracion = textoDuracion(beca.duracion);
+  const inicio = textoInicio(beca);
+  const cuanto = duracion && (/^(De|Hasta|Desde)/.test(duracion) ? `dura ${duracion[0].toLowerCase()}${duracion.slice(1)}` : `dura ${duracion}`);
+  const desde = inicio && `empieza en ${inicio.toLowerCase()}`;
+  const frase = [cuanto, desde].filter(Boolean).join(" y ");
+  return frase ? `El programa ${frase}.` : "";
+}
+
 function lugares(beca) {
   if (beca.cantCupos === 1) return "Hay un solo lugar, así que cada detalle de la postulación cuenta.";
   if (beca.cantCupos > 1) return `Hay ${beca.cantCupos} lugares, y uno puede ser el tuyo.`;
@@ -173,7 +182,7 @@ function cuando(beca) {
 function relatoBeca(beca, completo) {
   const primero = [apertura(beca, completo), comoSeVive(beca)];
   const segundo = completo
-    ? [apoyo(beca), lugares(beca), paraQuien(beca), cuando(beca)]
+    ? [apoyo(beca), tiempos(beca), lugares(beca), paraQuien(beca), cuando(beca)]
     : [cuando(beca)];
   return [primero, segundo].map((p) => p.filter(Boolean).join(" "));
 }

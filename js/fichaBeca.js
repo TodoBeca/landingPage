@@ -179,7 +179,14 @@ function queNecesitas(beca) {
   const libre = [];
   if (!r.edadMax) libre.push("límite de edad");
   if (!r.promedioMin) libre.push("promedio mínimo");
-  return { items, nota: libre.length ? `No figura ${libre.join(" ni ")}.` : "" };
+  if (!idiomas.length && !r.idiomaCondicion) libre.push("nivel de idioma");
+  if (!r.examenesRequeridos?.length) libre.push("exámenes");
+  if (!r.cartaRecomendacion) libre.push("carta de recomendación");
+  if (!r.avalUnivProcedencia && !r.avalUnivDestino) libre.push("aval de una universidad");
+  return {
+    items,
+    nota: libre.length ? `No figura que pida ${unir(libre, "disjunction").replace(/ (o|u) (?=[^,]*$)/, " ni ")}.` : "",
+  };
 }
 
 function quienesPueden(beca) {
@@ -214,6 +221,25 @@ function ponerDesplegable(destino, titulo, items) {
   destino.appendChild(d);
 }
 
+// Todos los datos cargados, en renglones. Sin sesión se ven solo los básicos.
+function detalles(beca, conSesion) {
+  const destinos = sinDuplicar(beca.paisDestino).map((p) => (p === "Taiwan" ? "Taiwán" : p));
+  const area = limpio(beca.areaEstudio);
+  const apertura = fechaLarga(beca.fechaInicioAplicacion);
+  const cierre = fechaLarga(beca.fechaFinAplicacion);
+  const sede = limpio(beca.universidadDestino);
+  const filas = [
+    ["Tipo de beca", beca.tipoBeca],
+    ["Área de estudio", /^abiert/i.test(area) ? "Abierta a distintas áreas" : area],
+    [destinos.length > 1 ? "Destinos" : "Destino", esTodaEuropa(beca) ? `Europa (${destinos.length} países)` : unir(destinos)],
+    conSesion && ["Dónde se estudia", sede],
+    conSesion && ["Quién la otorga", limpio(beca.entidadBecaria)],
+    ["Inscripción", apertura && cierre ? `Del ${apertura} al ${cierre}` : cierre ? `Hasta el ${cierre}` : apertura ? `Desde el ${apertura}, sin cierre fijo` : "Sin fecha fija"],
+    conSesion && ["Lugares", beca.cantCupos ? `${beca.cantCupos}` : ""],
+  ];
+  return filas.filter((f) => f && f[1]);
+}
+
 function mostrarFicha(beca, conSesion) {
   const porId = (id) => document.getElementById(id);
   const destinos = sinDuplicar(beca.paisDestino);
@@ -245,6 +271,17 @@ function mostrarFicha(beca, conSesion) {
     cuadro.appendChild(div);
   });
 
+  // Todos los datos
+  const tabla = porId("ficha-detalles");
+  tabla.innerHTML = "";
+  detalles(beca, conSesion).forEach(([nombre, valor]) => {
+    const div = document.createElement("div");
+    div.innerHTML = "<dt></dt><dd></dd>";
+    div.firstChild.textContent = nombre;
+    div.lastChild.textContent = valor;
+    tabla.appendChild(div);
+  });
+
   // Presentación
   const intro = porId("ficha-intro");
   intro.innerHTML = "";
@@ -253,9 +290,7 @@ function mostrarFicha(beca, conSesion) {
     p.textContent = texto;
     intro.appendChild(p);
   });
-  if (destinos.length > 3) ponerDesplegable(intro, `Ver los ${destinos.length} países de destino`, unir(destinos));
-  const sede = limpio(beca.universidadDestino);
-  if (conSesion && listaDeSedes(sede)) ponerDesplegable(intro, "Ver las universidades", sede);
+  if (esTodaEuropa(beca)) ponerDesplegable(intro, `Ver los ${destinos.length} países de destino`, unir(destinos));
 
   // Quiénes pueden postularse
   const quienes = porId("ficha-quienes");
