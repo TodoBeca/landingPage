@@ -1,0 +1,26 @@
+/* Portada de las becas sin foto */
+.portada { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100px; padding: 12px 14px; border-radius: 8px; overflow: hidden; color: #fff; text-align: left; }
+.portada i { position: absolute; top: 50%; right: -6px; transform: translateY(-50%) rotate(-8deg); font-size: 78px; opacity: 0.16; }
+.portada span { position: relative; }
+.portada-tipo { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3; text-transform: uppercase; opacity: 0.85; }
+.portada-destino { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.portada-grado { background: linear-gradient(120deg, #14695f, #3aa899); }
+.portada-maestria { background: linear-gradient(120deg, #050f45, #2b6f94); }
+.portada-doctorado { background: linear-gradient(120deg, #2a2560, #6157a8); }
+.portada-posdoctorado { background: linear-gradient(120deg, #4a2350, #94568f); }
+.portada-investigacion { background: linear-gradient(120deg, #1c4a3a, #6d9a4c); }
+
+.cardBecaMobile .portada { height: 150px; margin-bottom: 8px; padding: 16px 18px; }
+.cardBecaMobile .portada i { font-size: 110px; }
+.cardBecaMobile .portada-destino { font-size: 26px; }
+
+.becaTemplate-image:has(.portada) { height: 200px; margin-bottom: 16px; }
+.becaTemplate-image .portada { height: 100%; padding: 28px 32px; }
+.becaTemplate-image .portada i { right: 10px; font-size: 170px; }
+.becaTemplate-image .portada-tipo { font-size: 16px; }
+.becaTemplate-image .portada-destino { font-size: 44px; }
+@media (max-width: 767px) {
+  .becaTemplate-image .portada { padding: 20px; }
+  .becaTemplate-image .portada i { font-size: 150px; }
+  .becaTemplate-image .portada-destino { font-size: 32px; }
+}

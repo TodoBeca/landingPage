@@ -34,8 +34,7 @@ async function fetchBecaDetails(becaId) {
     if (beca.imagen) {
       imagenElement.innerHTML = `<img src="${beca.imagen}" alt="${beca.nombreBeca}" class="becaTemplate-image">`;
     } else {
-      imagenElement.innerHTML =
-        '<div class="no-image-placeholder">No hay imagen disponible</div>';
+      imagenElement.innerHTML = portadaBeca(beca);
     }
 
     const dificultadElement = document.getElementById("beca-dificultad");
