@@ -1,0 +1,49 @@
+/* Página de una beca */
+.ficha { max-width: 1040px; margin: 0 auto; padding: 24px 24px 40px; color: #56606e; }
+.ficha h1 { margin: 26px 0 18px; color: #050f45; font-size: 36px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+.ficha p { margin: 0; color: #56606e; font-size: 17px; font-weight: 400; line-height: 1.65; }
+.ficha .ficha-destacada { margin: 24px 0 -18px; color: #8a6100; font-size: 15px; font-weight: 600; }
+.ficha .ficha-destacada[hidden] { display: none; }
+.ficha .ayuda-beca { margin: 0 0 32px; }
+.ficha .ayuda-beca p { font-size: 15px; line-height: 1.5; }
+.ficha-cuerpo[hidden] { display: none; }
+
+.ficha .ficha-intro > p { max-width: 760px; color: #2b3444; font-size: 20px; line-height: 1.6; }
+.ficha details { margin-top: 10px; }
+.ficha summary { color: #1d8577; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ficha details p { margin-top: 6px; font-size: 15px; line-height: 1.6; }
+
+.ficha-datos { display: flex; flex-wrap: wrap; gap: 20px 52px; margin: 32px 0 44px; }
+.ficha-datos dt { color: #7a8391; font-size: 14px; font-weight: 400; }
+.ficha-datos dd { margin: 2px 0 0; color: #050f45; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.ficha-datos small { display: block; color: #a03142; font-size: 14px; font-weight: 600; }
+
+.ficha-privada { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 44px; margin-bottom: 44px; }
+.ficha h2 { margin: 0 0 14px; color: #050f45; font-size: 19px; font-weight: 700; }
+.ficha-lista { margin: 0; padding: 0; list-style: none; }
+.ficha-lista li { position: relative; padding: 0 0 9px 26px; color: #2b3444; font-size: 16px; font-weight: 400; line-height: 1.45; overflow-wrap: anywhere; }
+.ficha-lista li::before { content: "✓"; position: absolute; left: 0; color: #1d8577; font-weight: 800; }
+.ficha .ficha-nota { margin-top: 4px; color: #7a8391; font-size: 14px; line-height: 1.5; }
+.ficha #ficha-quienes p { font-size: 16px; line-height: 1.5; }
+
+.ficha-relleno span { display: block; height: 12px; margin: 5px 0 17px; border-radius: 6px; background: #e8edf2; }
+.ficha-relleno span:nth-child(1) { width: 62%; }
+.ficha-relleno span:nth-child(2) { width: 84%; }
+.ficha-relleno span:nth-child(3) { width: 50%; }
+.ficha-relleno span:nth-child(4) { width: 71%; }
+.ficha .invitacion-corta { position: absolute; bottom: 14px; left: calc((200% - 44px) / 6); z-index: 2; width: max-content; max-width: 100%; transform: translateX(-50%); font-size: 15px; }
+.ficha .invitacion-corta[hidden] { display: none; }
+
+.ficha-volver { display: inline-block; margin-bottom: 34px; color: #050f45; font-size: 16px; font-weight: 600; }
+.ficha .ficha-aviso { padding-top: 20px; border-top: 1px solid #e3e8ee; color: #7a8391; font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .ficha { padding: 16px 16px 30px; }
+  .ficha h1 { margin: 20px 0 14px; font-size: 25px; }
+  .ficha .ayuda-beca { margin: 16px 0 24px; }
+  .ficha .ficha-intro > p { font-size: 17px; }
+  .ficha-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0 34px; }
+  .ficha-datos dd { font-size: 16px; }
+  .ficha-privada { grid-template-columns: 1fr; gap: 28px; }
+  .ficha .invitacion-corta { top: 78px; bottom: auto; left: 50%; width: 92%; }
+}

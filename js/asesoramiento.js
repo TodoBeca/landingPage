@@ -41,26 +41,16 @@ function configurarBotonAsesoramiento() {
 
 // Resto del código permanece igual...
 function obtenerDatosBeca() {
+  const beca = becaActual || {};
   return {
-    nombre:
-      document.getElementById("beca-nombre")?.textContent ||
-      "Beca no especificada",
-    paisDestino:
-      document.getElementById("beca-pais-destino")?.textContent ||
-      "País no especificado",
-    regionDestino:
-      document.getElementById("beca-region-destino")?.textContent || "",
-    fechaLimite:
-      document.getElementById("beca-fecha-limite")?.textContent ||
-      "Fecha no especificada",
-    tipo:
-      document.getElementById("beca-tipo")?.textContent ||
-      "Tipo no especificado",
-    areaEstudio:
-      document.getElementById("beca-area-estudio")?.textContent ||
-      "Área no especificada",
-    entidad: document.getElementById("beca-entidad")?.textContent || "",
-    duracion: document.getElementById("beca-duracion")?.textContent || "",
+    nombre: beca.nombreBeca || "Beca no especificada",
+    paisDestino: (beca.paisDestino || []).join(", ") || "País no especificado",
+    regionDestino: "",
+    fechaLimite: fechaLarga(beca.fechaFinAplicacion) || "Fecha no especificada",
+    tipo: beca.tipoBeca || "Tipo no especificado",
+    areaEstudio: beca.areaEstudio || "Área no especificada",
+    entidad: beca.entidadBecaria || "",
+    duracion: textoDuracion(beca.duracion) || "No especificada",
   };
 }
 
