@@ -166,16 +166,12 @@ function paraQuien(beca) {
   ]);
 }
 
+// La fecha de cierre ya figura debajo del relato: acá solo se avisa si no hay o si ya pasó.
 function cuando(beca) {
   const dias = diasHasta(beca.fechaFinAplicacion);
   if (dias === null) return "No tiene una fecha de cierre fija: cuanto antes empieces a prepararla, mejor.";
-  const f = partesFecha(beca.fechaFinAplicacion);
-  const fecha = `el ${f.dia} de ${MESES[f.mes - 1]}`;
   if (dias < 0) return "Esta edición ya cerró, pero podemos ayudarte a encontrar otra parecida.";
-  if (dias <= 1) return `Cierra ${dias ? "mañana" : "hoy"}: si te interesa, es ahora.`;
-  if (dias <= 30) return `Cierra ${fecha}, así que es momento de ponerse en marcha.`;
-  if (dias <= 90) return `Cierra ${fecha}: estás a tiempo de preparar una buena postulación.`;
-  return ""; // Falta mucho: alcanza con la fecha que figura debajo del relato
+  return "";
 }
 
 // Devuelve los párrafos. Sin sesión no se dice la institución, qué cubre ni qué pide.
