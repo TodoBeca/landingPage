@@ -1,0 +1,44 @@
+/* Encabezado de la home */
+.map-section { height: auto; min-height: 0; }
+#map-section { padding-bottom: 24px; }
+#site-section { scroll-margin-top: 60px; }
+.bienvenida { position: relative; margin: 0 0 28px; padding: 38px 56px 40px; border-radius: 28px; background: #050f45; overflow: hidden; text-align: left; }
+.bienvenida > *:not(svg) { position: relative; }
+.bienvenida-rutas { position: absolute; top: -20px; right: 0; width: 520px; height: calc(100% + 40px); }
+.bienvenida-rutas circle { stroke: rgba(104, 213, 192, 0.16); stroke-width: 1.5; }
+.bienvenida-rutas path { stroke: #68d5c0; stroke-width: 2.5; stroke-dasharray: 7 8; stroke-linecap: round; animation: ruta 1.4s linear infinite; }
+.bienvenida-rutas .punto { fill: #68d5c0; stroke: rgba(104, 213, 192, 0.25); stroke-width: 9; }
+.bienvenida-rutas .chico { fill: #b8e986; stroke: none; }
+@keyframes ruta { to { stroke-dashoffset: -30; } }
+
+.bienvenida .bienvenida-lema { margin: 0 0 12px; color: #68d5c0; font-size: 16px; font-weight: 600; }
+.bienvenida h1 { margin: 0; color: #fff; font-size: 58px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+.bienvenida h1 .linea { display: block; white-space: nowrap; }
+#pais-rotativo { display: inline-block; margin: 0; padding: 0; border: 0; background: none; color: #68d5c0; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; transition: opacity 0.25s, transform 0.25s; }
+#pais-rotativo:hover, #pais-rotativo:focus-visible { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; outline: none; }
+#pais-rotativo.cambia { opacity: 0; transform: translateY(14px); }
+.bienvenida .bienvenida-datos { margin: 16px 0 24px; color: #d5dbea; font-size: 19px; font-weight: 400; }
+.bienvenida-datos strong { color: #fff; font-weight: 700; }
+.bienvenida-botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.bienvenida-botones a { padding: 13px 28px; border: 2px solid #68d5c0; border-radius: 30px; font-size: 16px; font-weight: 700; }
+.bienvenida-botones .boton-lleno { background: #68d5c0; color: #050f45; }
+.bienvenida-botones .boton-lleno:hover { border-color: #8be3d2; background: #8be3d2; }
+.bienvenida-botones .boton-borde { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.bienvenida-botones .boton-borde:hover { border-color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+@media (max-width: 991px) {
+  .bienvenida { margin: 0 14px; padding: 30px 24px 32px; border-radius: 22px; }
+  .bienvenida h1 { font-size: 36px; }
+  .bienvenida-rutas { right: -190px; }
+  .bienvenida-rutas path, .bienvenida-rutas .punto { display: none; }
+  .bienvenida .bienvenida-lema { font-size: 14px; }
+  .bienvenida .bienvenida-datos { margin: 14px 0 22px; font-size: 16px; }
+}
+@media (max-width: 575px) {
+  .bienvenida h1 { font-size: 30px; }
+  .bienvenida-botones a { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida-rutas path { animation: none; }
+  #pais-rotativo { transition: none; }
+}

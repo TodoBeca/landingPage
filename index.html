@@ -56,6 +56,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portadaBeca.css" />
     <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/bienvenida.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -180,20 +181,33 @@
           <div class="site-section" id="map-section">
             <div class="row justify-content-center" data-aos="fade-up">
               <div id="index-container" class="col-lg-11 text-center pt-5 px-5">
-                <div class="container text-center">
-                  <div id="title-section" class="mx-auto w-75">
-                    <h1 id="index-title" class="text-primary">
-                      El portal de becas para estudiantes latinoamericanos
-                    </h1>
-
-                    <p class="text-primary m-0">
-                      Encontrá oportunidades para estudiar en el exterior en un
-                      solo lugar.
-                    </p>
-                    <p class="text-primary pb-2">
-                      Accedé a convocatorias actualizadas y herramientas que te
-                      acercan a tu próximo destino académico.
-                    </p>
+                <div class="bienvenida">
+                  <svg class="bienvenida-rutas" viewBox="0 0 420 360" fill="none" aria-hidden="true">
+                    <circle cx="300" cy="190" r="70" />
+                    <circle cx="300" cy="190" r="125" />
+                    <circle cx="300" cy="190" r="180" />
+                    <circle cx="300" cy="190" r="235" />
+                    <path d="M60 300 C 130 120, 260 70, 372 118" />
+                    <circle class="punto" cx="60" cy="300" r="6" />
+                    <circle class="punto" cx="372" cy="118" r="6" />
+                    <circle class="punto chico" cx="252" cy="241" r="4" />
+                    <circle class="punto chico" cx="336" cy="250" r="4" />
+                    <circle class="punto chico" cx="237" cy="82" r="4" />
+                  </svg>
+                  <p class="bienvenida-lema">
+                    El portal de becas para estudiantes latinoamericanos
+                  </p>
+                  <h1>
+                    Estudiá con una beca
+                    <span class="linea">en
+                      <button type="button" id="pais-rotativo" title="Ver las becas de este país">el exterior</button></span>
+                  </h1>
+                  <p class="bienvenida-datos" id="bienvenida-datos">
+                    Convocatorias abiertas en todo el mundo, en un solo lugar.
+                  </p>
+                  <div class="bienvenida-botones">
+                    <a href="#site-section" class="boton-lleno">Buscar mi beca</a>
+                    <a href="#servicio" class="boton-borde">Quiero que me ayuden</a>
                   </div>
                 </div>
 
@@ -813,6 +827,7 @@
     <script src="js/map.js"></script>
     <script src="js/buscadorPaises.js"></script>
     <script src="js/fetchBecas.js"></script>
+    <script src="js/bienvenida.js"></script>
     <script src="js/portadaBeca.js"></script>
     <script src="js/cardTemplate.js"></script>
     <script src="js/logFilter.js"></script>
