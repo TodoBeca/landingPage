@@ -1,0 +1,22 @@
+/* Total de becas y orden, a lo ancho de las tarjetas */
+.barra-becas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 408px; margin: 26px auto 24px; padding-left: 0; }
+.barra-becas .barra-total { margin: 0; color: #56606e; font-size: 17px; font-weight: 400; line-height: 1; white-space: nowrap; }
+.barra-total strong { margin-right: 4px; color: #050f45; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+.barra-orden { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.barra-orden span { margin-right: 4px; color: #7a8391; font-size: 15px; font-weight: 400; }
+.barra-orden button { padding: 9px 17px; border: 1px solid #ccd5e0; border-radius: 22px; background: #fff; color: #050f45; font-size: 15px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.barra-orden button:hover { border-color: #050f45; }
+.barra-orden button[aria-pressed="true"] { border-color: #a9e2d6; background: #e2f6f2; color: #14695f; }
+.barra-orden button:focus { outline: 0; }
+.barra-orden button:focus-visible { outline: 3px solid rgba(104, 213, 192, 0.6); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .barra-becas { flex-direction: column; margin-top: 4px; }
+  .barra-orden { justify-content: center; }
+  .barra-orden span { flex: 0 0 100%; margin: 0; text-align: center; }
+}
+/* Mismo ancho que las tarjetas que entran por fila (264 px cada una) */
+@media (min-width: 768px) { .barra-becas { position: relative; left: 12px; max-width: 504px; } }
+@media (min-width: 885px) and (max-width: 991px), (min-width: 1200px) { .barra-becas { max-width: 768px; } }
+@media (min-width: 1527px) { .barra-becas { max-width: 1032px; } }
+@media (min-width: 1879px) { .barra-becas { max-width: 1296px; } }

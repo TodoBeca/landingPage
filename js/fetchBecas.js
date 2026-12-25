@@ -2,10 +2,31 @@ let becas = [];
 let becasFiltradas = [];
 let areasElegidas = []; // áreas del filtro "¿Qué querés estudiar?"
 
-// Estados para el ordenamiento
-let ordenDestacadas = null; // null, "asc", "desc"
-let ordenDificultad = null; // null, "asc", "desc"
-let ordenVencimiento = null; // null, "asc", "desc"
+// Un solo orden a la vez. El primer clic usa la primera opción; el segundo, la inversa.
+const ORDENES = {
+  btnOrdenVencimiento: {
+    nombre: "Fecha de cierre",
+    opciones: ["Cierran antes", "Cierran después"],
+    comparar: (a, b, sentido) => {
+      // Las que no tienen fecha van siempre al final
+      const fechaA = a.fechaFinAplicacion || "";
+      const fechaB = b.fechaFinAplicacion || "";
+      if (!fechaA || !fechaB) return !fechaA - !fechaB;
+      return fechaA.localeCompare(fechaB) * sentido;
+    },
+  },
+  btnOrdenDificultad: {
+    nombre: "Competencia",
+    opciones: ["Menos competencia", "Más competencia"],
+    comparar: (a, b, sentido) => (a.dificultad - b.dificultad) * sentido,
+  },
+  btnOrdenDestacadas: {
+    nombre: "Destacadas",
+    opciones: ["Destacadas primero"],
+    comparar: (a, b) => !!b.destacada - !!a.destacada,
+  },
+};
+let orden = null; // { id, sentido: 1 | -1 }
 
 // Variables para paginación
 let paginaActual = 1;
@@ -512,67 +533,34 @@ function filtrarBecas() {
       if (dif) return dif;
     }
 
-    if (ordenDestacadas === "asc") {
-      if (a.destacada && !b.destacada) return -1;
-      if (!a.destacada && b.destacada) return 1;
-    } else if (ordenDestacadas === "desc") {
-      if (a.destacada && !b.destacada) return 1;
-      if (!a.destacada && b.destacada) return -1;
-    }
-
-    if (ordenDificultad === "asc") {
-      if (a.dificultad !== b.dificultad) return a.dificultad - b.dificultad;
-    } else if (ordenDificultad === "desc") {
-      if (a.dificultad !== b.dificultad) return b.dificultad - a.dificultad;
-    }
-
-    if (ordenVencimiento === "asc") {
-      const fechaA = new Date(a.fechaFinAplicacion);
-      const fechaB = new Date(b.fechaFinAplicacion);
-      if (fechaA !== fechaB) return fechaA - fechaB;
-    } else if (ordenVencimiento === "desc") {
-      const fechaA = new Date(a.fechaFinAplicacion);
-      const fechaB = new Date(b.fechaFinAplicacion);
-      if (fechaA !== fechaB) return fechaB - fechaA;
-    }
-
-    return 0;
+    return orden ? ORDENES[orden.id].comparar(a, b, orden.sentido) : 0;
   });
 
   actualizarContadorBecas(becasFiltradas.length);
   mostrarBecasFiltradas();
 }
 
-function alternarOrden(boton, criterio) {
-  const flecha = boton.querySelector(".flecha");
+// Un clic ordena, otro invierte y el siguiente vuelve al orden original
+function alternarOrden(id) {
+  const { opciones } = ORDENES[id];
+  if (orden?.id !== id) orden = { id, sentido: 1 };
+  else if (orden.sentido === 1 && opciones[1]) orden = { id, sentido: -1 };
+  else orden = null;
 
-  if (criterio === "destacadas") {
-    ordenDestacadas = ordenDestacadas === "asc" ? "desc" : "asc";
-    flecha.classList.toggle("icon-arrow-down", ordenDestacadas === "desc");
-    flecha.classList.toggle("icon-arrow-up", ordenDestacadas === "asc");
-  } else if (criterio === "dificultad") {
-    ordenDificultad = ordenDificultad === "asc" ? "desc" : "asc";
-    flecha.classList.toggle("icon-arrow-down", ordenDificultad === "desc");
-    flecha.classList.toggle("icon-arrow-up", ordenDificultad === "asc");
-  } else if (criterio === "vencimiento") {
-    ordenVencimiento = ordenVencimiento === "asc" ? "desc" : "asc";
-    flecha.classList.toggle("icon-arrow-down", ordenVencimiento === "desc");
-    flecha.classList.toggle("icon-arrow-up", ordenVencimiento === "asc");
-  }
+  Object.keys(ORDENES).forEach((otro) => {
+    const boton = document.getElementById(otro);
+    const activo = orden?.id === otro;
+    boton.setAttribute("aria-pressed", String(activo));
+    boton.textContent = activo
+      ? ORDENES[otro].opciones[orden.sentido === 1 ? 0 : 1]
+      : ORDENES[otro].nombre;
+  });
   filtrarBecas();
 }
 
-document.getElementById("btnOrdenDestacadas").addEventListener("click", () => {
-  alternarOrden(document.getElementById("btnOrdenDestacadas"), "destacadas");
-});
-
-document.getElementById("btnOrdenDificultad").addEventListener("click", () => {
-  alternarOrden(document.getElementById("btnOrdenDificultad"), "dificultad");
-});
-
-document.getElementById("btnOrdenVencimiento").addEventListener("click", () => {
-  alternarOrden(document.getElementById("btnOrdenVencimiento"), "vencimiento");
-});
+Object.keys(ORDENES).forEach((id) =>
+  document.getElementById(id).addEventListener("click", () => alternarOrden(id))
+);
 
 function actualizarContadorBecas(total) {
   document.getElementById("total-becas").textContent = total;

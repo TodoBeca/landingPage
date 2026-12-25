@@ -56,6 +56,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portadaBeca.css" />
     <link rel="stylesheet" href="css/areas.css" />
+    <link rel="stylesheet" href="css/barraBecas.css" />
     <link rel="stylesheet" href="css/servicio.css" />
     <link rel="stylesheet" href="css/pregunta.css" />
     <link rel="stylesheet" href="css/celular.css" />
@@ -261,28 +262,6 @@
     </div>
 
     <section id="site-section">
-      <div
-        class="row align-self-center col-12 justify-content-center mb-3 mt-5 no-madding-top"
-      >
-        <h3><span id="total-becas">0</span> becas disponibles</h3>
-      </div>
-      <div id="orden-container" class="row col-9 justify-content-center">
-        <h3 id="orden-title" class="text-primary col-3 pl-5 pt-2">
-          Ordenar por:
-        </h3>
-        <div id="filtros-ordenamiento" class="mb-5 justify-content-center row">
-          <!-- Se muestra solo cuando hay alguna beca destacada (fetchBecas.js) -->
-          <button id="btnOrdenDestacadas" class="btn btn-primary btn-pill" hidden>
-            Destacadas <span class="flecha icon-arrow-down"></span>
-          </button>
-          <button id="btnOrdenDificultad" class="btn btn-primary btn-pill">
-            Competencia <span class="flecha icon-arrow-down"></span>
-          </button>
-          <button id="btnOrdenVencimiento" class="btn btn-primary btn-pill">
-            Cierre <span class="flecha icon-arrow-down"></span>
-          </button>
-        </div>
-      </div>
       <div>
         <div class="mobile-list" style="display: none">
           <div class="dropdown-container">
@@ -318,6 +297,16 @@
       <div id="card-container" class="row p-0">
         <div class="col-lg-8 col-xl-9">
           <div class="px-md-4">
+            <div class="barra-becas">
+              <p class="barra-total"><strong id="total-becas">0</strong> becas disponibles</p>
+              <div class="barra-orden" role="group" aria-label="Ordenar las becas">
+                <span>Ordenar por</span>
+                <button type="button" id="btnOrdenVencimiento" aria-pressed="false">Fecha de cierre</button>
+                <button type="button" id="btnOrdenDificultad" aria-pressed="false">Competencia</button>
+                <!-- Se muestra solo cuando hay alguna beca destacada (fetchBecas.js) -->
+                <button type="button" id="btnOrdenDestacadas" aria-pressed="false" hidden>Destacadas</button>
+              </div>
+            </div>
             <div class="d-flex" id="becas-container"></div>
             <div
               id="pagination-container"

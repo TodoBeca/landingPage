@@ -2098,11 +2098,6 @@ input:checked ~ .slider {
 }
 
 /* ORDENADORES */
-#filtros-ordenamiento {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
 
 .btn-orden {
   display: flex;
@@ -2570,14 +2565,6 @@ input:checked ~ .slider {
     align-items: center;
   }
 
-  #btnOrdenDestacadas,
-  #btnOrdenDificultad,
-  #btnOrdenVencimiento {
-    font-size: 10px;
-    font-weight: 900;
-    padding: 14px 15px;
-    border-radius: 30px;
-  }
 
   #btn-auth {
     font-size: 10px;
@@ -2586,9 +2573,6 @@ input:checked ~ .slider {
     align-items: center;
   }
 
-  #orden-title {
-    font-size: 18px;
-  }
 
   #beca-nombre {
     font-size: 28px;
@@ -2608,14 +2592,6 @@ input:checked ~ .slider {
     border-radius: 30px;
   }
 
-  #btnOrdenDestacadas,
-  #btnOrdenDificultad,
-  #btnOrdenVencimiento {
-    font-size: 10px;
-    font-weight: 900;
-    padding: 14px 15px;
-    border-radius: 30px;
-  }
 
   .btn-template {
     text-transform: uppercase;
@@ -2634,9 +2610,6 @@ input:checked ~ .slider {
     align-items: center;
   }
 
-  #orden-title {
-    font-size: 24px;
-  }
 }
 
 @media (min-width: 1200px) and (max-width: 1268px) {
@@ -2742,9 +2715,6 @@ input:checked ~ .slider {
     font-size: x-large;
   }
 
-  #orden-container {
-    display: none;
-  }
 
   #filter-container-1 {
     display: none;

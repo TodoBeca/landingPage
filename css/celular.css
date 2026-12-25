@@ -6,8 +6,6 @@
   .pregunta .pregunta-ayuda span { display: block; }
   .mobile-list { display: none !important; }
 
-  #orden-container { display: flex; max-width: none; margin: 0 auto; flex: 0 0 100%; }
-  #filtros-ordenamiento { margin-bottom: 24px !important; }
 
   #filter-container-1 { display: block; }
   #becas-container { justify-content: center; align-items: stretch; }
@@ -36,10 +34,6 @@
   #map .mapa-regiones { display: flex; margin: 0 !important; overflow-x: auto; scrollbar-width: none; }
   #map .mapa-regiones button { flex: none; margin: 0; padding: 7px 6px; font-size: 12px; }
   #map .leaflet-control-zoom { display: none; }
-
-  #orden-title { flex: 0 0 100%; max-width: 100%; margin-bottom: 10px; padding: 0 !important; text-align: center; font-size: 18px; }
-  #filtros-ordenamiento { flex-wrap: nowrap; gap: 6px; margin-left: 0; margin-right: 0; }
-  #filtros-ordenamiento .btn { padding: 11px 12px; font-size: 11px; white-space: nowrap; }
 
   /* La misma tarjeta, a lo ancho */
   .course { max-width: 420px; }
