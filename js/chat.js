@@ -5,6 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const tooltip = chatIcon.querySelector(".tooltip");
   let chatAbierto = false;
 
+  // El cartelito saluda y se va, para no tapar la página
+  setTimeout(() => {
+    tooltip.style.opacity = "0";
+    setTimeout(() => (tooltip.style.display = "none"), 200);
+  }, 7000);
+
   chatIcon.addEventListener("click", () => {
     chatContainer.classList.toggle("visible");
 

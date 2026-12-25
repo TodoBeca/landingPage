@@ -57,6 +57,7 @@
     <link rel="stylesheet" href="css/portadaBeca.css" />
     <link rel="stylesheet" href="css/areas.css" />
     <link rel="stylesheet" href="css/barraBecas.css" />
+    <link rel="stylesheet" href="css/filtros.css" />
     <link rel="stylesheet" href="css/servicio.css" />
     <link rel="stylesheet" href="css/pregunta.css" />
     <link rel="stylesheet" href="css/celular.css" />
@@ -316,32 +317,28 @@
         </div>
         <div id="filter-container-1" class="col-lg-4 col-xl-3">
           <div class="filter-container">
-            <h4 class="">Filtrar búsqueda</h4>
-            <div class="dropdown-container">
-              <div class="dropdown">
-                <label for="buscadorPaises">Filtrar por país de destino</label>
-
-                <div class="dropdown buscador-paises">
-                  <input
-                    type="text"
-                    id="buscadorPaises"
-                    class="form-control"
-                    placeholder="Escribí un país"
-                    autocomplete="off"
-                    role="combobox"
-                    aria-autocomplete="list"
-                    aria-expanded="false"
-                    aria-controls="dropdownPaises"
-                  />
-                  <div class="dropdown-menu" id="dropdownPaises"></div>
-                  <small id="totalPaises" class="total-paises"></small>
-                </div>
-
-                <div
-                  id="selected-paises"
-                  class="selected-items-container"
-                ></div>
+            <div class="filtros-titulo">
+              <h4>Filtrar búsqueda</h4>
+              <button type="button" id="limpiar-filtros" hidden>Limpiar filtros</button>
+            </div>
+            <div class="filtro">
+              <label for="buscadorPaises">País de destino</label>
+              <div class="dropdown buscador-paises">
+                <input
+                  type="text"
+                  id="buscadorPaises"
+                  class="form-control"
+                  placeholder="Escribí un país"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dropdownPaises"
+                />
+                <div class="dropdown-menu" id="dropdownPaises"></div>
+                <small id="totalPaises" class="total-paises"></small>
               </div>
+              <div id="selected-paises" class="selected-items-container"></div>
             </div>
 
             <button
@@ -355,81 +352,21 @@
             </button>
 
             <div id="filtros-extra">
-            <hr class="filter-divider" />
-
-            <div id="leyenda-filtro" class="leyenda-filtro">
-              <div class="invitacion">
-                <strong>Usá todos los filtros</strong>
-                <span>Creá tu cuenta gratis y mirá qué becas podés pedir.</span>
-                <a href="/register.html" class="invitacion-boton">Crear cuenta gratis</a>
-                <a href="/login.html">Ya tengo cuenta</a>
-              </div>
-            </div>
-            <div id="filtro" class="fuera-de-foco">
-              <div class="dropdown-container">
-                <div class="dropdown">
-                  <label for="buscadorRegion"
-                    >Filtrar por región de destino</label
-                  >
-
-                  <div class="dropdown buscador-paises">
-                    <input
-                      type="text"
-                      id="buscadorRegion"
-                      class="form-control"
-                      placeholder="Escribí una región"
-                      autocomplete="off"
-                      role="combobox"
-                      aria-autocomplete="list"
-                      aria-expanded="false"
-                      aria-controls="dropdownRegion"
-                    />
-                    <div class="dropdown-menu" id="dropdownRegion"></div>
-                  </div>
-
-                  <div
-                    id="selected-region"
-                    class="selected-items-container"
-                  ></div>
+              <div id="leyenda-filtro" class="leyenda-filtro">
+                <div class="invitacion">
+                  <strong>Usá todos los filtros</strong>
+                  <span>Buscá por lo que querés estudiar, tipo de beca, región y requisitos.</span>
+                  <a href="/register.html" class="invitacion-boton">Crear cuenta gratis</a>
+                  <a href="/login.html">Ya tengo cuenta</a>
                 </div>
               </div>
-
-              <hr class="filter-divider" />
-
-              <div class="dropdown-container">
-                <div class="dropdown">
-                  <label for="buscadorNacPostulante"
-                    >Filtrar por nacionalidad del postulante</label
-                  >
-
-                  <div class="dropdown buscador-paises">
-                    <input
-                      type="text"
-                      id="buscadorNacPostulante"
-                      class="form-control"
-                      placeholder="Escribí tu país"
-                      autocomplete="off"
-                      role="combobox"
-                      aria-autocomplete="list"
-                      aria-expanded="false"
-                      aria-controls="dropdownNacPostulante"
-                    />
-                    <div class="dropdown-menu" id="dropdownNacPostulante"></div>
-                  </div>
-
-                  <div
-                    id="selected-nacPostulante"
-                    class="selected-items-container"
-                  ></div>
-                </div>
-              </div>
-
-              <hr class="filter-divider" />
-
-              <div class="dropdown-container">
-                <div class="dropdown">
+              <div id="filtro" class="fuera-de-foco">
+                <label class="solo-cumplo" for="filtroCumpleRequisitos">
+                  <span>Solo donde cumplo los requisitos</span>
+                  <input type="checkbox" id="filtroCumpleRequisitos" />
+                </label>
+                <div class="filtro">
                   <label for="buscadorArea">¿Qué querés estudiar?</label>
-
                   <div class="dropdown buscador-paises">
                     <input
                       type="text"
@@ -444,20 +381,10 @@
                     />
                     <div class="dropdown-menu" id="dropdownArea"></div>
                   </div>
-
-                  <div
-                    id="selected-area"
-                    class="selected-items-container"
-                  ></div>
+                  <div id="selected-area" class="selected-items-container"></div>
                 </div>
-              </div>
-
-              <hr class="filter-divider" />
-
-              <div class="dropdown-container">
-                <div class="dropdown">
-                  <label for="buscadorTipoBeca">Filtrar por tipo de beca</label>
-
+                <div class="filtro">
+                  <label for="buscadorTipoBeca">Tipo de beca</label>
                   <div class="dropdown buscador-paises">
                     <input
                       type="text"
@@ -472,33 +399,45 @@
                     />
                     <div class="dropdown-menu" id="dropdownTipoBeca"></div>
                   </div>
-
-                  <div
-                    id="selected-tipoBeca"
-                    class="selected-items-container"
-                  ></div>
+                  <div id="selected-tipoBeca" class="selected-items-container"></div>
                 </div>
-              </div>
-
-              <hr class="filter-divider" />
-
-              <div class="dropdown-container pb-0">
-                <label>Filtrar por requisitos:</label>
-                <div class="d-flex justify-content-between">
-                  <p class="text-primary pt-1">¿Cumplo los requisitos?</p>
-                  <div>
-                    <label class="switch">
-                      <input type="checkbox" id="filtroCumpleRequisitos" />
-                      <div class="slider"></div>
-                      <div class="slider-card">
-                        <div class="slider-card-face slider-card-front"></div>
-                        <div class="slider-card-face slider-card-back"></div>
-                      </div>
-                    </label>
+                <div class="filtro">
+                  <label for="buscadorRegion">Región de destino</label>
+                  <div class="dropdown buscador-paises">
+                    <input
+                      type="text"
+                      id="buscadorRegion"
+                      class="form-control"
+                      placeholder="Escribí una región"
+                      autocomplete="off"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-controls="dropdownRegion"
+                    />
+                    <div class="dropdown-menu" id="dropdownRegion"></div>
                   </div>
+                  <div id="selected-region" class="selected-items-container"></div>
+                </div>
+                <div class="filtro">
+                  <label for="buscadorNacPostulante">Tu nacionalidad</label>
+                  <div class="dropdown buscador-paises">
+                    <input
+                      type="text"
+                      id="buscadorNacPostulante"
+                      class="form-control"
+                      placeholder="Escribí tu país"
+                      autocomplete="off"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-controls="dropdownNacPostulante"
+                    />
+                    <div class="dropdown-menu" id="dropdownNacPostulante"></div>
+                  </div>
+                  <div id="selected-nacPostulante" class="selected-items-container"></div>
                 </div>
               </div>
-            </div>
             </div>
           </div>
         </div>

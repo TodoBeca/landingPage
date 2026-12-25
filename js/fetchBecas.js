@@ -538,7 +538,19 @@ function filtrarBecas() {
 
   actualizarContadorBecas(becasFiltradas.length);
   mostrarBecasFiltradas();
+
+  document.getElementById("limpiar-filtros").hidden =
+    !filtroCumpleRequisitos &&
+    !document.querySelector("#filter-container-1 .badge-item");
 }
+
+document.getElementById("limpiar-filtros").addEventListener("click", () => {
+  document
+    .querySelectorAll("#filter-container-1 .badge-item")
+    .forEach((badge) => badge.remove());
+  document.getElementById("filtroCumpleRequisitos").checked = false;
+  filtrarBecas();
+});
 
 // Un clic ordena, otro invierte y el siguiente vuelve al orden original
 function alternarOrden(id) {

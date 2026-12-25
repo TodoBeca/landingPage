@@ -16,9 +16,6 @@
 @media (max-width: 991.98px) {
   /* Primero los filtros, después las becas */
   #filter-container-1 { order: -1; margin-bottom: 26px; }
-  .filter-container { max-width: 480px; margin: 0 auto; }
-  .filter-container h4 { padding: 0; text-align: center; }
-  .filter-container label { text-align: left; }
   #filtros-extra { display: none; }
   #filtros-extra.abierto { display: block; }
   .mas-filtros { display: block; margin: 16px auto 0; padding: 9px 22px; border: 1px solid #050f45; border-radius: 24px; background: #fff; color: #050f45; font-size: 15px; font-weight: 600; }

@@ -1,0 +1,51 @@
+/* Columna de filtros */
+.filter-container { max-width: 330px; margin: 26px auto 0; padding: 24px 22px 26px; border: 1px solid #dfe5ec; border-radius: 20px; background: #fff; }
+.filtros-titulo { margin-bottom: 20px; text-align: center; }
+.filter-container h4 { margin: 0; padding: 0; color: #050f45; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+#limpiar-filtros { margin-top: 6px; padding: 0; border: 0; background: none; color: #1d8577; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+.filtro + .filtro, #filtros-extra { margin-top: 20px; }
+.filtro > label { display: block; margin: 0 0 8px; color: #2b3444; font-size: 15px; font-weight: 600; text-align: center; }
+.filtro .buscador-paises input { border: 1px solid #ccd5e0; background: #fff; color: #2b3444; font-weight: 400; transition: border-color 0.2s, box-shadow 0.2s; }
+.filtro .buscador-paises input::placeholder { color: #7a8391; font-weight: 400; }
+.filtro .buscador-paises input:hover { border-color: #93a1b5; }
+.filtro .buscador-paises input:focus { border-color: #1d8577; box-shadow: 0 0 0 3px rgba(104, 213, 192, 0.25); }
+.filtro .buscador-paises input:focus::placeholder { color: transparent; }
+.filtro .total-paises { color: #7a8391; font-size: 13.5px; font-weight: 400; }
+.filtro .dropdown-menu { max-height: 240px; padding: 6px; border: 1px solid #dfe5ec; border-radius: 14px; box-shadow: 0 10px 28px rgba(5, 15, 69, 0.13); }
+.filtro .dropdown-item { padding: 9px 12px; border-radius: 9px; color: #2b3444; font-size: 15px; font-weight: 400; line-height: 1.35; white-space: normal; }
+.filtro .buscador-paises .dropdown-item:hover, .filtro .buscador-paises .dropdown-item.activo { background: #e2f6f2; color: #14695f; }
+
+/* Lo elegido */
+.filtro .selected-items-container { justify-content: center; gap: 7px; }
+.filtro .selected-items-container:empty { display: none; }
+.filtro .badge-item { padding: 6px 8px 6px 13px; border-radius: 18px; background: #e2f6f2; color: #14695f; font-weight: 600; line-height: 1.3; }
+.filtro .badge-item .delete-btn { width: 22px; height: 22px; margin-left: 5px; border-radius: 50%; color: #14695f; font-size: 17px; line-height: 1; }
+.filtro .badge-item .delete-btn:hover { background: #bfe9df; color: #050f45; }
+
+/* Interruptor de requisitos */
+.solo-cumplo { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 20px; padding: 13px 16px; border-radius: 14px; background: #f3f8f8; color: #050f45; font-size: 15px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.solo-cumplo input { position: relative; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: #ccd5e0; appearance: none; -webkit-appearance: none; cursor: pointer; transition: background 0.2s; }
+.solo-cumplo input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(5, 15, 69, 0.3); transition: transform 0.2s; }
+.solo-cumplo input:checked { background: #1d8577; }
+.solo-cumplo input:checked::after { transform: translateX(20px); }
+.solo-cumplo input:focus-visible { outline: 3px solid rgba(104, 213, 192, 0.6); outline-offset: 2px; }
+
+/* Sin cuenta: la invitación, sin campos borrosos detrás */
+#filtro.fuera-de-foco-filtro { display: none; }
+.filter-container .leyenda-filtro { position: static; width: auto; margin: 0; padding: 0; transform: none; }
+.filter-container .invitacion { padding: 22px 18px; background: #f3f8f8; box-shadow: none; text-align: center; }
+
+@media (min-width: 992px) {
+  #filter-container-1 { padding-right: 45px; }
+}
+@media (min-width: 992px) and (min-height: 800px) {
+  .filter-container { position: sticky; top: 100px; }
+}
+@media (max-width: 991.98px) {
+  .filter-container { max-width: 420px; margin-top: 0; }
+  #filtros-extra { margin-top: 0; }
+}
+@media (max-width: 575px) {
+  .filter-container { padding: 22px 18px; }
+}
