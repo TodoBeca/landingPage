@@ -1,0 +1,49 @@
+/* Páginas internas: blancas y livianas, como la home */
+.pagina-limpia .intro-section-register, .pagina-limpia .intro-section-becas { min-height: 0; }
+.pagina-limpia .intro-section-register .container > .row { min-height: 0; }
+.pagina-limpia .card { border: 0; box-shadow: none !important; }
+.pagina-limpia .card > h2 { color: #050f45; font-weight: 800; letter-spacing: -0.02em; }
+.pagina-limpia .text-justify { text-align: left !important; }
+.pagina-limpia .card p.text-secondary { color: #56606e !important; font-weight: 400; }
+
+#pais-info { text-align: left; }
+.pagina-limpia .register-card .card > h2, .pagina-limpia .card > h2 + p.text-secondary.mb-3 { text-align: center !important; }
+
+/* Ingreso, registro y contraseña: una caja angosta con borde fino */
+.pagina-cuenta .register-card > div { max-width: 620px; }
+.pagina-cuenta .card { border: 1px solid #dfe5ec; border-radius: 16px !important; }
+.pagina-cuenta .form-control { border-radius: 10px; }
+.pagina-cuenta .card .btn { border-radius: 30px; }
+
+/* Quiénes somos y Preguntas frecuentes */
+.nosotros-inicio { padding: 150px 0 70px; text-align: center; }
+.nosotros-inicio h1 { max-width: 760px; margin: 0 auto 20px; color: #050f45; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+.nosotros-inicio p { max-width: 660px; margin: 0 auto; color: #56606e; font-size: 19px; font-weight: 400; line-height: 1.6; }
+.nosotros-inicio .pregunta-datos { justify-content: center; margin-top: 38px; text-align: left; }
+.nosotros-inicio .servicio-boton { --azul: #050f45; }
+.nosotros .servicio-tarjetas { grid-template-columns: repeat(3, 1fr); }
+.nosotros .servicio-ayuda { margin-top: 0; }
+
+.nosotros-persona { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; max-width: 900px; margin: 0 auto; }
+.nosotros-persona img { width: 260px; height: 300px; border-radius: 16px; object-fit: cover; }
+.nosotros-persona h2 { margin: 0 0 4px; text-align: left; }
+.nosotros-persona .cargo { margin-bottom: 16px; color: #1d8577; font-weight: 600; }
+
+.nosotros-voces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.nosotros-voces figure { display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: 28px 24px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
+.nosotros-voces blockquote { margin: 0 0 20px; color: #2b3444; font-size: 17px; font-weight: 400; line-height: 1.6; }
+.nosotros-voces figcaption { color: #56606e; font-size: 15px; font-weight: 400; }
+.nosotros-voces figcaption strong { display: block; color: #050f45; font-weight: 700; }
+
+.preguntas { padding-top: 150px; background: none; }
+.preguntas details { border: 1px solid #dfe5ec; box-shadow: none; }
+
+@media (max-width: 767px) {
+  .nosotros-inicio { padding: 110px 0 44px; }
+  .nosotros-inicio h1 { font-size: 34px; }
+  .nosotros-inicio p { font-size: 17px; }
+  .nosotros .servicio-tarjetas, .nosotros-voces, .nosotros-persona { grid-template-columns: 1fr; }
+  .nosotros-persona { gap: 24px; justify-items: center; text-align: center; }
+  .nosotros-persona h2 { text-align: center; }
+  .preguntas { padding-top: 110px; }
+}

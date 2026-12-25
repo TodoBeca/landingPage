@@ -51,12 +51,15 @@
     <link rel="stylesheet" href="css/aos.css" />
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/pregunta.css" />
+    <link rel="stylesheet" href="css/paginas.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
   </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+  <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
       <div class="site-mobile-menu site-navbar-target">
         <div class="site-mobile-menu-header">
@@ -138,92 +141,78 @@
         </div>
       </header>
 
-      <div class="intro-section-register" id="home-section">
-        <div class="future-blobs">
-          <div class="blob_2">
-            <img src="images/blob_2.svg" alt="" />
+      <main class="nosotros" id="home-section">
+        <section class="nosotros-inicio">
+          <div class="container">
+            <h1>El talento está en todas partes. Las oportunidades, no.</h1>
+            <p>
+              TodoBeca nació para achicar esa distancia. Reunimos becas de todo
+              el mundo para estudiantes de América Latina y te acompañamos para
+              que llegues bien preparado a la tuya.
+            </p>
+            <div class="pregunta-datos">
+              <div><strong id="dato-becas">&nbsp;</strong>becas abiertas</div>
+              <div><strong id="dato-paises">&nbsp;</strong>países</div>
+            </div>
           </div>
-          <div class="blob_1">
-            <img src="images/blob_1.svg" alt="" />
-          </div>
-        </div>
-        <div class="container">
-          <div
-            class="row align-items-center justify-content-center register-card"
-          >
-            <div
-              class="col-md-8 mx-auto no-madding"
-              data-aos="fade-up"
-              data-aos-delay="500"
-            >
-              <div
-                class="card p-3 p-md-5 shadow-lg bg-white rounded text-center"
-              >
-                <h2 class="mb-3">¿Quiénes somos?</h2>
-                <p class="text-secondary m-0 text-justify w-100 mb-3">
-                  <strong class="font-weight-bold">TodoBeca.com</strong> es una
-                  plataforma que nace con la misión de hacer más fácil y
-                  accesible la búsqueda y postulación a becas internacionales,
-                  conectando a estudiantes con oportunidades que se adaptan a
-                  sus metas académicas y profesionales.
-                </p>
-                <p class="text-secondary m-0 text-justify w-100 mb-3">
-                  Sabemos que para muchos jóvenes de América Latina, estudiar en
-                  el exterior no solo es un sueño, sino también una herramienta
-                  de transformación personal y social. Sin embargo, el acceso a
-                  estas oportunidades sigue siendo desigual: la información está
-                  dispersa, los procesos son complejos, y muchas veces faltan
-                  recursos, tiempo o acompañamiento.
-                </p>
+        </section>
 
-                <p class="text-secondary m-0 text-justify w-100 mb-3">
-                  Por eso creamos un espacio pensado especialmente para
-                  estudiantes latinoamericanos, que simplifica el camino con
-                  herramientas claras, alertas personalizadas, asesoramiento
-                  estratégico y un portal diseñado para que cada persona
-                  encuentre su beca ideal.
-                </p>
-                <p class="text-secondary m-0 text-justify w-100 mb-3">
-                  En <strong class="font-weight-bold">TodoBeca.com</strong>,
-                  creemos que el talento está en todas partes, pero las
-                  oportunidades no. Trabajamos para cambiar eso.
-                </p>
-
-                <hr class="filter-divider w-100 my-4" />
-                <p class="text-primary m-0 text-left mb-3 font-weight-bold">
-                  ¿Qué podés hacer en TodoBeca.com?
-                </p>
-                <ul>
-                  <li class="text-left mb-2 text-justify">
-                    🔍 Buscar becas vigentes con filtros por país, área de
-                    estudio, tipo de beca y nivel académico.
-                  </li>
-                  <li class="text-left mb-2 text-justify">
-                    🧩 Ver tu grado de compatibilidad con cada beca según
-                    idioma, requisitos, área de interés y otros criterios clave.
-                  </li>
-                  <li class="text-left mb-2 text-justify">
-                    📬 Recibir alertas personalizadas sobre nuevas convocatorias
-                    que coincidan con tu perfil.
-                  </li>
-                  <li class="text-left mb-2 text-justify">
-                    ✍️ Solicitar asesoramiento personalizado para mejorar tu
-                    postulación, revisar tu CV y carta de motivación.
-                  </li>
-                  <li class="text-left mb-2 text-justify">
-                    📊 Acceder a informes estratégicos sobre tendencias de
-                    destino, áreas más buscadas y programas destacados.
-                  </li>
-                  <li class="text-left mb-2 text-justify">
-                    🗓️ Agendar reuniones gratuitas para conocer cómo empezar tu
-                    camino al exterior.
-                  </li>
-                </ul>
+        <!-- Falta completar con datos reales. Al tenerlos, sacar "hidden" -->
+        <section class="servicio" id="quien" hidden>
+          <div class="container">
+            <div class="nosotros-persona">
+              <img alt="" />
+              <div>
+                <h2></h2>
+                <p class="cargo"></p>
+                <p></p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
+
+        <section class="servicio servicio-ayuda">
+          <div class="container">
+            <h2>Por qué TodoBeca</h2>
+            <p class="bajada">Buscar una beca suele ser confuso. Acá lo hacemos más simple.</p>
+            <div class="servicio-tarjetas">
+              <div>
+                <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                <h3>Todo en un solo lugar</h3>
+                <p>Convocatorias de universidades, gobiernos y fundaciones, explicadas en español.</p>
+              </div>
+              <div>
+                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                <h3>Sabés si es para vos</h3>
+                <p>Completás tu perfil y te mostramos en qué becas cumplís los requisitos.</p>
+              </div>
+              <div>
+                <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                <h3>No lo hacés solo</h3>
+                <p>Trabajamos con vos el CV, la carta y la entrevista para que tu postulación se destaque.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Solo testimonios reales y con permiso. Al tenerlos, sacar "hidden" -->
+        <section class="servicio" id="voces" hidden>
+          <div class="container">
+            <h2>Lo que cuentan quienes ya pasaron por acá</h2>
+            <div class="nosotros-voces"></div>
+          </div>
+        </section>
+
+        <section class="servicio ">
+          <div class="container">
+            <h2>¿Hablamos de tu caso?</h2>
+            <p class="bajada" style="margin-bottom: 30px">Contanos qué querés estudiar y dónde. La primera reunión es gratis y sin compromiso.</p>
+            <div class="servicio-centro" style="margin-top: 0">
+              <a href="/index.html#contact-section" class="servicio-boton">Pedir mi reunión gratis</a>
+            </div>
+          </div>
+        </section>
+      </main>
       <footer class="footer-section bg-white">
         <div class="container">
           <div class="row col-12 justify-content-between">
@@ -320,7 +309,9 @@
     <script src="js/jquery.sticky.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/agendarMeet.js"></script>
+    <script src="config.js"></script>
+    <script src="js/becasApi.js"></script>
+    <script src="js/pregunta.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
