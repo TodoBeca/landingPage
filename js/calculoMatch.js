@@ -112,18 +112,13 @@ function evaluarRequisitos(usuario, beca) {
   if (requisitos.edadMax) {
     const edad = calcularEdad(usuario.personalData.birthDate);
     if (edad > requisitos.edadMax) {
-      motivos.push(
-        `Edad: la beca es hasta los ${requisitos.edadMax} años y tenés ${edad}.`
-      );
+      motivos.push(`edad (hasta ${requisitos.edadMax} años)`);
     }
   }
 
   if (Array.isArray(beca.paisPostulante)) {
-    const nacionalidad = usuario.personalData.nationality;
-    if (!beca.paisPostulante.includes(nacionalidad)) {
-      motivos.push(
-        `Nacionalidad: no figura ${nacionalidad} entre los países que pueden postularse.`
-      );
+    if (!beca.paisPostulante.includes(usuario.personalData.nationality)) {
+      motivos.push("nacionalidad");
     }
   }
 
@@ -141,13 +136,9 @@ function evaluarRequisitos(usuario, beca) {
     const minimo = requisitos.nivelAcademicoMin;
 
     if (niveles[nivelUsuario] > 0 && minimo === "Secundario") {
-      motivos.push(
-        "Título: es para quienes van a empezar su primera carrera, y ya tenés un título superior."
-      );
+      motivos.push("título (es para una primera carrera)");
     } else if (niveles[nivelUsuario] < niveles[minimo]) {
-      motivos.push(
-        `Título: pide ${minimo}, y el más alto que tenés terminado es ${nivelUsuario}.`
-      );
+      motivos.push(`título (pide ${minimo})`);
     }
   }
 
@@ -158,7 +149,7 @@ function evaluarRequisitos(usuario, beca) {
         cumpleNivelIdioma(idioma.level, requerido.nivelIdioma)
     );
     if (!cumple) {
-      motivos.push(`Idioma: pide ${requerido.idioma} ${requerido.nivelIdioma}.`);
+      motivos.push(`idioma (${requerido.idioma} ${requerido.nivelIdioma})`);
     }
   });
 
