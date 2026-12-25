@@ -1,5 +1,5 @@
 /* Títulos que separan las becas por cercanía al área elegida */
-.grupo-area { width: 100%; margin: 6px 0 20px; padding: 0 0 0 24px; }
+.grupo-area { width: 100%; margin: 6px 0 20px; padding-left: 24px; text-align: center; }
 .grupo-area:not(:first-child) { margin-top: 22px; padding-top: 24px; border-top: 1px solid #e3e8ee; }
 .grupo-area h4 { margin: 0; color: #050f45; font-size: 20px; font-weight: 700; }
 .grupo-area p { margin: 4px 0 0; color: #56606e; font-size: 15px; }
