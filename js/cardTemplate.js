@@ -62,11 +62,7 @@ function renderCardDesktop(beca, ReqMeet) {
         <div class="card-content">
           ${
             isLoggedIn
-              ? ReqMeet === true
-                ? `<div><p class="requisito requisito-si"><i class="fa-solid fa-check"></i>Cumplís los requisitos</p></div>`
-                : ReqMeet === "Faltan Datos"
-                ? `<div><p class="requisito requisito-falta"><i class="fa-solid fa-user-pen"></i>Completá tu perfil para saber si cumplís</p></div>`
-                : `<div><p class="requisito requisito-no"><i class="fa-solid fa-xmark"></i>No cumplís los requisitos</p></div>`
+              ? avisoRequisitos(ReqMeet)
               : `<p class="card-info font-weight-light text-primary m-0">
                   <a href="login.html">Iniciá sesión para saber si cumplís los requisitos.</a>
                  </p>`
@@ -79,8 +75,19 @@ function renderCardDesktop(beca, ReqMeet) {
   `;
 }
 
+// Aviso de si la persona cumple los requisitos, según su perfil
+function avisoRequisitos(ReqMeet) {
+  if (ReqMeet === true) {
+    return `<p class="requisito requisito-si"><i class="fa-solid fa-check"></i>Cumplís los requisitos</p>`;
+  }
+  if (ReqMeet === false) {
+    return `<p class="requisito requisito-no"><i class="fa-solid fa-xmark"></i>No cumplís los requisitos</p>`;
+  }
+  return `<p class="requisito requisito-falta"><i class="fa-solid fa-user-pen"></i>Completá tu perfil para saber si cumplís</p>`;
+}
+
 // 📱 Tarjeta simplificada para mobile
-function renderCardMobile(beca) {
+function renderCardMobile(beca, ReqMeet) {
   return `
 <a href="/templateBeca.html?id=${
     beca._id
@@ -96,6 +103,7 @@ function renderCardMobile(beca) {
     <p class="text-muted m-0" style="font-size: 0.85rem;">Cierre: ${
       formatearFecha(beca.fechaFinAplicacion) || "No disponible"
     }</p>
+    ${isLoggedIn ? avisoRequisitos(ReqMeet) : ""}
   </div>
 </a>
   `;
@@ -104,7 +112,7 @@ function renderCardMobile(beca) {
 // 🌐 Decide qué tipo de tarjeta renderizar
 const cardBeca = (beca, ReqMeet) => {
   if (isMobileDevice()) {
-    return renderCardMobile(beca);
+    return renderCardMobile(beca, ReqMeet);
   } else {
     return renderCardDesktop(beca, ReqMeet);
   }

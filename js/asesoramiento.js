@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   // Si estamos en la página de detalle de beca
-  if (document.getElementById("btn-asesoramiento")) {
+  if (document.querySelector("#btn-asesoramiento, .btn-asesoramiento")) {
     configurarBotonAsesoramiento();
   }
 
@@ -16,10 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function configurarBotonAsesoramiento() {
-  const asesoramientoBtn = document.getElementById("btn-asesoramiento");
+  const botones = document.querySelectorAll(
+    "#btn-asesoramiento, .btn-asesoramiento"
+  );
 
-  if (asesoramientoBtn) {
-    asesoramientoBtn.addEventListener("click", function (e) {
+  botones.forEach((boton) => {
+    boton.addEventListener("click", function (e) {
       e.preventDefault();
 
       // Obtener datos completos de la beca
@@ -34,7 +36,7 @@ function configurarBotonAsesoramiento() {
       // Redirigir a la página de contacto
       window.location.href = "index.html#contact-section";
     });
-  }
+  });
 }
 
 // Resto del código permanece igual...

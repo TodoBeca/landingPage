@@ -31,6 +31,7 @@ async function fetchBecaDetails(becaId) {
     document.getElementById("beca-nombre").textContent = beca.nombreBeca;
 
     document.getElementById("beca-imagen").innerHTML = portadaBeca(beca);
+    mostrarAyudaBeca(beca);
 
     const dificultadElement = document.getElementById("beca-dificultad");
     dificultadElement.innerHTML = `

@@ -95,35 +95,39 @@ function cumpleNivelIdioma(nivelUsuario, nivelRequerido) {
   return indiceUsuario >= indiceRequerido;
 }
 
-function cumpleRequisitos(usuario, beca) {
-  const idiomasRequeridos = beca.requisitos?.idiomasRequeridos || [];
-  const requiereIdioma = idiomasRequeridos.length > 0;
+// Compara el perfil con los requisitos de la beca.
+// estado: "si", "no" o "falta" (perfil incompleto). motivos: qué no se cumple.
+function evaluarRequisitos(usuario, beca) {
+  const requisitos = beca.requisitos || {};
+  const idiomasRequeridos = requisitos.idiomasRequeridos || [];
 
-  const validacion = usuarioTieneInformacionCompleta(usuario, requiereIdioma);
-  if (validacion !== true) {
-    return "Faltan Datos";
-  }
+  const validacion = usuarioTieneInformacionCompleta(
+    usuario,
+    idiomasRequeridos.length > 0
+  );
+  if (validacion !== true) return { estado: "falta", motivos: [] };
 
-  if (beca.requisitos && beca.requisitos.edadMax) {
-    const edadUsuario = calcularEdad(usuario.personalData.birthDate);
+  const motivos = [];
 
-    if (edadUsuario > beca.requisitos.edadMax) {
-      return false;
+  if (requisitos.edadMax) {
+    const edad = calcularEdad(usuario.personalData.birthDate);
+    if (edad > requisitos.edadMax) {
+      motivos.push(
+        `Edad: la beca es hasta los ${requisitos.edadMax} años y tenés ${edad}.`
+      );
     }
   }
 
-  // Verificar nacionalidad
-  if (beca.paisPostulante && Array.isArray(beca.paisPostulante)) {
-    if (!beca.paisPostulante.includes(usuario.personalData.nationality)) {
-      return false;
+  if (Array.isArray(beca.paisPostulante)) {
+    const nacionalidad = usuario.personalData.nationality;
+    if (!beca.paisPostulante.includes(nacionalidad)) {
+      motivos.push(
+        `Nacionalidad: no figura ${nacionalidad} entre los países que pueden postularse.`
+      );
     }
   }
 
-  // Verificar nivel académico mínimo
-  if (beca.requisitos && beca.requisitos.nivelAcademicoMin) {
-    const nivelUsuario =
-      obtenerNivelAcademicoMaximo(usuario.academicData) || "Secundario";
-
+  if (requisitos.nivelAcademicoMin) {
     const niveles = {
       Secundario: 0,
       Grado: 1,
@@ -132,41 +136,36 @@ function cumpleRequisitos(usuario, beca) {
       Doctorado: 4,
       Posdoctorado: 5,
     };
+    const nivelUsuario =
+      obtenerNivelAcademicoMaximo(usuario.academicData) || "Secundario";
+    const minimo = requisitos.nivelAcademicoMin;
 
-    if (
-      niveles[nivelUsuario] > 0 &&
-      beca.requisitos.nivelAcademicoMin === "Secundario"
-    ) {
-      return false;
-    }
-
-    if (niveles[nivelUsuario] < niveles[beca.requisitos.nivelAcademicoMin]) {
-      return false;
+    if (niveles[nivelUsuario] > 0 && minimo === "Secundario") {
+      motivos.push(
+        "Título: es para quienes van a empezar su primera carrera, y ya tenés un título superior."
+      );
+    } else if (niveles[nivelUsuario] < niveles[minimo]) {
+      motivos.push(
+        `Título: pide ${minimo}, y el más alto que tenés terminado es ${nivelUsuario}.`
+      );
     }
   }
 
-  // Verificar idiomas requeridos
-  if (beca.requisitos && beca.requisitos.idiomasRequeridos) {
-    const cumpleIdiomas = beca.requisitos.idiomasRequeridos.every(
-      (reqIdioma) => {
-        const idiomaCumple = usuario.languages.some((idioma) => {
-          const coincideIdioma =
-            idioma.language.toLowerCase() === reqIdioma.idioma.toLowerCase();
-          const cumpleNivel = cumpleNivelIdioma(
-            idioma.level,
-            reqIdioma.nivelIdioma
-          );
-
-          return coincideIdioma && cumpleNivel;
-        });
-
-        return idiomaCumple;
-      }
+  idiomasRequeridos.forEach((requerido) => {
+    const cumple = usuario.languages.some(
+      (idioma) =>
+        idioma.language.toLowerCase() === requerido.idioma.toLowerCase() &&
+        cumpleNivelIdioma(idioma.level, requerido.nivelIdioma)
     );
-    if (!cumpleIdiomas) {
-      return false;
+    if (!cumple) {
+      motivos.push(`Idioma: pide ${requerido.idioma} ${requerido.nivelIdioma}.`);
     }
-  }
+  });
 
-  return true;
+  return { estado: motivos.length ? "no" : "si", motivos };
+}
+
+function cumpleRequisitos(usuario, beca) {
+  const { estado } = evaluarRequisitos(usuario, beca);
+  return estado === "falta" ? "Faltan Datos" : estado === "si";
 }

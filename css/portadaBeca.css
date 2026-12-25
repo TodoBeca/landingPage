@@ -10,6 +10,7 @@
 .portada-posdoctorado { background: linear-gradient(120deg, #4a2350, #94568f); }
 .portada-investigacion { background: linear-gradient(120deg, #1c4a3a, #6d9a4c); }
 
+.cardBecaMobile p.requisito { margin-top: 10px; }
 .cardBecaMobile .portada { height: 150px; margin-bottom: 8px; padding: 16px 18px; }
 .cardBecaMobile .portada i { font-size: 110px; }
 .cardBecaMobile .portada-destino { font-size: 26px; }
@@ -52,11 +53,11 @@
 .nivel-5 i { background: #cf4455; }
 
 /* Si la persona cumple o no los requisitos */
-.cardBeca p.requisito { display: inline-block; margin: 4px 0 0; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.cardBeca p.requisito, .cardBecaMobile p.requisito { display: inline-block; margin: 4px 0 0; padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: 600; line-height: 1.35; }
 .requisito i { margin-right: 7px; }
-.cardBeca p.requisito-si { background: #e2f6ec; color: #17694a; }
-.cardBeca p.requisito-no { background: #fbeaec; color: #a03142; }
-.cardBeca p.requisito-falta { background: #fdf3dc; color: #7a5608; }
+.cardBeca p.requisito-si, .cardBecaMobile p.requisito-si { background: #e2f6ec; color: #17694a; }
+.cardBeca p.requisito-no, .cardBecaMobile p.requisito-no { background: #fbeaec; color: #a03142; }
+.cardBeca p.requisito-falta, .cardBecaMobile p.requisito-falta { background: #fdf3dc; color: #7a5608; }
 
 /* Invitaciones a crear la cuenta */
 .leyenda-filtro { padding: 0 20px; font-size: 14px; font-weight: 400; text-transform: none; }

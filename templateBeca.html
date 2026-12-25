@@ -30,6 +30,7 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portadaBeca.css" />
+    <link rel="stylesheet" href="css/ayudaBeca.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -130,6 +131,17 @@
                     >
                       <h1 class="text-primary col-10" id="beca-nombre"></h1>
                       <div class="col-2" id="beca-destacada"></div>
+                    </div>
+                  </div>
+                  <div class="ayuda-beca" id="ayuda-beca" hidden>
+                    <div class="ayuda-estado" id="ayuda-estado"></div>
+                    <div class="ayuda-oferta">
+                      <strong id="ayuda-titulo"></strong>
+                      <p id="ayuda-texto"></p>
+                      <button type="button" class="ayuda-boton btn-asesoramiento">
+                        Quiero asesoramiento
+                      </button>
+                      <small>La primera reunión es gratis.</small>
                     </div>
                   </div>
                   <div id="info-block" class="d-flex col-lg-12">
@@ -581,6 +593,8 @@
     <script src="config.js"></script>
     <script src="js/locations.js"></script>
     <script src="js/portadaBeca.js"></script>
+    <script src="js/calculoMatch.js"></script>
+    <script src="js/ayudaBeca.js"></script>
     <script src="js/becasDetails.js"></script>
     <script src="js/asesoramiento.js"></script>
     <script type="application/ld+json">
