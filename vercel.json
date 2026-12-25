@@ -1,8 +1,19 @@
 {
+  "redirects": [
+    {
+      "source": "/becas/:slug([a-z0-9-]+)",
+      "destination": "/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
       "destination": "https://backend-8vsm.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/templateBeca.html"
     }
   ]
 }
