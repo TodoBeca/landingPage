@@ -87,7 +87,7 @@ function enQuePais(beca) {
   const paises = sinDuplicar(beca.paisDestino);
   if (!paises.length) return "en el exterior";
   if (esTodaEuropa(beca)) return "en Europa";
-  if (paises.length > 3) return `en ${paises.length} países`;
+  if (paises.length > 3) return "en varios países";
   return `en ${unir(paises.map((p) => CON_ARTICULO[p] || p))}`;
 }
 

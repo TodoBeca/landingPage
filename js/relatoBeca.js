@@ -59,7 +59,7 @@ const esErasmusMundus = (beca) =>
   /erasmus mundus/i.test(`${beca.nombreBeca} ${beca.entidadBecaria}`);
 
 const conDe = (texto) => `de ${texto}`.replace(/^de el /, "del ");
-const minuscula = (texto) => texto.charAt(0).toLowerCase() + texto.slice(1);
+const investiga = (beca) => /investigaci|octorado/i.test(beca.tipoBeca);
 
 // tuya: lo que la persona va a hacer; gerundio: para "te imaginás…"
 const PLAN = {
@@ -77,7 +77,7 @@ function apertura(beca, completo) {
   const donde = completo ? dondeSeEstudia(beca) : enQuePais(beca);
   const area = limpio(beca.areaEstudio);
   const abierta = !area || /^abiert/i.test(area);
-  const foco = abierta ? "" : /multidisciplin/i.test(area) ? ", con un proyecto que cruce disciplinas" : `, con foco en ${minuscula(area)}`;
+  const foco = abierta ? "" : /multidisciplin/i.test(area) ? ", con un proyecto que cruce disciplinas" : `, con foco en ${area.toLowerCase()}`;
 
   return variante(beca, [
     `¿Te imaginás ${haciendo} ${donde}${foco}? Esta beca puede ser el comienzo.`,
@@ -92,7 +92,7 @@ function comoSeVive(beca) {
   }
   const paises = sinDuplicar(beca.paisDestino);
   if (paises.length === 1) return COMO_ES[paises[0]] || "";
-  return paises.length > 1 ? "Podés elegir entre distintos destinos y encontrar el que mejor va con lo que buscás." : "";
+  return paises.length > 1 ? "Es una propuesta con más de un destino, ideal si querés ampliar el mapa y sumar miradas distintas." : "";
 }
 
 function apoyo(beca) {
@@ -107,11 +107,12 @@ function apoyo(beca) {
 
   const entidad = nombreEntidad(beca);
   const propia = entidad && limpio(beca.entidadBecaria) === limpio(beca.universidadDestino);
-  const respaldo = propia ? "Con el apoyo de la propia institución, " : entidad ? `Con el respaldo ${conDe(entidad)}, ` : "";
+  const consorcio = /^consorcio/i.test(limpio(beca.universidadDestino));
+  const respaldo = propia ? (consorcio ? "" : "Con el apoyo de la propia institución, ") : entidad ? `Con el respaldo ${conDe(entidad)}, ` : "";
   const empezar = (frase) => (respaldo ? respaldo + frase : frase.charAt(0).toUpperCase() + frase.slice(1));
 
   if (parcial) {
-    return empezar("la beca paga una parte de los costos y hace que estudiar afuera quede mucho más cerca.");
+    return empezar("la beca paga una parte de los costos y hace que ese plan quede mucho más cerca.");
   }
   if (!gastos.length && !c.estipendio) {
     return respaldo ? `${respaldo}es una propuesta para mirar de cerca. Escribinos y averiguamos con vos qué cubre.` : "Escribinos y averiguamos con vos qué cubre.";
@@ -122,12 +123,12 @@ function apoyo(beca) {
   if (!c.estipendio && gastos.length === 1) {
     return empezar(
       c.matricula
-        ? "la beca te ayuda con la matrícula, uno de los gastos que más pesan al estudiar afuera."
+        ? "la beca te ayuda con la matrícula, uno de los gastos que más pesan a la hora de dar el paso."
         : `la beca cubre ${gastos[0]}, una ayuda que se nota desde el primer día.`
     );
   }
-  const cubre = `la beca cubre ${unir(gastos)}${c.estipendio ? " y además te da un estipendio para tus gastos" : ""}`;
-  return empezar(gastos.length + (c.estipendio ? 1 : 0) >= 3 ? `${cubre}. Vos ocupate de estudiar.` : `${cubre}.`);
+  const cubre = `la beca cubre ${unir(gastos)}${c.estipendio ? ", y además te da un estipendio para tus gastos" : ""}`;
+  return empezar(gastos.length + (c.estipendio ? 1 : 0) >= 3 ? `${cubre}. Vos ocupate de ${investiga(beca) ? "investigar" : "estudiar"}.` : `${cubre}.`);
 }
 
 function lugares(beca) {
@@ -139,17 +140,21 @@ function lugares(beca) {
 function paraQuien(beca) {
   const r = beca.requisitos || {};
   const titulos = {
-    Secundario: "terminaron el secundario",
-    Grado: "ya tienen un título de grado",
-    Posgrado: "ya tienen un posgrado",
-    Maestría: "ya tienen una maestría",
-    Doctorado: "ya tienen un doctorado",
-  };
-  const base = titulos[r.nivelAcademicoMin];
-  if (!base) return "";
-  const idiomas = (r.idiomasRequeridos || []).filter((i) => i.idioma);
-  const nombres = idiomas.map((i) => `${i.idioma.toLowerCase()}${i.nivelIdioma ? ` (${i.nivelIdioma})` : ""}`);
-  return `Está pensada para quienes ${base}${nombres.length ? ` y se manejan en ${unir(nombres)}` : ""}.`;
+    Secundario: ["terminaste el secundario", "terminaron el secundario"],
+    Grado: ["ya tenés tu título de grado", "ya tienen un título de grado"],
+    Posgrado: ["ya tenés un posgrado", "ya tienen un posgrado"],
+    Maestría: ["ya tenés una maestría", "ya tienen una maestría"],
+    Doctorado: ["ya tenés un doctorado", "ya tienen un doctorado"],
+  }[r.nivelAcademicoMin];
+  if (!titulos) return "";
+  const nombres = (r.idiomasRequeridos || [])
+    .filter((i) => i.idioma)
+    .map((i) => `${i.idioma.toLowerCase()}${i.nivelIdioma ? ` (${i.nivelIdioma})` : ""}`);
+  const idioma = nombres.length ? unir(nombres) : "";
+  return variante(beca, [
+    `Si ${titulos[0]}${idioma ? ` y te manejás en ${idioma}` : ""}, ya tenés buena parte del camino hecho.`,
+    `Está pensada para quienes ${titulos[1]}${idioma ? ` y se manejan en ${idioma}` : ""}.`,
+  ]);
 }
 
 function cuando(beca) {
@@ -161,7 +166,7 @@ function cuando(beca) {
   if (dias <= 1) return `Cierra ${dias ? "mañana" : "hoy"}: si te interesa, es ahora.`;
   if (dias <= 30) return `Cierra ${fecha}, así que es momento de ponerse en marcha.`;
   if (dias <= 90) return `Cierra ${fecha}: estás a tiempo de preparar una buena postulación.`;
-  return `Cierra ${fecha} de ${f.anio}, con tiempo de sobra para preparar una gran postulación.`;
+  return `Cierra ${fecha} de ${f.anio}, así que podés prepararla con calma y llegar con una gran postulación.`;
 }
 
 // Devuelve los párrafos. Sin sesión no se dice la institución, qué cubre ni qué pide.
