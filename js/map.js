@@ -123,17 +123,17 @@
     leyenda.onAdd = () => {
       const div = L.DomUtil.create("div", "mapa-leyenda");
       div.innerHTML =
-        "<strong>Becas por país</strong>" +
+        "Menos becas" +
         [...NIVELES]
           .reverse()
-          .concat({ color: SIN_BECAS, texto: "Sin becas por ahora" })
-          .map((n) => `<span><i style="background:${n.color}"></i>${n.texto}</span>`)
-          .join("");
+          .map((n) => `<i style="background:${n.color}" title="${n.texto}"></i>`)
+          .join("") +
+        "Más becas";
       return div;
     };
     leyenda.addTo(mapa);
 
-    const regiones = L.control({ position: "topright" });
+    const regiones = L.control({ position: "bottomright" });
     regiones.onAdd = () => {
       const div = L.DomUtil.create("div", "mapa-regiones");
       Object.keys(REGIONES).forEach((nombre) => {
@@ -145,6 +145,7 @@
       L.DomEvent.disableClickPropagation(div);
       return div;
     };
+    L.control.zoom({ position: "bottomright" }).addTo(mapa);
     regiones.addTo(mapa);
   }
 
@@ -163,6 +164,7 @@
       contenedor.innerHTML = "";
       mapa = L.map(contenedor, {
         scrollWheelZoom: false,
+        zoomControl: false,
         zoomSnap: 0.25,
         minZoom: 1,
         maxZoom: 7,

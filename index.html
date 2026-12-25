@@ -72,11 +72,12 @@
       #map.leaflet-container { background: #fff; font-family: inherit; }
       #map .leaflet-interactive { outline: none; }
       #map path[fill="#e4e7ec"] { cursor: default; }
-      .mapa-leyenda { padding: 10px 14px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(5, 15, 69, 0.12); color: #343a40; font-size: 12px; text-align: left; }
-      .mapa-leyenda strong, .mapa-leyenda span { display: block; }
-      .mapa-leyenda i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; vertical-align: -3px; }
-      .mapa-regiones button { margin-left: 6px; padding: 6px 12px; border: 1px solid #050f45; border-radius: 20px; background: #fff; color: #050f45; font-size: 12px; font-weight: 600; cursor: pointer; }
-      .mapa-regiones button:hover, .mapa-regiones button:focus { background: #050f45; color: #fff; }
+      .mapa-leyenda { display: flex; align-items: center; gap: 3px; color: #7a8391; font-size: 12px; }
+      .mapa-leyenda i { width: 22px; height: 8px; }
+      .mapa-leyenda i:first-of-type { margin-left: 5px; border-radius: 4px 0 0 4px; }
+      .mapa-leyenda i:last-of-type { margin-right: 5px; border-radius: 0 4px 4px 0; }
+      .mapa-regiones button { margin-left: 4px; padding: 5px 10px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, 0.85); color: #56606e; font-size: 13px; font-weight: 500; cursor: pointer; }
+      .mapa-regiones button:hover, .mapa-regiones button:focus { background: #050f45; color: #fff; outline: none; }
       .mapa-aviso { position: absolute; z-index: 500; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 20px; background: #050f45; color: #fff; font-size: 14px; }
       .buscador-paises { position: relative; }
       .buscador-paises input { text-align: center; height: 44px; padding: 0 18px; border-radius: 30px; font-size: 16px; }
@@ -182,16 +183,15 @@
             <div class="row justify-content-center" data-aos="fade-up">
               <div id="index-container" class="col-lg-11 text-center pt-5 px-5">
                 <div class="pregunta">
-                  <p class="pregunta-lema">
-                    El portal de becas para estudiantes latinoamericanos
-                  </p>
                   <h1>¿A dónde querés ir a estudiar?</h1>
+                  <p class="pregunta-ayuda">
+                    Becas para estudiantes latinoamericanos.
+                    <span>Tocá un país y mirá las suyas.</span>
+                  </p>
                   <div class="pregunta-datos">
                     <div><strong id="dato-becas">&nbsp;</strong>becas abiertas</div>
-                    <div><strong id="dato-paises">&nbsp;</strong>países de destino</div>
+                    <div><strong id="dato-paises">&nbsp;</strong>países</div>
                   </div>
-                  <p class="pregunta-ayuda">Tocá un país en el mapa y mirá sus becas.</p>
-                  <a href="#site-section" class="pregunta-boton">Ver todas las becas</a>
                 </div>
 
                 <div id="map" class="rounded d-xl-block" style="display: none">

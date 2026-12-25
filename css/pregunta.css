@@ -3,15 +3,13 @@
 #map-section { padding-bottom: 20px; }
 #site-section { scroll-margin-top: 60px; }
 .pregunta { text-align: left; }
-.pregunta .pregunta-lema { margin: 0 0 14px; color: #1d8577; font-size: 15px; font-weight: 600; line-height: 1.4; }
 .pregunta h1 { margin: 0; color: #050f45; font-size: 50px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
-.pregunta-datos { display: flex; gap: 26px; margin: 28px 0 24px; }
+.pregunta-datos { display: flex; gap: 26px; margin: 34px 0 0; }
 .pregunta-datos[hidden] { display: none; }
 .pregunta-datos div { padding-left: 14px; border-left: 4px solid #68d5c0; color: #56606e; font-size: 15px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
 .pregunta-datos strong { display: block; min-width: 1.6em; color: #050f45; font-size: 54px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-.pregunta .pregunta-ayuda { margin: 0 0 22px; color: #56606e; font-size: 17px; font-weight: 400; }
-.pregunta-boton { display: inline-block; padding: 14px 30px; border-radius: 30px; background: #050f45; color: #fff; font-size: 16px; font-weight: 700; }
-.pregunta-boton:hover, .pregunta-boton:focus { background: #14226e; color: #fff; }
+.pregunta .pregunta-ayuda { margin: 18px 0 0; color: #56606e; font-size: 18px; font-weight: 400; line-height: 1.55; }
+.pregunta-ayuda span { display: block; }
 
 @media (min-width: 1200px) {
   #index-container { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; align-items: center; padding-top: 34px !important; }
@@ -27,11 +25,18 @@
 @media (max-width: 1199px) {
   .pregunta { padding: 10px 15px 0; text-align: center; }
   .pregunta-datos { justify-content: center; text-align: left; }
-  .pregunta .pregunta-ayuda { display: none; }
+  .pregunta .pregunta-ayuda { font-size: 16px; }
+  .pregunta-ayuda span { display: none; }
 }
 @media (max-width: 575px) {
-  .pregunta .pregunta-lema { font-size: 14px; }
   .pregunta h1 { font-size: 36px; }
-  .pregunta-datos { margin: 22px 0 22px; }
+  .pregunta-datos { margin: 22px 0 6px; }
   .pregunta-datos strong { font-size: 46px; }
 }
+
+/* Controles del mapa en una sola fila, abajo */
+#map .leaflet-bottom.leaflet-right { display: flex; align-items: center; }
+#map .leaflet-control-zoom { display: flex; order: 2; margin-left: 0; border: 1px solid #dfe5ec; border-radius: 16px; overflow: hidden; }
+#map .leaflet-control-zoom a { border: 0; color: #56606e; }
+#map .leaflet-control-zoom a:hover { background: #050f45; color: #fff; }
+#map .mapa-leyenda { margin-bottom: 14px; margin-left: 0; padding: 5px 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.9); }
