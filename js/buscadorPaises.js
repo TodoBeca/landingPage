@@ -36,7 +36,8 @@
       items().forEach((item) => {
         item.hidden =
           yaElegidos.includes(item.textContent) ||
-          !normalizar(item.dataset.buscar || item.textContent).includes(buscado);
+          // Coincide con el comienzo de alguna palabra
+          !` ${normalizar(item.dataset.buscar || item.textContent).replace(/[,(-]/g, " ")}`.includes(` ${buscado}`);
       });
       const hay = visibles();
       if (items().length && !hay.length) menu.appendChild(aviso);
