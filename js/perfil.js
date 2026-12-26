@@ -224,10 +224,9 @@
       caja.innerHTML = "<p>Tu perfil ya está listo para comparar con las becas.</p>";
       return;
     }
-    const hoy = new Date().toISOString().slice(0, 10);
     const n = todas.filter(
       (b) =>
-        (!b.fechaFinAplicacion || b.fechaFinAplicacion.slice(0, 10) >= hoy) &&
+        sigueAbierta(b) &&
         evaluarRequisitos(usuario, b).estado === "si"
     ).length;
     caja.innerHTML = `<b>${n}</b><p>${

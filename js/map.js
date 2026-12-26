@@ -40,13 +40,8 @@
   };
 
   function contarPorPais(becas) {
-    const hoy = new Date().toISOString().split("T")[0];
     const total = {};
-    becas.forEach((beca) => {
-      const fin = beca.fechaFinAplicacion
-        ? new Date(beca.fechaFinAplicacion).toISOString().split("T")[0]
-        : null;
-      if (fin && fin < hoy) return;
+    becas.filter(sigueAbierta).forEach((beca) => {
       [].concat(beca.paisDestino).forEach((pais) => {
         if (pais) total[pais] = (total[pais] || 0) + 1;
       });

@@ -36,7 +36,9 @@ function cardBeca(beca, ReqMeet) {
             }
           </div>
           <p class="card-country text-secondary">${
-            [].concat(beca.regionDestino).length > 1
+            esTodaEuropa(beca)
+              ? "Varios países"
+              : [].concat(beca.regionDestino).length > 1
               ? "Varias regiones"
               : [].concat(beca.regionDestino)[0] || ""
           }</p>

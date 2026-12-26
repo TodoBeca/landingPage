@@ -580,17 +580,7 @@ async function fetchBecas() {
   try {
     const rawBecas = await becasPromesa;
 
-    const fechaActual = new Date().toISOString().split("T")[0];
-
-    becas = rawBecas.filter((beca) => {
-      const fechaFinInscripcion = beca.fechaFinAplicacion
-        ? new Date(beca.fechaFinAplicacion).toISOString().split("T")[0]
-        : null;
-
-      if (!fechaFinInscripcion) return true;
-
-      return fechaFinInscripcion >= fechaActual;
-    });
+    becas = rawBecas.filter(sigueAbierta);
 
     becasFiltradas = [...becas];
     actualizarContadorBecas(becasFiltradas.length);

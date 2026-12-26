@@ -13,8 +13,9 @@ const PORTADAS = {
 function portadaBeca(beca) {
   const [color, icono] = PORTADAS[beca.tipoBeca] || PORTADAS["Maestría"];
   const paises = [].concat(beca.paisDestino || []).filter(Boolean);
-  const destino =
-    paises.length > 1 ? `${paises.length} países` : paises[0] || "Exterior";
+  const destino = esTodaEuropa(beca)
+    ? "Europa"
+    : paises.length > 1 ? `${paises.length} países` : paises[0] || "Exterior";
 
   const portada = document.createElement("div");
   portada.className = `portada portada-${color}`;

@@ -29,11 +29,8 @@ function fechaLarga(fecha) {
 function diasHasta(fecha) {
   const f = partesFecha(fecha);
   if (!f) return null;
-  const hoy = new Date();
   return Math.round(
-    (Date.UTC(f.anio, f.mes - 1, f.dia) -
-      Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) /
-      864e5
+    (Date.UTC(f.anio, f.mes - 1, f.dia) - Date.parse(hoyArgentina())) / 864e5
   );
 }
 
@@ -78,10 +75,6 @@ const CON_ARTICULO = {
   "Emiratos Árabes Unidos": "los Emiratos Árabes Unidos",
   Taiwan: "Taiwán",
 };
-
-// Becas cargadas con todos los países de Europa
-const esTodaEuropa = (beca) =>
-  sinDuplicar(beca.paisDestino).length > 30 && [].concat(beca.regionDestino).includes("Europa");
 
 function enQuePais(beca) {
   const paises = sinDuplicar(beca.paisDestino);
