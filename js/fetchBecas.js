@@ -441,11 +441,7 @@ function filtrarBecas() {
   becas.forEach((beca) => {
     if (
       selectedRegion.length === 0 ||
-      selectedRegion.some((region) =>
-        Array.isArray(beca.regionDestino)
-          ? beca.regionDestino.includes(region)
-          : beca.regionDestino === region
-      )
+      selectedRegion.some((region) => regionesDe(beca).includes(region))
     ) {
       if (Array.isArray(beca.paisDestino)) {
         beca.paisDestino.forEach((pais) => paisesDisponibles.add(pais));
@@ -460,11 +456,7 @@ function filtrarBecas() {
   becasFiltradas = becas.filter((beca) => {
     if (
       selectedRegion.length > 0 &&
-      !selectedRegion.some((region) =>
-        Array.isArray(beca.regionDestino)
-          ? beca.regionDestino.includes(region)
-          : beca.regionDestino === region
-      )
+      !selectedRegion.some((region) => regionesDe(beca).includes(region))
     ) {
       return false;
     }
@@ -645,17 +637,9 @@ async function fetchBecas() {
       return;
     }
 
-    const regiones = [
-      ...new Set(
-        becas
-          .flatMap((beca) =>
-            Array.isArray(beca.regionDestino)
-              ? beca.regionDestino
-              : [beca.regionDestino]
-          )
-          .filter(Boolean)
-      ),
-    ].sort((a, b) => a.localeCompare(b));
+    const regiones = [...new Set(becas.flatMap(regionesDe).filter(Boolean))].sort(
+      (a, b) => a.localeCompare(b)
+    );
 
     const paises = [
       ...new Set(
@@ -670,20 +654,10 @@ async function fetchBecas() {
     ].sort((a, b) => a.localeCompare(b));
 
     const nacionalidades = [
-      ...new Set(
-        becas
-          .flatMap((beca) =>
-            Array.isArray(beca.paisPostulante)
-              ? beca.paisPostulante
-              : [beca.paisPostulante]
-          )
-          .filter(Boolean)
-      ),
-    ].sort((a, b) => a.localeCompare(b));
-
-    const Areas = [
-      ...new Set(becas.map((beca) => beca.areaEstudio).filter(Boolean)),
-    ].sort((a, b) => a.localeCompare(b));
+      ...new Set(becas.flatMap((beca) => beca.paisPostulante || [])),
+    ]
+      .filter((pais) => AMERICA.has(pais))
+      .sort((a, b) => a.localeCompare(b));
 
     const tiposBeca = [
       ...new Set(becas.map((beca) => beca.tipoBeca).filter(Boolean)),
@@ -749,11 +723,12 @@ async function fetchBecas() {
       dropdownNacPostulante.appendChild(dropdownItem);
     });
 
-    Areas.forEach((area) => {
+    CARRERAS.forEach(({ nombre: area, otras }) => {
       const dropdownItem = document.createElement("a");
       dropdownItem.classList.add("dropdown-item");
       dropdownItem.href = "#";
       dropdownItem.textContent = area;
+      dropdownItem.dataset.buscar = `${area} ${otras}`;
 
       dropdownItem.addEventListener("click", function (e) {
         e.preventDefault();

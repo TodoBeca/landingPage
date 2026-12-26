@@ -9,7 +9,7 @@
       .toLowerCase()
       .trim();
 
-  function iniciar({ input, menu, elegidos, total, vacio }) {
+  function iniciar({ input, menu, elegidos, total, vacio, unidad }) {
     let activo = null;
 
     const items = () => [...menu.querySelectorAll("a.dropdown-item")];
@@ -36,7 +36,7 @@
       items().forEach((item) => {
         item.hidden =
           yaElegidos.includes(item.textContent) ||
-          !normalizar(item.textContent).includes(buscado);
+          !normalizar(item.dataset.buscar || item.textContent).includes(buscado);
       });
       const hay = visibles();
       if (items().length && !hay.length) menu.appendChild(aviso);
@@ -97,7 +97,7 @@
       if (total) {
         const n = items().length;
         total.textContent = n
-          ? `${n} ${n === 1 ? "país" : "países"} con becas disponibles`
+          ? `${n} ${unidad || (n === 1 ? "país con becas disponibles" : "países con becas disponibles")}`
           : "";
       }
       if (menu.classList.contains("show")) filtrar();
@@ -110,15 +110,16 @@
     ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile"],
     ["buscadorRegion", "dropdownRegion", "selected-region", "No se encontró ninguna región"],
     ["buscadorNacPostulante", "dropdownNacPostulante", "selected-nacPostulante", "No se encontró ningún país"],
-    ["buscadorArea", "dropdownArea", "selected-area", "No se encontró ningún área"],
+    ["buscadorArea", "dropdownArea", "selected-area", "No se encontró. Probá con otra palabra", "totalCarreras", "carreras para elegir"],
     ["buscadorTipoBeca", "dropdownTipoBeca", "selected-tipoBeca", "No se encontró ningún tipo de beca"],
-  ].forEach(([input, menu, elegidos, vacio, total]) =>
+  ].forEach(([input, menu, elegidos, vacio, total, unidad]) =>
     iniciar({
       input: porId(input),
       menu: porId(menu),
       elegidos: porId(elegidos),
       total: total && porId(total),
       vacio,
+      unidad,
     })
   );
 })();
