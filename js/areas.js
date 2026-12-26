@@ -56,7 +56,8 @@ function cercaniaCarrera(beca, elegida) {
   const deSusAreas = carrera.areas.includes(area);
   if (deSusAreas && nombraCarrera(beca, carrera)) return 1;
   if (deSusAreas) return 2;
-  if (beca.tipoBeca !== "Grado" && carrera.areas.some((a) => sonCercanas(a, area))) return 2;
+  // Lo cercano a un área entera (Biología) sirve; a una carrera puntual (Zoología) ya no
+  if (carrera.propia && beca.tipoBeca !== "Grado" && sonCercanas(carrera.propia, area)) return 2;
   return 0;
 }
 

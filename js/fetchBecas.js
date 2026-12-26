@@ -168,6 +168,12 @@ function mostrarBecasFiltradas() {
         const delGrupo = becasFiltradas.filter(
           (b) => cercaniaArea(b, areasElegidas) === nivel
         );
+        if (paginaActual === 1 && nivel > 1 && !container.children.length) {
+          const aviso = document.createElement("p");
+          aviso.className = "sin-especificas";
+          aviso.textContent = `Hoy no hay becas específicas de ${areasElegidas.join(" ni ")}, pero estas también pueden servirte.`;
+          container.appendChild(aviso);
+        }
         container.appendChild(tituloGrupoArea(nivel, delGrupo, areasElegidas));
       }
     }

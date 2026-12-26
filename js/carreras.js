@@ -56,7 +56,7 @@ Finanzas|Economía y Negocios,Matemáticas|finan|inversiones,bancos
 Física|=Física|fisica,quantic,cuantic,foton|
 Fonoaudiología|Salud|fono,logopedia,audiolog|logopedia
 Fotografía|Arte,Comunicación|fotograf|
-Gastronomía|Arte|gastronom,culinar|cocina,chef
+Gastronomía||gastronom,culinar|cocina,chef
 Genética|Biología,Medicina|genet,genom|
 Geografía|Ciencias Ambientales,Ciencias Sociales|geograf,territori,geoinfo|cartografia
 Geología|Ciencias Ambientales,Física|geolog,geocien,tierra,mineral|geofisica
@@ -131,7 +131,7 @@ Zoología|Biología|zoolog,animal,fauna|animales
     const partes = areas.split(",");
     return {
       nombre,
-      areas: partes.map((a) => a.replace("=", "")),
+      areas: partes.map((a) => a.replace("=", "")).filter(Boolean),
       propia: partes[0].startsWith("=") ? partes[0].slice(1) : null,
       palabras: palabras.split(",").filter(Boolean),
       otras,
