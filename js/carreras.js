@@ -80,7 +80,7 @@ Ingeniería en Sistemas|Informática,Ingeniería,Tecnología|sistemas,software,i
 Ingeniería en Telecomunicaciones|Ingeniería,Tecnología|telecom,redes|
 Ingeniería Industrial|Ingeniería,Economía y Negocios|industrial,logist,producc|
 Ingeniería Mecánica|Ingeniería,Mecánica|mecanic,automot|
-Ingeniería Naval|Ingeniería|naval,maritim,offshore|
+Ingeniería Naval|Ingeniería|naval,barco,buque,maritim,offshore|
 Ingeniería Química|Ingeniería,Química|quimic,catalis,proces|
 Inteligencia Artificial|Informática,Tecnología,Matemáticas|inteligencia artificial,artificial intel,machine learning,aprendizaje|ia,machine learning
 Kinesiología y Fisioterapia|Salud,Medicina|kinesio,fisioterap,rehabil|terapia fisica
