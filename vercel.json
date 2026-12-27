@@ -15,5 +15,10 @@
       "source": "/:slug([a-z0-9-]+)",
       "destination": "/templateBeca.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/becas.js": {
+      "maxDuration": 60
+    }
+  }
 }
