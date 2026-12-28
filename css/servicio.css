@@ -125,3 +125,4 @@
 @media (max-width: 575px) { .franco p { font-size: 17px; } .franco-caja { padding: 28px 22px; } }
 .franco ul span { display: block; margin-top: 6px; color: #1d8577; font-weight: 600; }
 .franco ul span::before { content: "→"; margin-right: 8px; }
+.franco .franco-plus { color: #050f45; font-weight: 700; }
