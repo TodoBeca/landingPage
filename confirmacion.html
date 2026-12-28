@@ -72,7 +72,21 @@
             <span class="icon-close2 js-menu-toggle"></span>
           </div>
         </div>
-        <div class="site-mobile-menu-body"></div>
+        <div class="site-mobile-menu-body">
+          <ul class="site-nav-wrap">
+            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li>
+              <a href="/Informes.html" class="nav-link">Informes de países</a>
+            </li>
+            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li>
+              <a href="/asesoramiento.html" class="nav-link"
+                >Quiero asesoramiento</a
+              >
+            </li>
+            <div id="mobileAuthContainer"></div>
+          </ul>
+        </div>
       </div>
 
       <header
@@ -81,7 +95,7 @@
       >
         <div class="container-fluid">
           <div class="d-flex align-items-center">
-            <div class="site-logo mr-auto w-25">
+            <div class="site-logo mr-auto w-lg-25">
               <a href="index.html"
                 ><img
                   alt=""
@@ -89,29 +103,52 @@
               /></a>
             </div>
 
-            <div class="mx-auto text-center">
+            <div class="mx-auto w-lg-50 text-center">
               <nav
                 class="site-navigation position-relative text-right"
                 role="navigation"
               >
                 <ul
-                  class="site-menu main-menu js-clone-nav mx-auto d-none d-lg-block m-0 p-0"
+                  class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
                 >
                   <li>
-                    <a href="#home-section" class="nav-link"
-                      >Informes de país</a
+                    <a class="p-1" href="/About.html"
+                      ><div class="btn-bis btn-primary">Quiénes somos</div></a
                     >
                   </li>
                   <li>
-                    <a href="/asesoramiento.html" class="nav-link"
-                      >Quiero Asesoramiento</a
+                    <a class="p-1" href="/Informes.html"
+                      ><div class="btn-bis btn-primary">
+                        Informes de países
+                      </div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/FAQ.html"
+                      ><div class="btn-bis btn-primary px-4">FAQ</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/asesoramiento.html"
+                      ><div class="btn-bis btn-primary contact">
+                        Quiero asesoramiento
+                      </div></a
                     >
                   </li>
                 </ul>
               </nav>
             </div>
+            <div
+              id="authContainer"
+              class="ml-auto w-lg-25 text-right desktop-auth-container"
+            ></div>
 
-            <div id="authContainer" class="ml-auto w-25 text-right"></div>
+            <!-- Mobile menu toggle button -->
+            <div class="d-inline-block d-lg-none ml-auto">
+              <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+                <span class="icon-menu h3"></span>
+              </a>
+            </div>
           </div>
         </div>
       </header>
