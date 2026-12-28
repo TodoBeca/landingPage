@@ -106,12 +106,3 @@
 @media (prefers-reduced-motion: reduce) { .agenda-giro { animation: none; } }
 
 .servicio-nota { display: block; margin-top: 8px; color: #56606e; font-size: 14px; font-weight: 400; }
-
-/* Quién está del otro lado. Con foto: reemplazar el span por <img class="quien-foto" src="..." alt=""> */
-.quien-asesora { display: flex; align-items: center; gap: 18px; width: fit-content; max-width: 620px; margin: 38px auto 0; text-align: left; }
-.quien-foto { flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: #050f45; color: #fff; font-size: 24px; font-weight: 700; object-fit: cover; }
-.quien-asesora p { margin: 0; color: #56606e; font-size: 16px; font-weight: 400; line-height: 1.5; }
-.quien-asesora small { display: block; color: #1d8577; font-size: 14px; font-weight: 700; }
-.quien-asesora strong { display: block; color: #050f45; font-size: 19px; font-weight: 800; }
-.quien-asesora + .servicio-centro { margin-top: 32px; }
-.pagina-agenda .quien-asesora { margin: 0 auto 30px; }
