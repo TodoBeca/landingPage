@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <title>
       TodoBeca.com | Becas para Latinoamérica - Encontrá tu oportunidad
@@ -58,7 +58,17 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+  <style>
+      .fundador { align-items: start; max-width: 1040px; }
+      .fundador-identidad img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; margin-bottom: 20px; }
+      .fundador-identidad a { color: #050f45; font-weight: 600; }
+      .fundador-relato { text-align: left; color: #2b3444; line-height: 1.75; }
+      .fundador-relato h3 { color: #050f45; font-weight: 700; margin-bottom: 20px; }
+      .fundador-cierre { color: #050f45; font-weight: 700; border-left: 3px solid #1d8577; padding-left: 18px; }
+    .mentor-avatar { width: 96px; height: 96px; border-radius: 50%; background: #edf1f6; color: #8291a6; display: grid; place-items: center; font-size: 36px; margin: 0 auto 18px; } .mentor-area { display: block; color: #1d8577; margin-bottom: 12px; } #mentores figure { text-align: center; justify-content: flex-start; }
+    </style>
+<style>#mentores[hidden]{display:none!important}</style>
+</head>
   <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
       <div class="site-mobile-menu site-navbar-target">
@@ -136,29 +146,23 @@
       </header>
 
       <main class="nosotros" id="home-section">
-        <section class="nosotros-inicio">
-          <div class="container">
-            <h1>El talento está en todas partes. Las oportunidades, no.</h1>
-            <p>
-              Lo sabemos porque nos pasó. Perdimos becas, llegamos tarde y descartamos lugares sin mirarlos. TodoBeca nació para que a vos no te pase.
-            </p>
-            <div class="pregunta-datos">
-              <div><strong id="dato-becas">&nbsp;</strong>becas abiertas</div>
-              <div><strong id="dato-paises">&nbsp;</strong>países</div>
-            </div>
-          </div>
-        </section>
+        <div style="height: 110px" aria-hidden="true"></div>
 
-        <section class="servicio" id="quien">
+        <section class="servicio" id="quien" aria-labelledby="fundador-titulo">
           <div class="container">
-            <div class="nosotros-persona">
-              <!-- Con la foto: cambiar este div por <img src="images/agustin.jpg" alt="Agustín Ulanovsky" /> -->
-              <div class="persona-letras" aria-hidden="true">AU</div>
-              <div>
-                <h2>Agustín Ulanovsky</h2>
-                <p class="cargo">Fundador de TodoBeca</p>
-                <p>Abogado, docente e investigador de la Universidad de Buenos Aires. Máster en Relaciones Internacionales (FLACSO y Universidad de San Andrés).</p>
-                <p>Perdió becas, llegó tarde a otras y descartó lugares que valían la pena. Con lo que aprendió armó TodoBeca.</p>
+            <div class="nosotros-persona fundador">
+              <div class="fundador-identidad">
+                <h2 id="fundador-titulo">Agustín Ulanovsky</h2>
+                <p class="cargo">Fundador y director de TodoBeca</p>
+                <a href="https://www.linkedin.com/in/agustinulanovsky/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> Ver perfil en LinkedIn</a>
+              </div>
+              <div class="fundador-relato">
+                <h3>Por qué creé TodoBeca</h3>
+                <p>A lo largo de mi vida tuve la oportunidad de acceder a más de diez becas nacionales e internacionales que marcaron profundamente mi trayectoria personal y profesional. Cada una de ellas me permitió ampliar mis horizontes, conocer otras realidades y acceder a experiencias que difícilmente hubiera podido alcanzar por mis propios medios.</p>
+                <p>Como abogado, profesor universitario e investigador especializado en derechos humanos, estoy convencido de que la educación constituye una de las herramientas más poderosas de transformación individual y social. Sin embargo, la existencia de oportunidades educativas no garantiza que todas las personas tengan las mismas posibilidades de acceder a ellas.</p>
+                <p>Muchas veces, lo que separa a una persona de una oportunidad capaz de cambiar su vida no es la falta de talento, de esfuerzo o de mérito, sino el simple hecho de desconocer que esa oportunidad existe.</p>
+                <p>De esa experiencia personal y de esa convicción nace TodoBeca, un proyecto que procura democratizar el acceso a las oportunidades de formación y contribuir a que el lugar donde nacemos o los recursos económicos de los que disponemos no determinen hasta dónde podemos llegar.</p>
+                <p class="fundador-cierre">Creé TodoBeca porque quiero que las oportunidades que transformaron mi vida puedan transformar también la de miles de personas.</p>
               </div>
             </div>
           </div>
@@ -189,18 +193,13 @@
         </section>
 
         <!-- Los mentores se cargan en js/mentores.js -->
-        <section class="servicio" id="mentores">
+        <section class="servicio" id="mentores" hidden>
           <div class="container">
-            <h2>Mentores</h2>
-            <p class="bajada">Personas que ya pasaron por esto, y te lo cuentan sin adornos.</p>
-            <div class="mentores-lista" id="mentores-lista" hidden></div>
-            <div class="mentores-sumate">
-              <div>
-                <h3>¿Ganaste una beca? ¿Perdiste varias?</h3>
-                <p>Las dos cosas sirven. Estamos armando el equipo y nos gustaría conocerte.</p>
-              </div>
-              <a href="mailto:info@todobeca.com?subject=Quiero%20ser%20mentor" class="servicio-boton">Quiero ser mentor</a>
-            </div>
+            <h2>Nuestros mentores</h2>
+            <p class="bajada">Experiencia académica internacional al servicio de quienes buscan nuevas oportunidades.</p>
+            <div class="nosotros-voces"><figure><div class="mentor-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div><figcaption><strong>Nombre y apellido</strong><span class="mentor-area">Becas de posgrado</span></figcaption><p>Formación académica, becas obtenidas y experiencia de estudios en el exterior.</p></figure>
+<figure><div class="mentor-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div><figcaption><strong>Nombre y apellido</strong><span class="mentor-area">Becas de investigación</span></figcaption><p>Trayectoria científica, programas de financiamiento y experiencia internacional.</p></figure>
+<figure><div class="mentor-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></div><figcaption><strong>Nombre y apellido</strong><span class="mentor-area">Movilidad internacional</span></figcaption><p>Experiencia en intercambios académicos y programas de formación internacional.</p></figure></div>
           </div>
         </section>
 
@@ -306,7 +305,7 @@
     <script src="js/comun.js"></script>
     <script src="js/becasApi.js"></script>
     <script src="js/pregunta.js"></script>
-    <script src="js/mentores.js"></script>
+    
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
