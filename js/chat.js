@@ -91,10 +91,11 @@ async function enviarMensaje() {
       body: JSON.stringify(requestBody),
     });
 
+    if (!response.ok) throw new Error(`Chat ${response.status}`);
     const data = await response.json();
     chatBox.innerHTML += `<div class="message bot"><strong>TodoBeca:</strong> ${data.response}</div>`;
   } catch (error) {
-    chatBox.innerHTML += `<div class="message bot"><strong>Error:</strong> No se pudo conectar con el asistente.</div>`;
+    chatBox.innerHTML += `<div class="message bot"><strong>TodoBeca:</strong> No podemos responderte en este momento. Probá de nuevo en un rato.</div>`;
     console.error("Error:", error);
   }
 

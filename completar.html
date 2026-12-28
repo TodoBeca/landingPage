@@ -189,7 +189,6 @@
           <p class="bajada">Así te mostramos primero las becas que te interesan. Podés elegir varias opciones.</p>
           <div id="busqueda"></div>
           <div class="acciones"><button type="button" class="servicio-boton" id="busco-seguir">Ver mis becas</button></div>
-          <p class="ayuda-busco">¿No sabés qué elegir? <a href="/index.html#contact-section" target="_blank">Pedí una reunión gratis</a> y lo vemos juntos.</p>
         </section>
 
         <section id="paso-resultado" hidden>
@@ -207,6 +206,23 @@
         </section>
         <datalist id="paises"></datalist>
       </main>
+    </div>
+    <div id="chat-widget">
+      <button class="faq-button" id="chat-icon">
+        <img class="chat-icon-img" src="images/Logo.png" alt="Abrir el chat" />
+        <span class="tooltip">Chateá con nosotros</span>
+      </button>
+      <div id="chat-container" class="hidden">
+        <div id="chat-messages"></div>
+        <div id="chat-input">
+          <input
+            type="text"
+            id="userMessage"
+            placeholder="Escribí tu mensaje..."
+          />
+          <button onclick="enviarMensaje()">Enviar</button>
+        </div>
+      </div>
     </div>
     <div class="perfil-aviso" id="perfil-aviso" role="status" hidden></div>
 
@@ -235,6 +251,7 @@
     <script src="js/busqueda.js"></script>
     <script src="js/leerArchivo.js"></script>
     <script src="js/completar.js"></script>
+    <script src="js/chat.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

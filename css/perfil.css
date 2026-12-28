@@ -163,5 +163,11 @@
 .hallado.a-elegir input:not(:checked) + span small { color: #56606e; text-decoration: none; }
 .hallado.a-elegir input:not(:checked) + span { opacity: 1; text-decoration: none; }
 
-.ayuda-busco { margin: 22px 0 0; color: #56606e; font-size: 16px; font-weight: 400; }
-.ayuda-busco a { color: #050f45; font-weight: 700; text-decoration: underline; }
+/* El círculo del chat, igual que en la página principal */
+@media (max-width: 1199px) { #chat-widget { display: block; } }
+@media (max-width: 991.98px) { #chat-widget .tooltip { display: none; } }
+@media (max-width: 767px) {
+  #chat-icon { width: 52px; height: 52px; }
+  #chat-container { position: fixed; top: 90px; right: 10px; bottom: 84px; left: 10px; width: auto; height: auto; }
+  #chat-messages { flex: 1; height: auto; }
+}
