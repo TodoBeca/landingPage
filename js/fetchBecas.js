@@ -580,7 +580,7 @@ async function fetchBecas() {
   try {
     const rawBecas = await becasPromesa;
 
-    becas = rawBecas.filter(sigueAbierta);
+    becas = ordenInicial(rawBecas.filter(sigueAbierta));
 
     becasFiltradas = [...becas];
     actualizarContadorBecas(becasFiltradas.length);

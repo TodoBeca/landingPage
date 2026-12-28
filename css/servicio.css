@@ -13,10 +13,6 @@
 .servicio-tarjetas > div { padding: 28px 24px; border-radius: 16px; background: #fff; box-shadow: 0 4px 18px rgba(5, 15, 69, 0.06); }
 .servicio-tarjetas i { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: #e2f6f2; color: var(--verde-osc); font-size: 20px; }
 
-.servicio-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: paso; }
-.servicio-pasos li { position: relative; counter-increment: paso; }
-.servicio-pasos li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--azul); color: #fff; font-size: 18px; font-weight: 700; }
-.servicio-pasos li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 58px; right: -14px; border-top: 2px dashed #b9e6dd; }
 
 .servicio-dudas { background: #f3f8f8; }
 .servicio-dudas .lista { max-width: 760px; margin: 30px auto 0; }
@@ -41,14 +37,13 @@
 .servicio-reunion form input[type="submit"] { width: 100%; border: 0; cursor: pointer; }
 
 @media (max-width: 1199px) {
-  .servicio-tarjetas, .servicio-pasos { grid-template-columns: repeat(2, 1fr); }
-  .servicio-pasos li::after { display: none; }
+  .servicio-tarjetas { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 767px) {
   .servicio { padding: 52px 0; }
   .servicio h2 { font-size: 26px; }
   .servicio .bajada { margin-bottom: 30px; font-size: 16px; }
-  .servicio-tarjetas, .servicio-pasos, .servicio-reunion .columnas { grid-template-columns: 1fr; }
+  .servicio-tarjetas, .servicio-reunion .columnas { grid-template-columns: 1fr; }
   .servicio-tarjetas > div { padding: 22px; }
   .servicio-reunion .columnas { gap: 32px; }
   .servicio-reunion form { padding: 22px 18px; }
@@ -126,3 +121,5 @@
 .franco ul span { display: block; margin-top: 6px; color: #1d8577; font-weight: 600; }
 .franco ul span::before { content: "→"; margin-right: 8px; }
 .franco .franco-plus { color: #050f45; font-weight: 700; }
+.servicio-franco + .servicio-dudas { background: #fff; }
+.servicio-franco + .servicio-dudas details { border: 1px solid #dfe5ec; box-shadow: none; }

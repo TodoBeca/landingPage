@@ -49,3 +49,5 @@
 #map .leaflet-control-zoom a { border: 0; color: #56606e; }
 #map .leaflet-control-zoom a:hover { background: #050f45; color: #fff; }
 #map .mapa-leyenda { margin-bottom: 14px; margin-left: 0; padding: 5px 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.9); }
+/* Si no entran en un renglón, la referencia de colores sube arriba de las regiones */
+@media (min-width: 768px) and (max-width: 1599px) { #map .mapa-leyenda { margin-bottom: 52px; } }
