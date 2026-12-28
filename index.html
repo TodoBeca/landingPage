@@ -535,7 +535,7 @@
           <div class="columnas">
             <div>
               <h2>Contanos tu caso en una reunión gratis</h2>
-              <p>
+              <p id="reunion-texto">
                 Dejanos tus datos y te escribimos para coordinar. Si solo tenés
                 una duda, también podés mandarla por acá.
               </p>
@@ -546,7 +546,33 @@
               </ul>
             </div>
             <div>
+              <form id="agenda" class="agenda" hidden novalidate>
+                <div id="agenda-elegir">
+                  <h3>Elegí el día</h3>
+                  <div class="agenda-dias" id="agenda-dias"></div>
+                  <h3>Elegí la hora <small id="agenda-zona"></small></h3>
+                  <div class="agenda-horas" id="agenda-horas"></div>
+                </div>
+                <div id="agenda-datos" hidden>
+                  <p class="agenda-elegido"><strong id="agenda-elegido"></strong><button type="button" id="agenda-cambiar">Cambiar</button></p>
+                  <div class="agenda-dos">
+                    <input type="text" class="form-control" name="nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="given-name" maxlength="60" />
+                    <input type="text" class="form-control" name="apellido" placeholder="Apellido" aria-label="Apellido" autocomplete="family-name" maxlength="60" />
+                  </div>
+                  <input type="email" class="form-control" name="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" />
+                  <textarea class="form-control" name="mensaje" id="agenda-mensaje" rows="4" placeholder="Contanos qué querés estudiar y dónde" aria-label="Contanos qué querés estudiar y dónde" maxlength="2000"></textarea>
+                  <button type="submit" class="servicio-boton">Confirmar mi reunión</button>
+                </div>
+                <div id="agenda-listo" tabindex="-1" hidden>
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <h3>¡Listo! Nos vemos el <span id="agenda-cuando"></span></h3>
+                  <p id="agenda-aviso"></p>
+                </div>
+                <p class="agenda-problema" id="agenda-problema" role="alert"></p>
+                <button type="button" class="agenda-duda" id="agenda-duda">¿Solo tenés una duda? Escribinos</button>
+              </form>
               <form
+                id="consulta"
                 method="POST"
                 name="contact"
                 action="https://formsubmit.co/info@todobeca.com"
@@ -759,6 +785,7 @@
     <script src="js/calculoMatch.js"></script>
     <script src="js/filtroMap.js"></script>
     <script src="js/contact.js"></script>
+    <script src="js/agenda.js"></script>
     <script src="js/asesoramiento.js"></script>
     <script src="js/popUp.js"></script>
     <script src="js/chat.js"></script>

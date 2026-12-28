@@ -79,6 +79,8 @@ function cargarDatosBecaEnFormulario() {
           `Por favor contáctenme para brindarme más información sobre los requisitos y el proceso de aplicación.`;
 
         messageTextarea.value = mensaje;
+        const paraReunion = document.getElementById("agenda-mensaje");
+        if (paraReunion) paraReunion.value = `Me interesa esta beca: ${becaData.nombre}`;
 
         // Limpiar los datos después de usarlos
         sessionStorage.removeItem("datosBecaAsesoramiento");

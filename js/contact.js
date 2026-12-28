@@ -15,11 +15,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (usuario) {
       // Rellena los campos del formulario
-      document.querySelector('input[name="Nombre"]').value =
+      document.querySelector('#consulta input[name="Nombre"]').value =
         usuario.personalData.firstName || "";
-      document.querySelector('input[name="Apellido"]').value =
+      document.querySelector('#consulta input[name="Apellido"]').value =
         usuario.personalData.lastName || "";
-      document.querySelector('input[name="email"]').value = usuario.email || "";
+      document.querySelector('#consulta input[name="email"]').value = usuario.email || "";
     }
   }
 });
