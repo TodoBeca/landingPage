@@ -14,6 +14,10 @@
 .pregunta-plus { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 24px 0 0; padding: 0; list-style: none; color: #050f45; font-size: 15px; font-weight: 600; line-height: 1.4; }
 .pregunta-plus li::before { content: "✓"; margin-right: 6px; color: #1d8577; font-weight: 800; }
 
+.pregunta-reunion { display: inline-block; margin-top: 28px; text-align: center; }
+.pregunta-reunion .servicio-boton { --azul: #050f45; display: block; padding: 13px 28px; }
+.pregunta-reunion small { display: block; margin-top: 8px; color: #56606e; font-size: 14px; font-weight: 400; }
+
 @media (min-width: 1200px) {
   #index-container { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; align-items: center; padding-top: 34px !important; }
   #map { width: 100%; height: 540px; }
