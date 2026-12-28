@@ -94,11 +94,6 @@
 .fundador-relato .fundador-cierre { margin: 28px 0 0; padding: 4px 0 4px 22px; border-left: 4px solid #68d5c0; color: #050f45; font-size: 21px; font-weight: 700; line-height: 1.45; }
 @media (min-width: 992px) { .quienes-persona { position: sticky; top: 172px; } }
 
-.quienes-hacemos { background: #f3f8f8; }
-.quienes-hacemos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin: 44px 0 0; padding: 0; list-style: none; counter-reset: cosa; }
-.quienes-hacemos li { padding-top: 22px; border-top: 3px solid #68d5c0; counter-increment: cosa; }
-.quienes-hacemos li::before { content: counter(cosa); display: block; margin-bottom: 8px; color: #1d8577; font-size: 34px; font-weight: 800; line-height: 1; }
-.quienes-hacemos h3 { font-size: 20px; font-weight: 800; }
 
 .mentores-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 22px; margin-top: 40px; }
 .mentores-lista article { padding: 28px 24px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; text-align: center; }
@@ -107,12 +102,9 @@
 .mentores-lista p { margin: 0; line-height: 1.5; }
 .mentores-lista .cargo { margin-bottom: 10px; color: #1d8577; font-weight: 600; }
 
-.quienes-cierre { text-align: center; }
-.quienes-cierre .bajada { margin-bottom: 28px; }
 @media (max-width: 991px) {
   .quienes-inicio .container { grid-template-columns: 1fr; gap: 40px; }
   .quienes-persona { max-width: 520px; width: 100%; margin-inline: auto; }
-  .quienes-hacemos ol { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (max-width: 767px) {
   .quienes-inicio { padding: 110px 0 56px; }
