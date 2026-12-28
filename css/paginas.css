@@ -74,25 +74,23 @@
 @media (max-width: 575px) { .legal { padding-top: 115px; font-size: 16px; } .legal h1 { font-size: 31px; } .legal-resumen { padding: 20px; } }
 
 /* Quiénes somos */
-.quienes-inicio { padding: 150px 0 80px; }
-.quienes-inicio .container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 72px; align-items: start; }
-.quienes-inicio h1 { margin: 0 0 14px; color: #1d8577; font-size: 20px; font-weight: 700; line-height: 1.3; }
-.quienes-inicio .quienes-frase { margin: 0 0 18px; color: #050f45; font-size: 44px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.14; text-wrap: balance; }
-.quienes-inicio p { max-width: 560px; margin: 0; color: #56606e; font-size: 19px; font-weight: 400; line-height: 1.6; }
-.quienes-inicio .pregunta-datos { justify-content: flex-start; margin-top: 34px; text-align: left; }
-.quienes-persona { position: relative; margin-top: 72px; padding: 92px 34px 32px; border: 1px solid #dfe5ec; border-radius: 22px; background: #fff; box-shadow: 0 14px 40px rgba(5, 15, 69, 0.09); text-align: center; }
-.quienes-persona .persona-letras { position: absolute; top: -75px; left: 50%; width: 150px; height: 150px; margin-left: -75px; border: 5px solid #fff; font-size: 38px; }
-.quienes-persona h2 { margin: 0; color: #050f45; font-size: 25px; font-weight: 800; letter-spacing: -0.01em; }
-.quienes-persona .cargo { margin: 2px 0 20px; color: #1d8577; font-size: 16px; font-weight: 600; }
-.quienes-persona ul { margin: 0; padding: 0; list-style: none; text-align: left; }
-.quienes-persona li { display: flex; gap: 14px; padding: 13px 0; border-top: 1px solid #e9edf2; color: #3d4757; font-size: 16px; font-weight: 400; line-height: 1.45; }
-.quienes-persona li i { flex: none; width: 22px; margin-top: 3px; color: #1d8577; font-size: 17px; text-align: center; }
+.quienes-inicio { padding: 140px 0 70px; }
+.quienes-inicio .container { display: grid; grid-template-columns: 400px 1fr; gap: 56px 72px; align-items: center; }
+.quienes-foto { position: relative; }
+.quienes-foto img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.quienes-foto p { position: absolute; right: -28px; bottom: 28px; display: flex; align-items: center; gap: 12px; width: 220px; margin: 0; padding: 14px 18px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(5, 15, 69, 0.18); color: #56606e; font-size: 14px; font-weight: 400; line-height: 1.35; }
+.quienes-foto strong { color: #1d8577; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.quienes-texto h1 { margin: 0 0 12px; color: #1d8577; font-size: 18px; font-weight: 700; }
+.quienes-texto h2 { margin: 0; color: #050f45; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.quienes-texto p { max-width: 580px; margin: 0 0 16px; color: #3d4757; font-size: 19px; font-weight: 400; line-height: 1.65; }
+.quienes-texto .cargo { margin: 8px 0 26px; color: #56606e; font-size: 18px; }
+.quienes-texto .cargo a { margin-left: 8px; color: #050f45; font-size: 23px; vertical-align: -2px; }
+.quienes-texto .quienes-cita { margin: 28px 0 0; padding-left: 22px; border-left: 4px solid #68d5c0; color: #050f45; font-size: 22px; font-weight: 700; line-height: 1.4; }
+.quienes-titulos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 0; padding: 30px 0 0; border-top: 1px solid #dfe5ec; list-style: none; }
+.quienes-titulos li { color: #56606e; font-size: 15px; font-weight: 400; line-height: 1.5; }
+.quienes-titulos strong { display: block; margin-bottom: 4px; color: #050f45; font-size: 17px; font-weight: 700; line-height: 1.35; }
 .persona-letras { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #e2f6f2; color: #1d8577; font-weight: 800; object-fit: cover; }
 
-.quienes-persona > a { display: block; margin-top: 8px; padding-top: 16px; border-top: 1px solid #e9edf2; color: #050f45; font-size: 16px; font-weight: 700; }
-.fundador-relato p { max-width: 640px; margin: 0 0 18px; color: #3d4757; font-size: 18px; line-height: 1.7; }
-.fundador-relato .fundador-cierre { margin: 28px 0 0; padding: 4px 0 4px 22px; border-left: 4px solid #68d5c0; color: #050f45; font-size: 21px; font-weight: 700; line-height: 1.45; }
-@media (min-width: 992px) { .quienes-persona { position: sticky; top: 172px; } }
 
 
 .mentores-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 22px; margin-top: 40px; }
@@ -102,17 +100,19 @@
 .mentores-lista p { margin: 0; line-height: 1.5; }
 .mentores-lista .cargo { margin-bottom: 10px; color: #1d8577; font-weight: 600; }
 
-@media (max-width: 991px) {
-  .quienes-inicio .container { grid-template-columns: 1fr; gap: 40px; }
-  .quienes-persona { max-width: 520px; width: 100%; margin-inline: auto; }
-}
-@media (max-width: 767px) {
-  .quienes-inicio { padding: 110px 0 56px; }
-  .quienes-inicio .quienes-frase { font-size: 32px; }
-  .quienes-inicio p { font-size: 17px; }
-  .quienes-persona { padding: 92px 22px 20px; }
-}
 #mentores { background: #f3f8f8; }
 .mentores-lista .mentor-modelo { border-style: dashed; border-color: #b9c9d3; background: transparent; }
 .mentor-modelo .persona-letras { background: #e3eaef; color: #8b99a8; }
 .mentor-modelo small { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 12px; background: #e2f6f2; color: #17694a; font-size: 13px; font-weight: 600; }
+@media (max-width: 991px) {
+  .quienes-inicio { padding: 110px 0 50px; }
+  .quienes-inicio .container { grid-template-columns: 1fr; gap: 36px; }
+  .quienes-foto { max-width: 420px; }
+  .quienes-foto p { right: 14px; bottom: 14px; }
+  .quienes-titulos { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 575px) {
+  .quienes-texto h2 { font-size: 36px; }
+  .quienes-texto p { font-size: 17px; }
+  .quienes-texto .quienes-cita { font-size: 20px; }
+}
