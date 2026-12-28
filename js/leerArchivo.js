@@ -18,7 +18,20 @@ async function textoDePdf(datos) {
   let texto = "";
   for (let n = 1; n <= Math.min(pdf.numPages, 12); n++) {
     const { items } = await (await pdf.getPage(n)).getTextContent();
-    texto += items.map((i) => i.str + (i.hasEOL ? "\n" : " ")).join("") + "\n";
+    let antes = null;
+    for (const i of items) {
+      // Un PDF puede partir una palabra o un número en pedazos: solo se separa si en la hoja hay un hueco
+      const alto = Math.abs(i.transform[3]) || i.height || 10;
+      if (antes && antes.str && i.str) {
+        const otroRenglon = Math.abs(i.transform[5] - antes.transform[5]) > alto * 0.5;
+        const hueco = i.transform[4] - (antes.transform[4] + antes.width);
+        if (otroRenglon) texto += "\n";
+        else if (hueco > alto * 0.15 || hueco < -alto) texto += " ";
+      }
+      texto += i.str + (i.hasEOL ? "\n" : "");
+      antes = i.hasEOL ? null : i.str ? i : antes;
+    }
+    texto += "\n";
   }
   return texto;
 }

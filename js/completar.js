@@ -83,7 +83,7 @@
     experience: (a, b) => mismo(a.title, b.title) && mismo(a.place, b.place),
   };
   const GRUPOS = [
-    ["academicData", "Estudios", (e) => [[e.degree, e.discipline].filter(Boolean).join(" en "), [e.institution, e.endYear, e.average && `Promedio ${String(e.average).replace(".", ",")} sobre ${e.averageScale}`]]],
+    ["academicData", "Estudios", (e) => [nombreEstudio(e), [e.institution, e.endYear, e.average && nota(e)]]],
     ["languages", "Idiomas", (e) => [e.language, [e.seguro ? `Nivel ${e.level}` : "El nivel te lo preguntamos ahora"]]],
     ["exams", "Exámenes", (e) => [e.name, [e.score && `Resultado: ${e.score}`, e.year]]],
     ["experience", "Experiencia", (e) => [e.title, [e.kind, e.place, e.period]]],
@@ -97,6 +97,18 @@
     ["socialMedia", "web", "Página o portfolio"],
     ["socialMedia", "orcid", "ORCID"],
   ];
+
+  const nota = (e) => `Promedio ${String(e.average).replace(".", ",")} sobre ${e.averageScale}`;
+  const nombreEstudio = (e) => [e.degree, e.discipline].filter(Boolean).join(" en ");
+
+  // Datos del CV que le faltan a un estudio que ya está en el perfil
+  function loQueLeFalta(tengo, nuevo) {
+    const suma = {};
+    if (!tengo.average && nuevo.average) Object.assign(suma, { average: nuevo.average, averageScale: nuevo.averageScale });
+    if (!tengo.institution && nuevo.institution) suma.institution = nuevo.institution;
+    if (!tengo.endYear && nuevo.endYear) Object.assign(suma, { endYear: nuevo.endYear, endMonth: nuevo.endMonth || 12 });
+    return Object.keys(suma).length ? suma : null;
+  }
 
   function renglon(titulo, detalle) {
     const label = document.createElement("label");
@@ -128,10 +140,23 @@
     datos.academicData.forEach((e) => delete e.endYearProbable);
     GRUPOS.forEach(([campo, titulo, ver]) => {
       const nuevos = datos[campo].filter((d) => !(yo()[campo] || []).some((x) => YA_ESTA[campo](x, d)));
-      agregarGrupo(titulo, nuevos.map((dato) => {
+      const filas = nuevos.map((dato) => {
         const [t, d] = ver(dato);
         return { campo, dato, label: renglon(t, d.filter(Boolean).join(" · ")) };
-      }));
+      });
+      // Lo que ya está en el perfil no se repite: se completa o, si el nivel del idioma cambió, se ofrece corregirlo
+      (yo()[campo] || []).forEach((tengo, i) => {
+        const nuevo = datos[campo].find((d) => YA_ESTA[campo](tengo, d));
+        const suma = nuevo && campo === "academicData" && loQueLeFalta(tengo, nuevo);
+        if (suma)
+          filas.push({ campo, i, suma, label: renglon(nombreEstudio(tengo), `Agregar: ${[suma.average && nota(suma), suma.institution, suma.endYear].filter(Boolean).join(" · ")}`) });
+        if (nuevo && campo === "languages" && nuevo.level && tengo.level && nuevo.level !== tengo.level) {
+          const label = renglon(tengo.language, `En tu perfil dice ${tengo.level}. Cambiar a ${nuevo.level}, según tu CV`);
+          label.querySelector("input").checked = false;
+          filas.push({ campo, i, suma: { level: nuevo.level }, label });
+        }
+      });
+      agregarGrupo(titulo, filas);
     });
     agregarGrupo("Tus datos", SUELTOS.filter(([g, c]) => datos[g][c] && !yo()[g]?.[c]).map(([grupo, clave, titulo, formato]) => ({
       grupo, clave, label: renglon(formato ? formato(datos[grupo][clave]) : datos[grupo][clave], titulo),
@@ -145,7 +170,12 @@
       conBoton(e.currentTarget, async () => {
         const si = elegibles.filter((x) => x.label.querySelector("input").checked);
         const cambios = {};
-        si.forEach(({ campo, dato, grupo, clave }) => {
+        si.forEach(({ campo, dato, grupo, clave, i, suma }) => {
+          if (suma) {
+            cambios[campo] = cambios[campo] || [...(yo()[campo] || [])];
+            cambios[campo][i] = { ...cambios[campo][i], ...suma };
+            return;
+          }
           if (grupo) {
             cambios[grupo] = cambios[grupo] || { ...(yo()[grupo] || {}) };
             cambios[grupo][clave] = datos[grupo][clave];
@@ -156,7 +186,7 @@
           const { seguro, ...limpio } = dato;
           (cambios[campo] = cambios[campo] || [...(yo()[campo] || [])]).push(limpio);
         });
-        idiomasPorConfirmar = si.filter((x) => x.campo === "languages" && !x.dato.seguro).map((x) => x.dato);
+        idiomasPorConfirmar = si.filter((x) => x.campo === "languages" && x.dato && !x.dato.seguro).map((x) => x.dato);
         if (!Object.keys(cambios).length || (await guardar(cambios, true))) pasoFalta();
       });
     ir("revisar");
@@ -272,9 +302,11 @@
 
     // El promedio solo se pide si ya hay que contestar otra cosa
     const orden = TITULOS.map(([v]) => v);
-    const mayor = estudios.map((e, i) => ({ e, i })).sort((a, b) => orden.indexOf(b.e.degree) - orden.indexOf(a.e.degree))[0];
-    if (!mayor || (!mayor.e.average && mayor.e.degree !== "Secundario")) {
-      preguntar(`<label class="campo">¿Qué promedio tenés? <small>opcional</small><span class="juntos"><input type="text" inputmode="decimal" class="form-control" name="average" placeholder="Por ejemplo: 8,5" aria-label="Promedio" />
+    const universitarios = estudios.map((e, i) => ({ e, i })).filter(({ e }) => e.degree !== "Secundario").sort((a, b) => orden.indexOf(b.e.degree) - orden.indexOf(a.e.degree));
+    // Se pregunta por el título más alto que ya terminó: el que está cursando todavía no tiene promedio final
+    const mayor = universitarios.find(({ e }) => e.endYear && e.endYear <= new Date().getFullYear()) || universitarios[0];
+    if (!estudios.length || (mayor && !estudios.some((e) => e.average))) {
+      preguntar(`<label class="campo"><b data-promedio></b> <small>opcional</small><span class="juntos"><input type="text" inputmode="decimal" class="form-control" name="average" placeholder="Por ejemplo: 8,5" aria-label="Promedio" />
         <select class="form-control" name="averageScale" aria-label="Escala">${opciones([10, 4, 5, 7, 20, 100].map((n) => [n, `sobre ${n}`]))}</select></span></label><p>Algunas becas lo piden.</p>`, (d, c) => {
         const average = numero(d.querySelector("input").value);
         if (!average) return;
@@ -282,7 +314,7 @@
         if (average > averageScale) return "El promedio no puede ser mayor que la escala.";
         c.academicData = c.academicData || estudios.map((e) => ({ ...e }));
         Object.assign(c.academicData[mayor ? mayor.i : 0], { average, averageScale });
-      });
+      }).querySelector("[data-promedio]").textContent = mayor ? `¿Qué promedio tenés en ${nombreEstudio(mayor.e)}?` : "¿Qué promedio tenés?";
     }
 
     $("form-falta").onsubmit = (e) => {
