@@ -80,3 +80,25 @@
 .pie-legal a { color: #050f45; font-weight: 600; text-decoration: underline; }
 .privado a { color: inherit; text-decoration: underline; }
 @media (max-width: 575px) { .legal { padding-top: 115px; font-size: 16px; } .legal h1 { font-size: 31px; } .legal-resumen { padding: 20px; } }
+
+/* Quién está detrás y mentores */
+.persona-letras { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #e2f6f2; color: #1d8577; font-weight: 800; object-fit: cover; }
+.nosotros-persona:has(.persona-letras) { grid-template-columns: 160px 1fr; max-width: 820px; }
+.nosotros-persona .persona-letras { width: 160px; height: 160px; font-size: 52px; }
+.nosotros-persona p { font-size: 18px; font-weight: 400; line-height: 1.6; }
+.nosotros-persona p:last-child { margin-bottom: 0; }
+.mentores-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 22px; margin-top: 40px; }
+.mentores-lista[hidden] { display: none; }
+.mentores-lista article { padding: 28px 24px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; text-align: center; }
+.mentores-lista .persona-letras { width: 88px; height: 88px; margin: 0 auto 16px; font-size: 28px; }
+.mentores-lista h3 { margin: 0 0 4px; color: #050f45; font-size: 19px; font-weight: 800; }
+.mentores-lista p { margin: 0; color: #56606e; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.mentores-lista .cargo { margin-bottom: 10px; color: #1d8577; font-weight: 600; }
+.mentores-sumate { display: flex; align-items: center; justify-content: space-between; gap: 28px; max-width: 820px; margin: 36px auto 0; padding: 28px 32px; border: 1px solid #dfe5ec; border-radius: 16px; }
+.mentores-sumate h3 { margin: 0 0 6px; color: #050f45; font-size: 20px; font-weight: 800; }
+.mentores-sumate p { margin: 0; color: #56606e; font-size: 16px; font-weight: 400; }
+.mentores-sumate .servicio-boton { flex: none; }
+@media (max-width: 767px) {
+  .nosotros-persona:has(.persona-letras) { grid-template-columns: 1fr; }
+  .mentores-sumate { flex-direction: column; padding: 28px 22px; text-align: center; }
+}

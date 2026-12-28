@@ -42,7 +42,7 @@ function mostrarCartelPerfil() {
   cartel.innerHTML = `
     <button type="button" class="cartel-cerrar" data-cerrar aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <h2 id="cartel-perfil-titulo">¿Qué becas podés pedir?</h2>
-    <p>Subí tu CV y completamos tu perfil por vos. Te lleva dos minutos.</p>
+    <p>Subí tu CV y te decimos la verdad: en cuáles cumplís y en cuáles no. Son dos minutos.</p>
     <div class="cartel-ejemplo" aria-hidden="true">
       <div><span>Maestría en Alemania</span><b class="si"><i class="fa-solid fa-check"></i>Cumplís los requisitos</b></div>
       <div><span>Doctorado en Japón</span><b class="no"><i class="fa-solid fa-xmark"></i>No cumplís los requisitos</b></div>

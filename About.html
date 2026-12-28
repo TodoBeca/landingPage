@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Encontrá oportunidades para estudiar en el exterior con filtros, información clara y asesoramiento personalizado."
+      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Mirá en cuáles cumplís los requisitos y hablá con personas que ya cometieron los errores por vos."
     />
     <meta
       name="keywords"
@@ -140,9 +140,7 @@
           <div class="container">
             <h1>El talento está en todas partes. Las oportunidades, no.</h1>
             <p>
-              TodoBeca nació para achicar esa distancia. Reunimos becas de todo
-              el mundo para estudiantes de América Latina y te acompañamos para
-              que llegues bien preparado a la tuya.
+              Lo sabemos porque nos pasó. Perdimos becas, llegamos tarde y descartamos lugares sin mirarlos. TodoBeca nació para que a vos no te pase.
             </p>
             <div class="pregunta-datos">
               <div><strong id="dato-becas">&nbsp;</strong>becas abiertas</div>
@@ -151,15 +149,16 @@
           </div>
         </section>
 
-        <!-- Falta completar con datos reales. Al tenerlos, sacar "hidden" -->
-        <section class="servicio" id="quien" hidden>
+        <section class="servicio" id="quien">
           <div class="container">
             <div class="nosotros-persona">
-              <img alt="" />
+              <!-- Con la foto: cambiar este div por <img src="images/agustin.jpg" alt="Agustín Ulanovsky" /> -->
+              <div class="persona-letras" aria-hidden="true">AU</div>
               <div>
-                <h2></h2>
-                <p class="cargo"></p>
-                <p></p>
+                <h2>Agustín Ulanovsky</h2>
+                <p class="cargo">Fundador de TodoBeca</p>
+                <p>Abogado, docente e investigador de la Universidad de Buenos Aires. Máster en Relaciones Internacionales (FLACSO y Universidad de San Andrés).</p>
+                <p>Perdió becas, llegó tarde a otras y descartó lugares que valían la pena. Con lo que aprendió armó TodoBeca.</p>
               </div>
             </div>
           </div>
@@ -167,24 +166,40 @@
 
         <section class="servicio servicio-ayuda">
           <div class="container">
-            <h2>Por qué TodoBeca</h2>
-            <p class="bajada">Buscar una beca suele ser confuso. Acá lo hacemos más simple.</p>
+            <h2>Lo que nos hubiera gustado tener</h2>
+            <p class="bajada">Para que no pierdas el tiempo que perdimos nosotros.</p>
             <div class="servicio-tarjetas">
               <div>
                 <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
                 <h3>Todo en un solo lugar</h3>
-                <p>Convocatorias de universidades, gobiernos y fundaciones, explicadas en español.</p>
+                <p>Becas de universidades, gobiernos y fundaciones, explicadas en español.</p>
               </div>
               <div>
                 <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                <h3>Sabés si es para vos</h3>
-                <p>Completás tu perfil y te mostramos en qué becas cumplís los requisitos.</p>
+                <h3>Un sí o un no</h3>
+                <p>Completás tu perfil y te decimos en cuáles cumplís y en cuáles no. Así no perdés tiempo.</p>
               </div>
               <div>
                 <i class="fa-solid fa-handshake" aria-hidden="true"></i>
-                <h3>No lo hacés solo</h3>
-                <p>Trabajamos con vos el CV, la carta y la entrevista para que tu postulación se destaque.</p>
+                <h3>Alguien que te diga la verdad</h3>
+                <p>La IA te va a decir que está todo bien. Nosotros te decimos qué está flojo y buscamos tu plus.</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Los mentores se cargan en js/mentores.js -->
+        <section class="servicio" id="mentores">
+          <div class="container">
+            <h2>Mentores</h2>
+            <p class="bajada">Personas que ya pasaron por esto, y te lo cuentan sin adornos.</p>
+            <div class="mentores-lista" id="mentores-lista" hidden></div>
+            <div class="mentores-sumate">
+              <div>
+                <h3>¿Ganaste una beca? ¿Perdiste varias?</h3>
+                <p>Las dos cosas sirven. Estamos armando el equipo y nos gustaría conocerte.</p>
+              </div>
+              <a href="mailto:info@todobeca.com?subject=Quiero%20ser%20mentor" class="servicio-boton">Quiero ser mentor</a>
             </div>
           </div>
         </section>
@@ -199,8 +214,8 @@
 
         <section class="servicio ">
           <div class="container">
-            <h2>¿Hablamos de tu caso?</h2>
-            <p class="bajada" style="margin-bottom: 30px">Contanos qué querés estudiar y dónde. La primera reunión es gratis y sin compromiso.</p>
+            <h2>Contanos tu historia</h2>
+            <p class="bajada" style="margin-bottom: 30px">Son 20 minutos y es gratis. Si podés hacerlo por tu cuenta, también te lo decimos.</p>
             <div class="servicio-centro" style="margin-top: 0">
               <a href="/asesoramiento.html" class="servicio-boton">Pedir mi reunión gratis</a>
             </div>
@@ -213,37 +228,20 @@
             <div class="col-md-7">
               <h3 class="text-primary">Sobre TodoBeca.com</h3>
               <p class="text-secondary">
-                Publicamos oportunidades académicas para estudiar en el exterior
-                o en tu país, con información clara, filtros útiles y
-                convocatorias actualizadas. Además, ofrecemos asesoramiento
-                personalizado para ayudarte a preparar tu postulación: desde la
-                elección de becas hasta la revisión de cartas de motivación,
-                armado de CV y orientación en el proceso completo.
+                Reunimos becas de todo el mundo para estudiantes de América
+                Latina y las contamos claro: qué cubren, qué piden y cuándo
+                cierran. Si querés que te ayudemos a ganarla, lo hacemos en
+                persona. Y si no te alcanza, te lo decimos.
               </p>
             </div>
 
             <div class="col-md-4">
-              <h3 class="text-primary">Suscribite</h3>
+              <h3 class="text-primary">Que no se te pase</h3>
               <p class="text-secondary">
-                Suscribite a nuestro newsletter para enterarte de las últimas
-                noticias.
+                Las becas cierran y no avisan. Con tu cuenta gratis podés pedir
+                que te escribamos cuando haya una nueva para vos.
               </p>
-              <form action="#" class="footer-subscribe">
-                <div class="d-flex mb-4 align-items-center">
-                  <input
-                    type="text"
-                    class="form-control rounded-0"
-                    placeholder="Correo Electrónico"
-                    style="height: 50px"
-                  />
-                  <input
-                    type="submit"
-                    class="btn btn-primary rounded-0"
-                    value="Suscribirme"
-                    style="height: 50px"
-                  />
-                </div>
-              </form>
+              <p class="mb-4"><a href="/register.html"><strong>Crear mi cuenta gratis</strong></a></p>
 
               <!-- Redes sociales -->
               <div class="social-icons text-left">
@@ -308,6 +306,7 @@
     <script src="js/comun.js"></script>
     <script src="js/becasApi.js"></script>
     <script src="js/pregunta.js"></script>
+    <script src="js/mentores.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

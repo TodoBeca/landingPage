@@ -9,19 +9,19 @@ function mostrarAyudaBeca(beca) {
     : { estado: "sinCuenta", motivos: [] };
   const lista = new Intl.ListFormat("es").format(motivos);
 
-  const conPerfil = `Y si querés que tu postulación se destaque, trabajamos con vos el CV, la carta y la entrevista, paso a paso.`;
+  const conPerfil = `Y si vas en serio, buscamos con vos ese plus que no tiene el resto.`;
   const nivel = ["", "", "", "Tiene competencia alta", "Tiene competencia muy alta"][beca.dificultad - 1];
 
   const [icono, titulo, texto] = {
     si: [
       "fa-check",
-      "Cumplís los requisitos. Ahora hay que destacarse.",
-      `${nivel ? `${nivel}, y cumplir es solo el punto de partida: la diferencia` : "Cumplir es el punto de partida. La diferencia"} la hacen el CV, la carta y la entrevista. Ahí es donde te acompañamos: sabemos qué buscan las convocatorias y preparamos la tuya con vos, paso a paso.`,
+      "Cumplís los requisitos. Los otros que se presentan, también.",
+      `${nivel ? `${nivel}. ` : ""}La gana quien muestra algo que el resto no tiene. Eso lo buscamos con vos, y te decimos qué está flojo antes de que la mandes.`,
     ],
     no: [
       "fa-xmark",
-      "Hoy no cumplís los requisitos, pero hay más opciones",
-      `No coincide por ${lista}. Hay cientos de becas abiertas y buscamos con vos las que sí van con tu perfil, para que pongas el esfuerzo donde de verdad tenés chances.`,
+      "Hoy no te alcanza para esta. Mejor saberlo ahora",
+      `No coincide por ${lista}. No pierdas tiempo acá: hay cientos de becas abiertas y te ayudamos a encontrar dónde sí tenés chances.`,
     ],
     falta: [
       "fa-user-pen",
