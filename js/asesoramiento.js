@@ -6,11 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
     configurarBotonAsesoramiento();
   }
 
-  // Si estamos en la página principal (index.html)
-  if (
-    window.location.pathname.endsWith("index.html") ||
-    window.location.pathname === "/"
-  ) {
+  // Si la página tiene la agenda de reuniones
+  if (document.getElementById("agenda")) {
     cargarDatosBecaEnFormulario();
   }
 });
@@ -34,7 +31,7 @@ function configurarBotonAsesoramiento() {
       );
 
       // Redirigir a la página de contacto
-      window.location.href = "index.html#contact-section";
+      window.location.href = "/asesoramiento.html";
     });
   });
 }
@@ -56,7 +53,7 @@ function obtenerDatosBeca() {
 
 function cargarDatosBecaEnFormulario() {
   // Verificar si estamos en la sección de contacto
-  if (window.location.hash === "#contact-section") {
+  if (document.querySelector(".pagina-agenda") || window.location.hash === "#contact-section") {
     const becaDataStr = sessionStorage.getItem("datosBecaAsesoramiento");
 
     if (becaDataStr) {

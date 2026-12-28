@@ -81,3 +81,21 @@
 .servicio-reunion #agenda-listo p { margin: 0; color: #56606e; font-size: 16px; }
 .servicio-reunion .columnas > div { min-width: 0; }
 .servicio-reunion form[hidden], .agenda [hidden] { display: none; }
+
+/* Página propia de la agenda: a donde lleva "Quiero asesoramiento" */
+.pagina-agenda { padding: 145px 0 90px; }
+.pagina-agenda h1 { margin: 0 0 14px; color: #050f45; font-size: 46px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; text-align: center; text-wrap: balance; }
+.agenda-bajada { max-width: 600px; margin: 0 auto 20px; color: #56606e; font-size: 19px; font-weight: 400; line-height: 1.55; text-align: center; }
+.agenda-claves { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0 0 34px; padding: 0; list-style: none; color: #050f45; font-size: 16px; font-weight: 600; }
+.agenda-claves i { margin-right: 8px; color: #1d8577; }
+.agenda-caja { max-width: 760px; margin: 0 auto; }
+.agenda-caja > form { padding: 38px 40px; border: 1px solid #dfe5ec; border-radius: 20px; background: #fff; box-shadow: 0 8px 30px rgba(5, 15, 69, 0.07); }
+.agenda-caja > form[hidden] { display: none; }
+.agenda-caja .agenda h3 { font-size: 21px; }
+.agenda-caja .agenda-horas { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; }
+.agenda-caja .agenda-elegido { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: #e2f6f2; color: #050f45; }
+.agenda-caja .agenda-problema { margin: 12px 0 0; color: #a03142; font-size: 15px; font-weight: 600; }
+.agenda-caja .agenda-problema:empty { display: none; }
+.agenda-caja input[type="submit"] { --azul: #050f45; width: 100%; border: 0; cursor: pointer; }
+.agenda-caja #agenda-listo p { margin: 0; color: #56606e; font-size: 16px; }
+@media (max-width: 767px) { .pagina-agenda { padding: 112px 0 60px; } .pagina-agenda h1 { font-size: 32px; } .agenda-bajada { font-size: 17px; } .agenda-claves { flex-direction: column; align-items: center; margin-bottom: 26px; } .agenda-caja > form { padding: 26px 18px; } }
