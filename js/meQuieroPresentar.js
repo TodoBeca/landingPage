@@ -16,7 +16,7 @@ async function mostrarPostular(beca, cumple) {
 
   function pintar(anotada) {
     caja.classList.toggle("postular-si", anotada);
-    titulo.textContent = anotada ? "Te vas a presentar. Vamos." : "¿Vas en serio con esta?";
+    titulo.textContent = anotada ? "¡Listo! Ya está en tus postulaciones" : "¿Te vas a presentar a esta?";
     texto.textContent = cuando();
     boton.hidden = anotada;
     listas.hidden = !anotada;
