@@ -82,7 +82,7 @@
 .quienes-foto strong { color: #1d8577; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
 .quienes-texto h1 { margin: 0 0 12px; color: #1d8577; font-size: 18px; font-weight: 700; }
 .quienes-texto h2 { margin: 0; color: #050f45; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.quienes-texto p { max-width: 580px; margin: 0 0 16px; color: #3d4757; font-size: 19px; font-weight: 400; line-height: 1.65; }
+.quienes-texto p { max-width: 600px; margin: 0 0 14px; color: #3d4757; font-size: 18px; font-weight: 400; line-height: 1.65; }
 .quienes-texto .cargo { margin: 8px 0 26px; color: #56606e; font-size: 18px; }
 .quienes-texto .cargo a { margin-left: 8px; color: #050f45; font-size: 23px; vertical-align: -2px; }
 .quienes-texto .quienes-cita { margin: 28px 0 0; padding-left: 22px; border-left: 4px solid #68d5c0; color: #050f45; font-size: 22px; font-weight: 700; line-height: 1.4; }
