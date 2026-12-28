@@ -169,3 +169,13 @@
 .pedir-ayuda .servicio-boton { display: block; margin: 0; }
 .pedir-ayuda small { display: block; margin-top: 8px; color: #56606e; font-size: 14px; font-weight: 400; }
 @media (max-width: 575px) { .perfil .acciones-busco { flex-direction: column; align-items: stretch; } .acciones-busco .servicio-boton, .pedir-ayuda { width: 100%; text-align: center; } }
+
+/* Mis postulaciones */
+.mis-postulaciones { margin: 0 0 30px; padding: 24px 26px 22px; border-radius: 16px; background: #f3f8f8; scroll-margin-top: 100px; }
+.perfil .mis-postulaciones h2 { margin-top: 0; }
+.mis-postulaciones .fila { align-items: center; border-color: #dce6e6; }
+.mis-postulaciones .fila a { color: #050f45; }
+.mis-postulaciones .estado { flex: none; background: #e2f6f2; color: #17694a; }
+.mis-postulaciones .estado.falta { background: #fdf3dc; color: #7a5608; }
+.mis-postulaciones > a { display: inline-block; margin-top: 10px; color: #1d8577; font-size: 15px; font-weight: 700; text-decoration: underline; }
+@media (max-width: 575px) { .mis-postulaciones { padding: 20px 18px; } .mis-postulaciones .fila { flex-wrap: wrap; gap: 6px 14px; } .mis-postulaciones .fila > div { flex: 1 1 100%; } }

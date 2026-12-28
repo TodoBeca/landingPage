@@ -43,4 +43,5 @@ function mostrarAyudaBeca(beca) {
   if (estado === "no") parrafo.textContent = texto;
   else parrafo.innerHTML = texto;
   franja.hidden = false;
+  return estado;
 }

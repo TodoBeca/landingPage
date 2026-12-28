@@ -55,3 +55,19 @@
   .ficha-privada { grid-template-columns: 1fr; gap: 28px; }
   .ficha .invitacion-corta { top: 78px; bottom: auto; left: 50%; width: 92%; }
 }
+
+/* "Me quiero presentar" */
+.postular { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 32px; padding: 22px 26px; border-radius: 16px; background: #e2f6f2; }
+.postular[hidden], .postular [hidden] { display: none; }
+.postular strong { color: #050f45; font-size: 19px; font-weight: 800; line-height: 1.3; }
+.ficha .postular p { margin: 3px 0 0; color: #3d4757; font-size: 15px; font-weight: 400; line-height: 1.5; }
+.postular-boton { flex: none; padding: 13px 26px; border: 0; border-radius: 26px; background: #1d8577; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.postular-boton:hover, .postular-boton:focus { background: #166a5f; }
+.postular-boton:disabled { opacity: 0.6; }
+.postular-lista { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 15px; }
+.postular-lista a { color: #050f45; font-weight: 700; text-decoration: underline; }
+.postular-lista button { padding: 0; border: 0; background: none; color: #56606e; font-size: 14px; text-decoration: underline; cursor: pointer; }
+@media (max-width: 767px) {
+  .postular { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 24px; padding: 20px; }
+  .postular-lista { flex-direction: row; align-items: center; justify-content: space-between; }
+}
