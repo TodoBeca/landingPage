@@ -282,7 +282,7 @@
       if (!conNivel.has(idioma) && !porPedir.some(([x]) => x === idioma)) porPedir.push([idioma, nivel]);
     });
     if (porPedir.length) {
-      const div = preguntar('<b>¿Qué nivel tenés de cada idioma?</b><p>Si nunca rendiste un examen, poné el que creés tener.</p><div class="filas-idioma"></div>' + (idiomasPorConfirmar.some((l) => l.level) ? SEGUN_CV : "") + '<button type="button" class="enlace">Agregar otro idioma</button>', (d, c) => {
+      const div = preguntar('<b>¿Qué nivel tenés de cada idioma?</b><p>Si nunca rendiste un examen, poné el que creés tener.</p><div class="filas-idioma"></div><button type="button" class="enlace">Agregar otro idioma</button>', (d, c) => {
         const nuevos = [...d.querySelectorAll(".fila-idioma")]
           .map((f) => ({ language: f.dataset.idioma || f.querySelector("[data-cual]").value, level: f.querySelector("[data-nivel]").value }))
           .filter((l) => l.language && l.level && l.level !== "no");
@@ -299,6 +299,7 @@
           f.dataset.idioma = idioma;
           f.querySelector("strong").textContent = idioma;
         }
+        if (idiomasPorConfirmar.some((l) => l.language === idioma && l.level)) f.insertAdjacentHTML("beforeend", SEGUN_CV);
         f.querySelector("[data-nivel]").value = nivel || "";
         f.querySelector("[data-nivel]").setAttribute("aria-label", `Nivel de ${idioma || "este idioma"}`);
         div.querySelector(".filas-idioma").append(f);

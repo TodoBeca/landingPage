@@ -16,7 +16,7 @@ async function textoDePdf(datos) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = "/js/lib/pdf.worker.min.js";
   const pdf = await pdfjsLib.getDocument({ data: datos, isEvalSupported: false }).promise;
   let texto = "";
-  for (let n = 1; n <= Math.min(pdf.numPages, 12); n++) {
+  for (let n = 1; n <= Math.min(pdf.numPages, 60); n++) {
     const { items } = await (await pdf.getPage(n)).getTextContent();
     let antes = null;
     for (const i of items) {
@@ -54,5 +54,6 @@ async function leerArchivo(archivo) {
   }
   texto = texto.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
   if (texto.length < 80) throw new Error("sin_texto");
-  return texto.slice(0, 24000);
+  // Si es larguísimo se recorta el medio: al principio van los estudios y al final los idiomas
+  return texto.length > 90000 ? `${texto.slice(0, 60000)}\n[...]\n${texto.slice(-29000)}` : texto;
 }
