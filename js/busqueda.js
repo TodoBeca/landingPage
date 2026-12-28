@@ -10,7 +10,6 @@ const TIPOS_BUSQUEDA = [
 const REGIONES_BUSQUEDA = [
   "Europa", "América Latina", "América del Norte", "Asia", "Oceanía", "África", "Centroamérica y Caribe",
 ];
-const MAX_CARRERAS = 3;
 
 function crearBusqueda(caja, usuario) {
   const guardado = usuario.scholarshipProfile || {};
@@ -26,9 +25,9 @@ function crearBusqueda(caja, usuario) {
   }
 
   caja.innerHTML = `
-    <div class="pregunta-busqueda"><b id="b-que">¿Qué querés estudiar? <small>hasta ${MAX_CARRERAS}</small></b>
+    <div class="pregunta-busqueda"><b id="b-que">¿Qué querés estudiar?</b>
       <div class="elegidas"></div>
-      <div class="buscar"><input type="text" class="form-control" autocomplete="off" placeholder="Por ejemplo: Biología" aria-labelledby="b-que" role="combobox" aria-expanded="false" aria-controls="b-opciones" />
+      <div class="buscar"><input type="text" class="form-control" autocomplete="off" placeholder="Buscá o seleccioná una disciplina" aria-labelledby="b-que" role="combobox" aria-expanded="false" aria-controls="b-opciones" />
       <ul id="b-opciones" role="listbox" hidden></ul></div></div>
     <div class="pregunta-busqueda"><b>¿Qué te gustaría hacer?</b><div class="fichas" data-campo="tipos"></div></div>
     <div class="pregunta-busqueda"><b>¿Dónde?</b><div class="fichas" data-campo="regiones"></div></div>
@@ -100,7 +99,7 @@ function crearBusqueda(caja, usuario) {
         return b;
       })
     );
-    caja.querySelector(".buscar").hidden = carreras.length >= MAX_CARRERAS;
+
   }
   function elegir(nombre) {
     if (!carreras.includes(nombre)) carreras.push(nombre);
@@ -116,11 +115,10 @@ function crearBusqueda(caja, usuario) {
   }
   function sugerir() {
     const t = normalizar(input.value);
-    if (!t) return cerrar();
+
     const empieza = (texto) => ` ${normalizar(texto).replace(/,/g, " ")}`.includes(` ${t}`);
-    const halladas = CARRERAS.filter((c) => !carreras.includes(c.nombre) && (empieza(c.nombre) || empieza(c.otras)))
-      .sort((a, b) => empieza(b.nombre) - empieza(a.nombre))
-      .slice(0, 6);
+    const halladas = CARRERAS.filter((c) => !carreras.includes(c.nombre) && (!t || empieza(c.nombre) || empieza(c.otras || "")))
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     opciones.replaceChildren(
       ...(halladas.length
         ? halladas.map((c, i) => {
@@ -140,6 +138,10 @@ function crearBusqueda(caja, usuario) {
     activa = -1;
     input.setAttribute("aria-expanded", "true");
   }
+  opciones.style.maxHeight = "240px";
+  opciones.style.overflowY = "auto";
+  input.addEventListener("focus", sugerir);
+  input.addEventListener("click", sugerir);
   input.addEventListener("input", sugerir);
   input.addEventListener("blur", () => {
     const exacta = parecida(input.value);
@@ -147,6 +149,7 @@ function crearBusqueda(caja, usuario) {
     else cerrar();
   });
   input.addEventListener("keydown", (e) => {
+    if (opciones.hidden && /^Arrow(Down|Up)$/.test(e.key)) sugerir();
     const lista = [...opciones.querySelectorAll('[role="option"]')];
     if (e.key === "Enter") {
       e.preventDefault();
@@ -158,6 +161,7 @@ function crearBusqueda(caja, usuario) {
       activa = (activa + (e.key === "ArrowDown" ? 1 : lista.length - (activa < 0 ? 0 : 1))) % lista.length;
       lista.forEach((li, i) => li.classList.toggle("activa", i === activa));
       input.setAttribute("aria-activedescendant", lista[activa].id);
+      lista[activa].scrollIntoView({ block: "nearest" });
     }
   });
   pintarElegidas();
