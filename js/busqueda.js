@@ -10,7 +10,6 @@ const TIPOS_BUSQUEDA = [
 const REGIONES_BUSQUEDA = [
   "Europa", "América Latina", "América del Norte", "Asia", "Oceanía", "África", "Centroamérica y Caribe",
 ];
-const MAX_CARRERAS = 3;
 
 function crearBusqueda(caja, usuario) {
   const guardado = usuario.scholarshipProfile || {};
@@ -26,7 +25,7 @@ function crearBusqueda(caja, usuario) {
   }
 
   caja.innerHTML = `
-    <div class="pregunta-busqueda"><b id="b-que">¿Qué querés estudiar? <small>hasta ${MAX_CARRERAS}</small></b>
+    <div class="pregunta-busqueda"><b id="b-que">¿Qué querés estudiar? <small>podés elegir varias</small></b>
       <div class="elegidas"></div>
       <div class="buscar"><input type="text" class="form-control" autocomplete="off" placeholder="Por ejemplo: Biología" aria-labelledby="b-que" role="combobox" aria-expanded="false" aria-controls="b-opciones" />
       <ul id="b-opciones" role="listbox" hidden></ul></div></div>
@@ -100,7 +99,6 @@ function crearBusqueda(caja, usuario) {
         return b;
       })
     );
-    caja.querySelector(".buscar").hidden = carreras.length >= MAX_CARRERAS;
   }
   function elegir(nombre) {
     if (!carreras.includes(nombre)) carreras.push(nombre);

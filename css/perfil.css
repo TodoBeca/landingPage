@@ -162,3 +162,6 @@
 .hallado.a-elegir input:not(:checked) + span strong { color: #050f45; text-decoration: none; }
 .hallado.a-elegir input:not(:checked) + span small { color: #56606e; text-decoration: none; }
 .hallado.a-elegir input:not(:checked) + span { opacity: 1; text-decoration: none; }
+
+.ayuda-busco { margin: 22px 0 0; color: #56606e; font-size: 16px; font-weight: 400; }
+.ayuda-busco a { color: #050f45; font-weight: 700; text-decoration: underline; }
