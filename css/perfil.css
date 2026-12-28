@@ -163,11 +163,9 @@
 .hallado.a-elegir input:not(:checked) + span small { color: #56606e; text-decoration: none; }
 .hallado.a-elegir input:not(:checked) + span { opacity: 1; text-decoration: none; }
 
-/* El círculo del chat, igual que en la página principal */
-@media (max-width: 1199px) { #chat-widget { display: block; } }
-@media (max-width: 991.98px) { #chat-widget .tooltip { display: none; } }
-@media (max-width: 767px) {
-  #chat-icon { width: 52px; height: 52px; }
-  #chat-container { position: fixed; top: 90px; right: 10px; bottom: 84px; left: 10px; width: auto; height: auto; }
-  #chat-messages { flex: 1; height: auto; }
-}
+/* Asesoramiento al lado de "Ver mis becas", como en la página de cada beca */
+.perfil .acciones-busco { align-items: flex-start; justify-content: space-between; }
+.pedir-ayuda { text-align: center; }
+.pedir-ayuda .servicio-boton { display: block; margin: 0; }
+.pedir-ayuda small { display: block; margin-top: 8px; color: #56606e; font-size: 14px; font-weight: 400; }
+@media (max-width: 575px) { .perfil .acciones-busco { flex-direction: column; align-items: stretch; } .acciones-busco .servicio-boton, .pedir-ayuda { width: 100%; text-align: center; } }
