@@ -8,6 +8,9 @@
 
   const PASOS = { subir: 8, leyendo: 20, revisar: 35, falta: 60, busco: 80, resultado: 100 };
   let idiomasPorConfirmar = [];
+  // Lo que se deduce del CV: se propone ya completado, y se guarda recién cuando la persona lo confirma
+  let pistas = { finales: [] };
+  const SEGUN_CV = '<em class="segun-cv">Según tu CV. Corregilo si no es así.</em>';
 
   function ir(paso) {
     Object.keys(PASOS).forEach((p) => ($(`paso-${p}`).hidden = p !== paso));
@@ -118,6 +121,11 @@
 
     // La nacionalidad solo sirve si está en la lista del sitio
     datos.personalData.nationality = paisDeLista(datos.personalData.nationality);
+    pistas = {
+      nationality: paisDeLista(datos.personalData.nationalityProbable),
+      finales: datos.academicData.filter((e) => e.endYearProbable).map((e) => ({ ...e })),
+    };
+    datos.academicData.forEach((e) => delete e.endYearProbable);
     GRUPOS.forEach(([campo, titulo, ver]) => {
       const nuevos = datos[campo].filter((d) => !(yo()[campo] || []).some((x) => YA_ESTA[campo](x, d)));
       agregarGrupo(titulo, nuevos.map((dato) => {
@@ -189,13 +197,13 @@
       });
     if (!p.nationality)
       preguntar(`<div class="campos"><label class="campo">¿Cuál es tu nacionalidad?<input type="text" class="form-control" name="nationality" list="paises" placeholder="Escribí tu país" autocomplete="off" required /></label>
-        <label class="campo">¿Tenés otra? <small>opcional</small><input type="text" class="form-control" name="otra" list="paises" placeholder="Doble ciudadanía" autocomplete="off" /></label></div>`, (d, c) => {
+        <label class="campo">¿Tenés otra? <small>opcional</small><input type="text" class="form-control" name="otra" list="paises" placeholder="Doble ciudadanía" autocomplete="off" /></label></div>${pistas.nationality ? SEGUN_CV : ""}`, (d, c) => {
         const [una, otra] = [...d.querySelectorAll("input")].map((i) => i.value.trim());
         if (!paisDeLista(una)) return "Elegí tu nacionalidad de la lista.";
         if (otra && !paisDeLista(otra)) return "Elegí tu otra nacionalidad de la lista, o dejala vacía.";
         personal(c).nationality = paisDeLista(una);
         personal(c).additionalCitizenship = otra ? [paisDeLista(otra)] : p.additionalCitizenship || [];
-      });
+      }).querySelector("input").value = pistas.nationality || "";
 
     if (!estudios.length) {
       const div = preguntar(`<div class="campos"><label class="campo">¿Cuál es tu título más alto?<select class="form-control" name="degree" required>${opciones(TITULOS, "Elegí una opción")}</select></label>
@@ -217,9 +225,14 @@
       const lista = (c) => (c.academicData = c.academicData || estudios.map((e) => ({ ...e })));
       estudios.forEach((e, i) => {
         if (e.endYear) return;
-        const div = preguntar(`<label class="campo"><span></span>${mesYAnio}</label>`, (d, c) =>
+        const pista = pistas.finales.find((f) => YA_ESTA.academicData(f, e));
+        const div = preguntar(`<label class="campo"><span></span>${mesYAnio}</label>${pista ? SEGUN_CV : ""}`, (d, c) =>
           void Object.assign(lista(c)[i], { endMonth: numero(d.querySelector("select").value), endYear: numero(d.querySelector("input").value) })
         );
+        if (pista) {
+          div.querySelector("select").value = pista.endMonth || 12;
+          div.querySelector("input").value = pista.endYearProbable;
+        }
         div.querySelector("span").textContent = `¿Cuándo terminaste, o terminás, ${[e.degree, e.discipline].filter(Boolean).join(" en ")}?`;
       });
     }
@@ -230,7 +243,7 @@
       if (!conNivel.has(idioma) && !porPedir.some(([x]) => x === idioma)) porPedir.push([idioma, nivel]);
     });
     if (porPedir.length) {
-      const div = preguntar('<b>¿Qué nivel tenés de cada idioma?</b><p>Si nunca rendiste un examen, poné el que creés tener.</p><div class="filas-idioma"></div><button type="button" class="enlace">Agregar otro idioma</button>', (d, c) => {
+      const div = preguntar('<b>¿Qué nivel tenés de cada idioma?</b><p>Si nunca rendiste un examen, poné el que creés tener.</p><div class="filas-idioma"></div>' + (idiomasPorConfirmar.some((l) => l.level) ? SEGUN_CV : "") + '<button type="button" class="enlace">Agregar otro idioma</button>', (d, c) => {
         const nuevos = [...d.querySelectorAll(".fila-idioma")]
           .map((f) => ({ language: f.dataset.idioma || f.querySelector("[data-cual]").value, level: f.querySelector("[data-nivel]").value }))
           .filter((l) => l.language && l.level && l.level !== "no");
@@ -283,6 +296,10 @@
         pasoBusco();
       });
     };
+    // Si el CV ya contestó algo, la pantalla pide revisar en vez de completar
+    const deducido = !!caja.querySelector(".segun-cv");
+    $("falta-titulo").textContent = deducido ? "Revisá estos datos" : "Solo nos falta esto";
+    $("falta-bajada").textContent = deducido ? "Completamos lo que pudimos deducir de tu CV." : "Es lo que piden casi todas las becas.";
     ir("falta");
   }
 

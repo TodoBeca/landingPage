@@ -155,3 +155,7 @@
   .avance { margin-bottom: 28px; }
   .resultado-cuenta b { font-size: 62px; }
 }
+
+/* Datos que se dedujeron del CV y hay que confirmar */
+.segun-cv { display: block; width: fit-content; margin-top: 10px; padding: 4px 12px; border-radius: 14px; background: #e2f6f2; color: #1d6b60; font-size: 14px; font-style: normal; font-weight: 600; }
+.filas-idioma + .segun-cv { margin-bottom: 14px; }
