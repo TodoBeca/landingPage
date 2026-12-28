@@ -99,3 +99,8 @@
 .agenda-caja input[type="submit"] { --azul: #050f45; width: 100%; border: 0; cursor: pointer; }
 .agenda-caja #agenda-listo p { margin: 0; color: #56606e; font-size: 16px; }
 @media (max-width: 767px) { .pagina-agenda { padding: 112px 0 60px; } .pagina-agenda h1 { font-size: 32px; } .agenda-bajada { font-size: 17px; } .agenda-claves { flex-direction: column; align-items: center; margin-bottom: 26px; } .agenda-caja > form { padding: 26px 18px; } }
+
+.agenda-espera { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 380px; border: 1px solid #dfe5ec; border-radius: 20px; background: #fff; color: #56606e; font-size: 17px; }
+.agenda-giro { width: 24px; height: 24px; border: 3px solid #dfe5ec; border-top-color: #1d8577; border-radius: 50%; animation: agenda-giro 0.9s linear infinite; }
+@keyframes agenda-giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .agenda-giro { animation: none; } }

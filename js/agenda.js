@@ -138,14 +138,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch {}
 
-  // Se piden los horarios recién cuando la persona se acerca a esta parte
+  // Mientras llegan los horarios se ve la agenda cargando. Si tardan demasiado, el formulario.
+  const espera = document.createElement("div");
+  espera.className = "agenda-espera";
+  espera.setAttribute("role", "status");
+  espera.innerHTML = '<span class="agenda-giro" aria-hidden="true"></span>Buscando horarios libres…';
+  agenda.before(espera);
+  consulta.hidden = true;
+  $("reunion-texto").textContent = TEXTO;
+  const listo = (si) => {
+    if (!espera.isConnected) return;
+    espera.remove();
+    mostrarAgenda(si);
+  };
+  function empezar() {
+    setTimeout(() => listo(false), 20000);
+    traer().then(listo).catch(() => listo(false));
+  }
+
+  // En su propia página se piden enseguida; en la home, cuando la persona se acerca
+  if (document.querySelector(".pagina-agenda") || !window.IntersectionObserver) return empezar();
   const alLlegar = new IntersectionObserver(
     (vistas) => {
       if (!vistas.some((v) => v.isIntersecting)) return;
       alLlegar.disconnect();
-      traer().then(mostrarAgenda).catch(() => {});
+      empezar();
     },
-    { rootMargin: "1200px" }
+    { rootMargin: "1500px" }
   );
   alLlegar.observe($("contact-section"));
 });
