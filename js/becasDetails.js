@@ -49,6 +49,7 @@ async function pedirBecaPorNombre(slug) {
 
 function mostrarBeca(beca) {
   becaActual = beca;
+  medicion.beca(beca._id);
   document.title = `${beca.nombreBeca} | TodoBeca.com`;
   document.getElementById("beca-nombre").textContent = beca.nombreBeca;
   document.getElementById("beca-imagen").innerHTML = portadaBeca(beca);
