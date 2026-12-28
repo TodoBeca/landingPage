@@ -83,12 +83,13 @@
 .quienes-texto h1 { margin: 0 0 12px; color: #1d8577; font-size: 18px; font-weight: 700; }
 .quienes-texto h2 { margin: 0; color: #050f45; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .quienes-texto p { max-width: 600px; margin: 0 0 14px; color: #3d4757; font-size: 18px; font-weight: 400; line-height: 1.65; }
-.quienes-texto .cargo { margin: 8px 0 26px; color: #56606e; font-size: 18px; }
+.quienes-texto .cargo { margin: 8px 0 18px; color: #56606e; font-size: 18px; }
 .quienes-texto .cargo a { margin-left: 8px; color: #050f45; font-size: 23px; vertical-align: -2px; }
+.quienes-titulos { max-width: 600px; margin: 0 0 26px; padding: 0; list-style: none; }
+.quienes-titulos li { padding: 9px 0; border-top: 1px solid #e9edf2; color: #050f45; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.quienes-titulos li:last-child { border-bottom: 1px solid #e9edf2; }
+.quienes-titulos span { display: block; color: #56606e; font-size: 14.5px; font-weight: 400; }
 .quienes-texto .quienes-cita { margin: 28px 0 0; padding-left: 22px; border-left: 4px solid #68d5c0; color: #050f45; font-size: 22px; font-weight: 700; line-height: 1.4; }
-.quienes-titulos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 0; padding: 30px 0 0; border-top: 1px solid #dfe5ec; list-style: none; }
-.quienes-titulos li { color: #56606e; font-size: 15px; font-weight: 400; line-height: 1.5; }
-.quienes-titulos strong { display: block; margin-bottom: 4px; color: #050f45; font-size: 17px; font-weight: 700; line-height: 1.35; }
 .persona-letras { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #e2f6f2; color: #1d8577; font-weight: 800; object-fit: cover; }
 
 
@@ -109,7 +110,6 @@
   .quienes-inicio .container { grid-template-columns: 1fr; gap: 36px; }
   .quienes-foto { max-width: 420px; }
   .quienes-foto p { right: 14px; bottom: 14px; }
-  .quienes-titulos { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 575px) {
   .quienes-texto h2 { font-size: 36px; }
