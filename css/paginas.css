@@ -97,13 +97,7 @@
 .mentores-lista .cargo { margin-bottom: 10px; color: #1d8577; font-weight: 600; }
 
 #mentores { background: #f3f8f8; }
-.mentores-lista .mentor-modelo { border-style: dashed; border-color: #b9c9d3; background: transparent; }
-.mentor-modelo .persona-letras { background: #e2f6f2; color: #1d8577; }
-.mentor-modelo .mentor-ayuda { margin-bottom: 18px !important; }
 .mentores-lista article { display: flex; flex-direction: column; align-items: center; }
-.mentor-ayuda { width: 100%; margin-top: 16px !important; padding-top: 14px; border-top: 1px solid #dce6e6; }
-.mentor-ayuda strong { display: block; color: #1d8577; font-size: 14px; font-weight: 700; }
-.mentor-modelo small { display: inline-block; margin-top: auto;  padding: 4px 12px; border-radius: 12px; background: #e2f6f2; color: #17694a; font-size: 13px; font-weight: 600; }
 @media (max-width: 991px) {
   .quienes-inicio { padding: 110px 0 50px; }
   .quienes-inicio .container { grid-template-columns: 1fr; gap: 36px; }
@@ -116,3 +110,6 @@
 }
 @media (max-width: 1199px) { .mentores-lista { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 575px) { .mentores-lista { grid-template-columns: 1fr; } }
+.mentores-lista .persona-letras { width: 104px; height: 104px; }
+.mentores-lista small { margin-top: auto; padding: 4px 12px; border-radius: 12px; background: #fdf3dc; color: #7a5608; font-size: 13px; font-weight: 600; }
+.mentores-lista article p:last-of-type { margin-bottom: 18px; }
