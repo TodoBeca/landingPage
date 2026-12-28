@@ -15,13 +15,13 @@ function mostrarAyudaBeca(beca) {
   const [icono, titulo, texto] = {
     si: [
       "fa-check",
-      "Cumplís los requisitos. Los otros que se presentan, también.",
-      `${nivel ? `${nivel}. ` : ""}La gana quien muestra algo que el resto no tiene. Eso lo buscamos con vos, y te decimos qué está flojo antes de que la mandes.`,
+      "Cumplís los requisitos. Ahora, a destacarse.",
+      `${nivel ? `${nivel}. ` : ""}Buscamos con vos ese plus que te hace distinto y revisamos todo antes de que la mandes.`,
     ],
     no: [
       "fa-xmark",
-      "Hoy no te alcanza para esta. Mejor saberlo ahora",
-      `No coincide por ${lista}. No pierdas tiempo acá: hay cientos de becas abiertas y te ayudamos a encontrar dónde sí tenés chances.`,
+      "Esta hoy no es para vos, pero hay otras",
+      `No coincide por ${lista}. Hay cientos de becas abiertas y te ayudamos a encontrar dónde sí tenés chances.`,
     ],
     falta: [
       "fa-user-pen",
