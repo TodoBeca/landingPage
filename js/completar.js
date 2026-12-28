@@ -152,6 +152,7 @@
           filas.push({ campo, i, suma, label: renglon(nombreEstudio(tengo), `Agregar: ${[suma.average && nota(suma), suma.institution, suma.endYear].filter(Boolean).join(" · ")}`) });
         if (nuevo && campo === "languages" && nuevo.level && tengo.level && nuevo.level !== tengo.level) {
           const label = renglon(tengo.language, `En tu perfil dice ${tengo.level}. Cambiar a ${nuevo.level}, según tu CV`);
+          label.classList.add("a-elegir");
           label.querySelector("input").checked = false;
           filas.push({ campo, i, suma: { level: nuevo.level }, label });
         }
