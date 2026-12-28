@@ -50,9 +50,17 @@
     ];
     try {
       const texto = await leerArchivo(archivo);
-      revisar(await pedir(CONFIG.API_URL_LEER_CV, { method: "POST", body: JSON.stringify({ texto }) }));
+      const leer = () => pedir(CONFIG.API_URL_LEER_CV, { method: "POST", body: JSON.stringify({ texto }) });
+      const datos = await leer().catch(async (error) => {
+        // Sin código no contestó el lector: el servidor se estaba reiniciando o se cortó la conexión. Se prueba una vez más.
+        if (error.codigo || error.message === "sesion") throw error;
+        await new Promise((listo) => setTimeout(listo, 6000));
+        return leer();
+      });
+      revisar(datos);
     } catch (error) {
       if (error.message === "sesion") return;
+      console.error("Leer CV:", error);
       $("problema").textContent =
         PROBLEMAS[error.codigo] || PROBLEMAS[error.message] || "No pudimos leer tu CV en este momento. Probá de nuevo, o completalo a mano.";
       ir("subir");
