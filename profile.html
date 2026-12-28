@@ -11,7 +11,7 @@
     />
     <meta
       name="description"
-      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Mirá en cuáles cumplís los requisitos y hablá con personas que ya cometieron los errores por vos."
+      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Mirá en cuáles cumplís los requisitos y recibí asesoramiento personalizado."
     />
     <meta
       name="keywords"
@@ -66,7 +66,7 @@
         </div>
         <div class="site-mobile-menu-body">
           <ul class="site-nav-wrap">
-            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/quienes-somos" class="nav-link">Quiénes somos</a></li>
             <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
             <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
             <li><a href="/asesoramiento.html" class="nav-link">Quiero asesoramiento</a></li>
@@ -97,9 +97,8 @@
                 <ul
                   class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
                 >
-
                   <li>
-                    <a class="p-1" href="/About.html"
+                    <a class="p-1" href="/quienes-somos"
                       ><div class="btn-bis btn-primary">Quiénes somos</div></a
                     >
                   </li>
@@ -112,7 +111,7 @@
                   </li>
                   <li>
                     <a class="p-1" href="/FAQ.html"
-                      ><div class="btn-bis btn-primary">FAQ</div></a
+                      ><div class="btn-bis btn-primary px-4">FAQ</div></a
                     >
                   </li>
                   <li>
@@ -152,6 +151,13 @@
           <div>
             <h1>Tu perfil</h1>
             <p class="perfil-bajada">Con tres partes te decimos en qué becas cumplís y en cuáles no. El resto nos ayuda a encontrar tu plus.</p>
+
+            <section class="mis-postulaciones" id="mis-postulaciones" hidden>
+              <h2>Mis postulaciones</h2>
+              <p>Las que elegiste, por fecha de cierre. Te avisamos antes de que cierren.</p>
+              <div class="filas"></div>
+              <a href="/asesoramiento.html">¿Vemos juntos cómo venís? La primera reunión es gratis</a>
+            </section>
 
             <a class="perfil-cv" href="/completar.html">
               <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
@@ -458,6 +464,8 @@
     <script src="js/datosPerfil.js"></script>
     <script src="js/busqueda.js"></script>
     <script src="js/perfil.js"></script>
+    <script src="js/postulaciones.js"></script>
+    <script src="js/misPostulaciones.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

@@ -413,7 +413,7 @@
       ? "Cumplís los requisitos y van con lo que buscás."
       : cumple.length
       ? "Hoy no hay ninguna abierta justo de lo que buscás, pero cumplís los requisitos de estas."
-      : "Hoy no hay ninguna abierta para tu perfil. Mejor saberlo ahora. Hablemos y vemos qué te falta.";
+      : "Hoy no hay ninguna abierta para tu perfil. Hablemos y vemos cómo prepararte para la próxima.";
     $("resultado-suma").textContent = loQueSuma(vistas.filter((v) => v.interes && v.estado === "no"));
     $("resultado-suma").hidden = !$("resultado-suma").textContent;
 

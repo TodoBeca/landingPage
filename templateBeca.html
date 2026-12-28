@@ -48,7 +48,7 @@
         </div>
         <div class="site-mobile-menu-body">
           <ul class="site-nav-wrap">
-            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/quienes-somos" class="nav-link">Quiénes somos</a></li>
             <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
             <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
             <li><a href="/asesoramiento.html" class="nav-link">Quiero asesoramiento</a></li>
@@ -79,7 +79,7 @@
                   class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
                 >
                   <li>
-                    <a class="p-1" href="/About.html"
+                    <a class="p-1" href="/quienes-somos"
                       ><div class="btn-bis btn-primary">Quiénes somos</div></a
                     >
                   </li>
@@ -148,6 +148,18 @@
                     </div>
                   </div>
 
+                  <div class="postular" id="postular" hidden>
+                    <div role="status">
+                      <strong id="postular-titulo"></strong>
+                      <p id="postular-texto"></p>
+                    </div>
+                    <button type="button" class="postular-boton" id="postular-boton">Me quiero presentar</button>
+                    <div class="postular-lista" id="postular-lista" hidden>
+                      <a href="/profile.html#mis-postulaciones" id="postular-ver">Ver mis postulaciones</a>
+                      <button type="button" id="postular-quitar">Ya no me presento</button>
+                    </div>
+                  </div>
+
                   <div class="ficha-cuerpo" id="ficha-cuerpo" hidden>
                     <div class="ficha-intro" id="ficha-intro"></div>
                     <dl class="ficha-datos" id="ficha-datos"></dl>
@@ -205,15 +217,15 @@
               <p class="text-secondary">
                 Reunimos becas de todo el mundo para estudiantes de América
                 Latina y las contamos claro: qué cubren, qué piden y cuándo
-                cierran. Si querés que te ayudemos a ganarla, lo hacemos en
-                persona. Y si no te alcanza, te lo decimos.
+                cierran. Si querés que te ayudemos con la tuya, hablamos en
+                persona.
               </p>
             </div>
 
             <div class="col-md-4">
-              <h3 class="text-primary">Que no se te pase</h3>
+              <h3 class="text-primary">Recibí becas nuevas</h3>
               <p class="text-secondary">
-                Las becas cierran y no avisan. Con tu cuenta gratis podés pedir
+                Con tu cuenta gratis podés pedir
                 que te escribamos cuando haya una nueva para vos.
               </p>
               <p class="mb-4"><a href="/register.html"><strong>Crear mi cuenta gratis</strong></a></p>
@@ -277,6 +289,8 @@
     <script src="js/portadaBeca.js"></script>
     <script src="js/calculoMatch.js"></script>
     <script src="js/ayudaBeca.js"></script>
+    <script src="js/postulaciones.js"></script>
+    <script src="js/meQuieroPresentar.js"></script>
     <script src="js/fichaBeca.js"></script>
     <script src="js/relatoBeca.js"></script>
     <script src="js/becasDetails.js"></script>

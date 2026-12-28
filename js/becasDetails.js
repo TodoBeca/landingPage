@@ -52,7 +52,7 @@ function mostrarBeca(beca) {
   document.title = `${beca.nombreBeca} | TodoBeca.com`;
   document.getElementById("beca-nombre").textContent = beca.nombreBeca;
   document.getElementById("beca-imagen").innerHTML = portadaBeca(beca);
-  mostrarAyudaBeca(beca);
+  mostrarPostular(beca, mostrarAyudaBeca(beca));
   mostrarFicha(beca, estaLogueado());
   document.getElementById("ficha-cuerpo").hidden = false;
 }

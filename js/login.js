@@ -6,6 +6,9 @@
   // Se vuelve a la página del sitio donde estaba, salvo a las de la cuenta
   function paginaAnterior() {
     try {
+      // Había tocado "Me quiero presentar": vuelve a esa beca
+      const elegida = JSON.parse(localStorage.getItem("quieroPresentarme") || "null");
+      if (elegida && Date.now() - elegida.cuando < 3 * 864e5 && /^\/[\w-]/.test(elegida.url)) return elegida.url;
       const anterior = new URL(document.referrer);
       if (
         anterior.origin === window.location.origin &&

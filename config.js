@@ -21,6 +21,7 @@ const CONFIG = {
     "https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json",
   API_URL_LEER_CV: "https://backend-8vsm.onrender.com/perfil/leerCv",
   API_URL_BAJA_AVISOS: "https://backend-8vsm.onrender.com/avisos/baja",
+  API_URL_POSTULACIONES: "https://backend-8vsm.onrender.com/postulaciones",
   API_URL_CHAT: "https://backend-8vsm.onrender.com/chat/chat",
   API_URL_GET_PAISES: "https://backend-8vsm.onrender.com/pais/getPaises",
   API_URL_GET_PAIS_POR_NOMBRE:

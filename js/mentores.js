@@ -22,7 +22,7 @@ function mostrarMentores(mentores) {
       return tarjeta;
     })
   );
-  lista.hidden = !mentores.length;
+  document.getElementById("mentores").hidden = !mentores.length;
 }
 
 mostrarMentores(MENTORES);
