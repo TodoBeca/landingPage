@@ -1,12 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/About.html",
+      "destination": "/quienes-somos",
+      "permanent": true
+    },
+    {
+      "source": "/quienes-somos.html",
+      "destination": "/quienes-somos",
+      "permanent": true
+    },
+    {
       "source": "/becas/:slug([a-z0-9-]+)",
       "destination": "/:slug",
       "permanent": true
     }
   ],
   "rewrites": [
+    {
+      "source": "/quienes-somos",
+      "destination": "/quienes-somos.html"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "https://backend-8vsm.onrender.com/sitemap.xml"
