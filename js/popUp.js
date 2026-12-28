@@ -1,4 +1,3 @@
-// Simulación: obtener usuario desde localStorage (podés reemplazar esto por tu lógica real)
 function estaLogueado() {
   const usuario =
     JSON.parse(localStorage.getItem("usuario")) ||
@@ -25,54 +24,45 @@ function informacionCompleta(usuario) {
   return !academicoInvalido;
 }
 
-// Crea y muestra el popup dinámicamente
-function mostrarPopupPerfilIncompleto() {
-  // Crear overlay
-  const overlay = document.createElement("div");
-  overlay.id = "popupOverlay";
-  overlay.className = "popup-overlay";
-  overlay.onclick = () => {
-    document.getElementById("popupOverlay")?.remove();
-    document.getElementById("popupPerfilIncompleto")?.remove();
-  };
+// Invita a completar el perfil. Si la persona lo cierra, no vuelve a aparecer por una semana.
+const SEMANA = 7 * 24 * 60 * 60 * 1000;
 
-  // Crear popup
-  const popup = document.createElement("div");
-  popup.id = "popupPerfilIncompleto";
-  popup.className = "popup-container";
-
-  popup.innerHTML = `
-      <div class="popup-close" onclick="document.getElementById('popupOverlay').remove(); document.getElementById('popupPerfilIncompleto').remove()">✖</div>
-      <h4 class="popup-title">¡Completá tu perfil y aprovechá al máximo TodoBeca! 📋</h4>
-      <p class="popup-text">
-        Al completar tu perfil, vas a poder ver fácilmente en qué becas cumplís con los requisitos y en cuáles no.
-      </p>
-      <img src="images/popUp.png" alt="Perfil" class="popup-image">
-      <p class="popup-text">
-        También vas a acceder a filtros avanzados y recomendaciones personalizadas que se ajustan a tus estudios, idioma y objetivos.
-        Cuanto más completo esté tu perfil, más precisa será la experiencia. 🎯
-      </p>
-      <div>
-      <a href="/profile.html" class="btn btn-primary btn-pill">Ir a mi perfil</a>
-      <a onclick="document.getElementById('popupOverlay').remove(); document.getElementById('popupPerfilIncompleto').remove()" class="btn btn-secondary btn-pill text-white">Ver becas</a>
-      </div>
-    `;
-
-  // Agregar al DOM
-  document.body.appendChild(overlay);
-  document.body.appendChild(popup);
-
-  // Activar animación con un pequeño delay
-  setTimeout(() => {
-    popup.classList.add("visible");
-    overlay.classList.add("visible");
-  }, 50);
+function cerradoHacePoco() {
+  try {
+    return Date.now() - Number(localStorage.getItem("cartelPerfil") || 0) < SEMANA;
+  } catch {
+    return false;
+  }
 }
 
-// Al cargar la página
+function mostrarCartelPerfil() {
+  const cartel = document.createElement("dialog");
+  cartel.className = "cartel-perfil";
+  cartel.setAttribute("aria-labelledby", "cartel-perfil-titulo");
+  cartel.innerHTML = `
+    <button type="button" class="cartel-cerrar" data-cerrar aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <h2 id="cartel-perfil-titulo">¿Qué becas podés pedir?</h2>
+    <p>Subí tu CV y completamos tu perfil por vos. Te lleva dos minutos.</p>
+    <div class="cartel-ejemplo" aria-hidden="true">
+      <div><span>Maestría en Alemania</span><b class="si"><i class="fa-solid fa-check"></i>Cumplís los requisitos</b></div>
+      <div><span>Doctorado en Japón</span><b class="no"><i class="fa-solid fa-xmark"></i>No cumplís los requisitos</b></div>
+    </div>
+    <a href="/completar.html" class="servicio-boton" autofocus>Completar mi perfil</a>
+    <button type="button" class="cartel-despues" data-cerrar>Ahora no</button>`;
+  cartel.addEventListener("click", (e) => {
+    if (e.target === cartel || e.target.closest("[data-cerrar]")) cartel.close();
+  });
+  cartel.addEventListener("close", () => {
+    try {
+      localStorage.setItem("cartelPerfil", Date.now());
+    } catch {}
+    cartel.remove();
+  });
+  document.body.appendChild(cartel);
+  cartel.showModal();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const usuario = estaLogueado();
-  if (usuario && !informacionCompleta(usuario)) {
-    mostrarPopupPerfilIncompleto();
-  }
+  if (usuario && !informacionCompleta(usuario) && !cerradoHacePoco()) mostrarCartelPerfil();
 });

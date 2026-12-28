@@ -70,3 +70,23 @@
 .leyenda-fuera-de-foco, .leyenda-fuera-de-foco-resumen, .leyenda-mobile { width: max-content; max-width: 90%; font-weight: 500 !important; text-transform: none !important; }
 .invitacion-corta { margin: 0; padding: 12px 20px; border-radius: 24px; background: #fff; box-shadow: 0 6px 22px rgba(5, 15, 69, 0.14); color: #56606e !important; font-size: 15px; line-height: 1.5; text-align: center; }
 .invitacion-corta a { color: #050f45; font-weight: 700; text-decoration: underline; }
+
+/* Cartel que invita a completar el perfil */
+.cartel-perfil { width: calc(100% - 32px); max-width: 440px; padding: 38px 34px 24px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(5, 15, 69, 0.25); color: #56606e; text-align: center; }
+.cartel-perfil::backdrop { background: rgba(5, 15, 69, 0.45); }
+.cartel-perfil h2 { margin: 0 0 10px; color: #050f45; font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.cartel-perfil p { margin: 0 0 24px; font-size: 17px; font-weight: 400; line-height: 1.5; }
+.cartel-ejemplo { display: grid; gap: 10px; margin-bottom: 26px; }
+.cartel-ejemplo > div { padding: 14px 16px; border: 1px solid #dfe5ec; border-radius: 14px; text-align: left; }
+.cartel-ejemplo span { display: block; margin-bottom: 8px; color: #050f45; font-size: 15px; font-weight: 600; }
+.cartel-ejemplo b { display: inline-block; padding: 5px 12px; border-radius: 16px; font-size: 13px; font-weight: 600; }
+.cartel-ejemplo b i { margin-right: 7px; }
+.cartel-ejemplo .si { background: #e2f6ec; color: #17694a; }
+.cartel-ejemplo .no { background: #fbeaec; color: #a03142; }
+.cartel-perfil .servicio-boton { --azul: #050f45; display: block; }
+.cartel-perfil .servicio-boton:focus:not(:focus-visible) { outline: 0; background: #050f45; }
+.cartel-despues { margin-top: 8px; padding: 10px 16px; border: 0; background: none; color: #56606e; font-size: 15px; font-weight: 600; }
+.cartel-despues:hover { color: #050f45; text-decoration: underline; }
+.cartel-cerrar { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #56606e; font-size: 18px; }
+.cartel-cerrar:hover { background: #eef2f6; }
+@media (max-width: 575px) { .cartel-perfil { padding: 48px 22px 18px; } .cartel-perfil h2 { font-size: 24px; } }
