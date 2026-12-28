@@ -43,7 +43,7 @@
         });
         if (!datos.ok) throw new Error();
         const usuario = guardarSesion(r.datos.token, await datos.json(), $("rememberMe").checked);
-        window.location.href = usuario.perfilIncompleto ? "/profile.html" : paginaAnterior();
+        window.location.href = usuario.perfilIncompleto ? "/completar.html" : paginaAnterior();
       } catch {
         ponerError("general", "No pudimos conectarnos. Revisá tu conexión y probá de nuevo.");
       }

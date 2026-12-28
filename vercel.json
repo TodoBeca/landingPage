@@ -19,6 +19,15 @@
   "functions": {
     "api/becas.js": {
       "maxDuration": 60
+    },
+    "api/avisos.js": {
+      "maxDuration": 60
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/avisos",
+      "schedule": "0 13 * * *"
+    }
+  ]
 }

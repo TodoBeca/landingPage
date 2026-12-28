@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>
+      TodoBeca.com | Becas para Latinoamérica - Encontrá tu oportunidad
+    </title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="TodoBeca es el portal de becas para estudiantes latinoamericanos. Encontrá oportunidades para estudiar en el exterior con filtros, información clara y asesoramiento personalizado."
+    />
+    <meta
+      name="keywords"
+      content="becas, estudiar en el exterior, becas latinoamérica, becas universitarias, oportunidades académicas, becas internacionales"
+    />
+    <meta name="author" content="TodoBeca" />
+    <meta
+      property="og:title"
+      content="TodoBeca.com - El portal de becas para estudiantes latinoamericanos"
+    />
+    <meta
+      property="og:description"
+      content="Accedé a convocatorias de becas actualizadas y asesoramiento personalizado para estudiar en el exterior."
+    />
+    <meta
+      property="og:image"
+      content="https://todobeca.com/images/banner-og.jpg"
+    />
+    <meta property="og:url" content="https://todobeca.com/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/images/Favicon.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="fonts/icomoon/style.css" />
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/jquery-ui.css" />
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css" />
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css" />
+
+    <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
+
+    <link rel="stylesheet" href="css/aos.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/paginas.css" />
+    <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  </head>
+  <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+    <div class="site-wrap">
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close mt-3">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body">
+          <ul class="site-nav-wrap">
+            <li><a href="/About.html" class="nav-link">Quiénes somos</a></li>
+            <li><a href="/Informes.html" class="nav-link">Informes de países</a></li>
+            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li><a href="/index.html#servicio" class="nav-link">Quiero asesoramiento</a></li>
+            <div id="mobileAuthContainer"></div>
+          </ul>
+        </div>
+      </div>
+
+      <header
+        class="site-navbar py-4 js-sticky-header site-navbar-target"
+        role="banner"
+      >
+        <div class="container-fluid">
+          <div class="d-flex align-items-center">
+            <div class="site-logo mr-auto w-lg-25">
+              <a href="index.html"
+                ><img
+                  alt=""
+                  src="https://res.cloudinary.com/didtocmoz/image/upload/v1743888185/IsoLogoX_fwdgf4.png"
+              /></a>
+            </div>
+
+            <div class="mx-auto w-lg-50 text-center">
+              <nav
+                class="site-navigation position-relative text-right"
+                role="navigation"
+              >
+                <ul
+                  class="site-menu main-menu mx-auto d-none d-lg-block m-0 p-0"
+                >
+
+                  <li>
+                    <a class="p-1" href="/About.html"
+                      ><div class="btn-bis btn-primary">Quiénes somos</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/Informes.html"
+                      ><div class="btn-bis btn-primary">
+                        Informes de países
+                      </div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/FAQ.html"
+                      ><div class="btn-bis btn-primary">FAQ</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="index.html#contact-section"
+                      ><div class="btn-bis btn-primary contact">
+                        Quiero asesoramiento
+                      </div></a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div id="authContainer" class="ml-auto w-lg-25 text-right"></div>
+
+            <div class="d-inline-block d-lg-none ml-auto">
+              <a href="#" class="site-menu-toggle js-menu-toggle text-black" aria-label="Menú">
+                <span class="icon-menu h3"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="perfil completar" id="completar" hidden>
+        <div class="avance" aria-hidden="true"><i id="avance"></i></div>
+
+        <section id="paso-subir">
+          <h1 tabindex="-1">Completá tu perfil en dos minutos</h1>
+          <p class="bajada">Subí tu CV y llenamos los datos por vos. Al final te mostramos qué becas podés pedir.</p>
+          <label class="zona" id="zona">
+            <input type="file" id="archivo" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+            <span class="servicio-boton">Elegir mi CV</span>
+            <small>PDF o Word</small>
+          </label>
+          <p class="problema" id="problema" role="alert"></p>
+          <details class="linkedin">
+            <summary><i class="fa-brands fa-linkedin" aria-hidden="true"></i> ¿No tenés un CV? Usá tu LinkedIn</summary>
+            <ol>
+              <li>Entrá a tu perfil de LinkedIn desde una computadora.</li>
+              <li>Debajo de tu nombre, tocá <b>Más</b> o <b>Recursos</b>, y después <b>Guardar en PDF</b>.</li>
+              <li>Volvé acá y subí ese archivo.</li>
+            </ol>
+          </details>
+          <button type="button" class="enlace" id="a-mano">Prefiero completarlo a mano</button>
+          <p class="privado"><i class="fa-solid fa-lock" aria-hidden="true"></i> Una inteligencia artificial lee el texto para completar tus datos. No guardamos tu archivo.</p>
+        </section>
+
+        <section id="paso-leyendo" hidden>
+          <div class="girando" aria-hidden="true"></div>
+          <h1 tabindex="-1">Leyendo tu CV…</h1>
+          <p class="bajada" id="leyendo-texto" role="status">Suele tardar unos segundos.</p>
+        </section>
+
+        <section id="paso-revisar" hidden>
+          <h1 tabindex="-1">Esto encontramos</h1>
+          <p class="bajada">Destildá lo que no corresponda. Después podés corregirlo en tu perfil.</p>
+          <div id="hallazgos"></div>
+          <div class="acciones"><button type="button" class="servicio-boton" id="revisar-seguir">Está bien, seguir</button></div>
+        </section>
+
+        <section id="paso-falta" hidden>
+          <h1 tabindex="-1">Solo nos falta esto</h1>
+          <p class="bajada">Es lo que piden casi todas las becas.</p>
+          <form id="form-falta">
+            <div id="faltan"></div>
+            <div class="acciones"><button type="submit" class="servicio-boton">Seguir</button></div>
+          </form>
+        </section>
+
+        <section id="paso-busco" hidden>
+          <h1 tabindex="-1">¿Qué buscás?</h1>
+          <p class="bajada">Así te mostramos primero las becas que te interesan. Podés elegir varias opciones.</p>
+          <div id="busqueda"></div>
+          <div class="acciones"><button type="button" class="servicio-boton" id="busco-seguir">Ver mis becas</button></div>
+        </section>
+
+        <section id="paso-resultado" hidden>
+          <div class="resultado-cuenta"><b id="resultado-numero"></b><h1 tabindex="-1" id="resultado-titulo">Buscando tus becas…</h1></div>
+          <p class="bajada" id="resultado-texto"></p>
+          <p class="suma" id="resultado-suma" hidden></p>
+          <div id="resultado-lista"></div>
+          <button type="button" class="enlace" id="resultado-mas" hidden>Ver más becas</button>
+          <div class="ayuda-final">
+            <strong>¿Te ayudamos a postularte?</strong>
+            <p>Vemos juntos cuál te conviene y qué necesitás preparar.</p>
+            <a class="servicio-boton" href="/index.html#contact-section">Pedir mi reunión gratis</a>
+          </div>
+          <a class="enlace" href="/profile.html">Ver mi perfil completo</a>
+        </section>
+        <datalist id="paises"></datalist>
+      </main>
+    </div>
+    <div class="perfil-aviso" id="perfil-aviso" role="status" hidden></div>
+
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.countdown.min.js"></script>
+    <script src="js/bootstrap-datepicker.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.sticky.js"></script>
+    <script src="config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/becasApi.js"></script>
+    <script src="js/calculoMatch.js"></script>
+    <script src="js/areas.js"></script>
+    <script src="js/carreras.js"></script>
+    <script src="js/interes.js"></script>
+    <script src="js/datosPerfil.js"></script>
+    <script src="js/busqueda.js"></script>
+    <script src="js/leerArchivo.js"></script>
+    <script src="js/completar.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "TodoBeca",
+        "url": "https://todobeca.com",
+        "logo": "https://todobeca.com/images/Favicon.png",
+        "sameAs": [
+          "https://www.facebook.com/...",
+          "https://www.instagram.com/...",
+          "https://www.linkedin.com/company/..."
+        ],
+        "description": "Portal de becas para estudiantes latinoamericanos. Asesoramiento y oportunidades actualizadas."
+      }
+    </script>
+  </body>
+</html>

@@ -76,3 +76,82 @@
   .parte-cuerpo { padding: 2px 16px 20px; }
   .lista-agregar { padding: 14px; }
 }
+
+/* Acceso al CV desde el perfil */
+.perfil-cv { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: 14px; background: #e2f6f2; color: #1d8577 !important; text-decoration: none !important; }
+.perfil-cv:hover { background: #d5f0ea; }
+.perfil-cv i { font-size: 26px; }
+.perfil-cv strong { display: block; color: #050f45; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.perfil-cv small { color: #56606e; font-size: 14px; font-weight: 400; }
+
+/* Qué buscás */
+.pregunta-busqueda { margin-bottom: 26px; }
+.pregunta-busqueda > b { display: block; margin-bottom: 10px; color: #050f45; font-size: 16px; font-weight: 700; }
+.pregunta-busqueda small { color: #7a8391; font-size: 13px; font-weight: 400; }
+.fichas, .elegidas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ficha, .elegida { padding: 9px 16px; border: 1px solid #ccd5e0; border-radius: 22px; background: #fff; color: #2b3444; font-size: 15px; font-weight: 500; line-height: 1.35; text-align: left; cursor: pointer; }
+.ficha:hover { border-color: #1d8577; }
+.ficha[aria-pressed="true"], .elegida { border-color: #050f45; background: #050f45; color: #fff; }
+.elegida::after { content: "×"; margin-left: 8px; font-size: 17px; }
+.elegidas:not(:empty) { margin-bottom: 10px; }
+.buscar { position: relative; }
+.buscar ul { position: absolute; z-index: 20; top: 100%; right: 0; left: 0; margin: 6px 0 0; padding: 6px; border: 1px solid #dfe5ec; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(5, 15, 69, 0.12); list-style: none; }
+.buscar li { padding: 10px 14px; border-radius: 8px; color: #2b3444; font-size: 15px; font-weight: 400; cursor: pointer; }
+.buscar li:hover, .buscar li.activa { background: #e2f6f2; }
+.buscar li.nada { color: #56606e; background: none; cursor: default; }
+.perfil .aviso-mail { border-top: 0; }
+
+/* Recorrido para completar el perfil */
+.completar { max-width: 640px; }
+.completar h1:focus { outline: 0; }
+.completar .bajada { margin: 10px 0 28px; font-size: 17px; font-weight: 400; line-height: 1.55; }
+.avance { height: 6px; margin-bottom: 38px; border-radius: 3px; background: #e6edf0; overflow: hidden; }
+.avance i { display: block; width: 0; height: 100%; border-radius: 3px; background: #3aa899; transition: width 0.4s; }
+.zona { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 40px 20px 30px; border: 2px dashed #b9c4d3; border-radius: 18px; background: #f8fbfb; cursor: pointer; }
+.zona:hover, .zona.encima, .zona:focus-within { border-color: #1d8577; background: #eef9f6; }
+.zona input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.zona > i { color: #1d8577; font-size: 38px; }
+.zona .servicio-boton { margin: 0; padding: 13px 30px; }
+.zona small { color: #56606e; font-size: 14px; font-weight: 400; }
+.problema { margin: 14px 0 0; color: #a03142; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.problema:empty { display: none; }
+.linkedin { margin: 22px 0 20px; }
+.linkedin summary { color: #050f45; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.linkedin summary::-webkit-details-marker { display: none; }
+.linkedin summary i { margin-right: 6px; color: #1d8577; font-size: 18px; }
+.linkedin ol { margin: 14px 0 0; padding-left: 22px; font-size: 15px; font-weight: 400; line-height: 1.7; }
+.privado { margin: 30px 0 0; color: #6b7482; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.privado i { margin-right: 4px; font-size: 12px; }
+#paso-leyendo { padding: 60px 0; text-align: center; }
+.girando { width: 46px; height: 46px; margin: 0 auto 26px; border: 4px solid #dcebe8; border-top-color: #3aa899; border-radius: 50%; animation: girar 0.9s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .girando { animation-duration: 3s; } }
+.completar #hallazgos h2 { margin: 28px 0 4px; font-size: 18px; }
+.perfil .hallado { display: flex; gap: 14px; margin: 0; padding: 13px 0; border-bottom: 1px solid #e9edf2; line-height: 1.45; cursor: pointer; }
+.hallado input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: #1d8577; }
+.hallado span { min-width: 0; overflow-wrap: anywhere; }
+.hallado strong { display: block; color: #050f45; font-size: 16px; font-weight: 600; }
+.hallado small { display: block; color: #56606e; font-size: 14px; font-weight: 400; }
+.hallado input:not(:checked) + span { opacity: 0.45; text-decoration: line-through; }
+.pregunta-falta { padding: 22px 0; border-top: 1px solid #e9edf2; }
+.pregunta-falta:first-child { padding-top: 0; border-top: 0; }
+.perfil .pregunta-falta .campo, .pregunta-falta > b { display: block; color: #050f45; font-size: 16px; font-weight: 700; }
+.pregunta-falta p { margin: 8px 0 0; color: #6b7482; font-size: 14px; font-weight: 400; }
+.fila-idioma { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; align-items: center; margin-top: 12px; }
+.fila-idioma strong { color: #2b3444; font-size: 16px; font-weight: 600; }
+.pregunta-falta .enlace { margin-top: 16px; }
+.resultado-cuenta b { display: block; color: #1d8577; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.resultado-cuenta b:empty { display: none; }
+.suma { margin: -10px 0 24px; padding: 14px 18px; border-radius: 12px; background: #e2f6f2; color: #050f45; font-size: 16px; font-weight: 600; }
+.resultado-beca { display: block; margin-bottom: 10px; padding: 16px 20px; border: 1px solid #dfe5ec; border-radius: 14px; text-decoration: none !important; }
+.resultado-beca:hover { border-color: #1d8577; }
+.resultado-beca strong { display: block; color: #050f45; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.resultado-beca small { color: #56606e; font-size: 14px; font-weight: 400; }
+.ayuda-final { margin: 34px 0 26px; padding: 26px; border-radius: 16px; background: #f3f8f8; }
+.ayuda-final strong { color: #050f45; font-size: 19px; font-weight: 800; }
+.ayuda-final p { margin: 4px 0 18px; font-size: 15px; font-weight: 400; }
+.ayuda-final .servicio-boton { display: inline-block; margin: 0; padding: 12px 26px; font-size: 15px; }
+@media (max-width: 575px) {
+  .avance { margin-bottom: 28px; }
+  .resultado-cuenta b { font-size: 62px; }
+}

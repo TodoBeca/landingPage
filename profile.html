@@ -153,6 +153,11 @@
             <h1>Tu perfil</h1>
             <p class="perfil-bajada">Con tres partes te decimos en qué becas cumplís los requisitos. El resto es para ayudarte a destacar.</p>
 
+            <a class="perfil-cv" href="/completar.html">
+              <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+              <span><strong>Completalo con tu CV o tu LinkedIn</strong><small>Lo leemos y llenamos los datos por vos.</small></span>
+            </a>
+
             <h2>Para saber qué becas podés pedir</h2>
             <p>Edad, nacionalidad, título e idioma: es lo que piden casi todas.</p>
             <details class="parte" id="parte-datos">
@@ -325,6 +330,15 @@
               </div>
             </details>
 
+            <details class="parte" id="parte-busqueda">
+              <summary><span>4. Qué buscás</span><em class="estado"></em></summary>
+              <div class="parte-cuerpo">
+              <p>Con esto te mostramos primero las becas que te interesan.</p>
+              <div id="busqueda"></div>
+              <div class="acciones"><button type="button" class="servicio-boton">Guardar y seguir</button></div>
+              </div>
+            </details>
+
             <h2>Para destacarte</h2>
             <p>Es opcional, pero suma mucho al armar tu postulación.</p>
             <details class="parte" id="parte-documentos">
@@ -386,9 +400,9 @@
               </div>
             </details>
             <details class="parte" id="parte-redes">
-              <summary><span>Tus redes y lo que buscás</span><em class="estado"></em></summary>
+              <summary><span>Tus redes y tu motivación</span><em class="estado"></em></summary>
               <div class="parte-cuerpo">
-              <p>Muchos comités miran tu LinkedIn. Y contarnos qué buscás nos ayuda a orientarte mejor.</p>
+              <p>Muchos comités miran tu LinkedIn. Y contar tu motivación es un buen comienzo para la carta.</p>
               <form>
                 <div class="campos">
                   <label class="campo">LinkedIn
@@ -438,6 +452,11 @@
     <script src="js/comun.js"></script>
     <script src="js/becasApi.js"></script>
     <script src="js/calculoMatch.js"></script>
+    <script src="js/areas.js"></script>
+    <script src="js/carreras.js"></script>
+    <script src="js/interes.js"></script>
+    <script src="js/datosPerfil.js"></script>
+    <script src="js/busqueda.js"></script>
     <script src="js/perfil.js"></script>
     <script type="application/ld+json">
       {

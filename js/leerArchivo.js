@@ -1,0 +1,45 @@
+// Saca el texto de un PDF o un Word en la propia computadora: el archivo no se sube a ningún lado
+const TIPOS_CV = /\.(pdf|docx)$/i;
+
+function cargarScript(src) {
+  return new Promise((listo, mal) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = listo;
+    s.onerror = () => mal(new Error("libreria"));
+    document.head.append(s);
+  });
+}
+
+async function textoDePdf(datos) {
+  if (!window.pdfjsLib) await cargarScript("/js/lib/pdf.min.js");
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "/js/lib/pdf.worker.min.js";
+  const pdf = await pdfjsLib.getDocument({ data: datos, isEvalSupported: false }).promise;
+  let texto = "";
+  for (let n = 1; n <= Math.min(pdf.numPages, 12); n++) {
+    const { items } = await (await pdf.getPage(n)).getTextContent();
+    texto += items.map((i) => i.str + (i.hasEOL ? "\n" : " ")).join("") + "\n";
+  }
+  return texto;
+}
+
+async function textoDeWord(datos) {
+  if (!window.mammoth) await cargarScript("/js/lib/mammoth.min.js");
+  return (await mammoth.extractRawText({ arrayBuffer: datos })).value;
+}
+
+// Errores: "tipo", "grande", "clave", "sin_texto" o "archivo"
+async function leerArchivo(archivo) {
+  if (!TIPOS_CV.test(archivo.name)) throw new Error("tipo");
+  if (archivo.size > 10 * 1024 * 1024) throw new Error("grande");
+  let texto;
+  try {
+    const datos = await archivo.arrayBuffer();
+    texto = /\.pdf$/i.test(archivo.name) ? await textoDePdf(datos) : await textoDeWord(datos);
+  } catch (error) {
+    throw new Error(error.name === "PasswordException" ? "clave" : "archivo");
+  }
+  texto = texto.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  if (texto.length < 80) throw new Error("sin_texto");
+  return texto.slice(0, 24000);
+}

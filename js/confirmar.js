@@ -25,8 +25,8 @@
       mostrar(
         "fa-solid fa-check",
         `¡Listo, ${usuario.personalData.firstName}!`,
-        "Tu cuenta ya está activa. Completá tu perfil y te decimos en qué becas cumplís los requisitos.",
-        { texto: "Completar mi perfil", url: "/profile.html" }
+        "Tu cuenta ya está activa. Subí tu CV, completamos tu perfil y te decimos qué becas podés pedir.",
+        { texto: "Completar mi perfil", url: "/completar.html" }
       );
     } else if (r.estado === 400) {
       mostrar(

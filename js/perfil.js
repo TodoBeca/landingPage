@@ -1,80 +1,20 @@
 // Página de perfil. Lo que se guarda acá es lo que compara calculoMatch.js con cada beca.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const almacen = localStorage.getItem("usuario") ? localStorage : sessionStorage;
-  const token = () => localStorage.getItem("token") || sessionStorage.getItem("token");
-  let usuario = JSON.parse(almacen.getItem("usuario") || "null");
-
-  const PAISES =
-    "Albania|Alemania|Andorra|Antigua y Barbuda|Argentina|Armenia|Austria|Azerbaiyán|Bahamas|Barbados|Bélgica|Belice|Bielorrusia|Bolivia|Bosnia y Herzegovina|Brasil|Bulgaria|Canadá|Chile|Chipre|Ciudad del Vaticano|Colombia|Costa Rica|Croacia|Cuba|Dinamarca|Dominica|Ecuador|El Salvador|Eslovaquia|Eslovenia|España|Estados Unidos|Estonia|Finlandia|Francia|Georgia|Granada|Grecia|Guatemala|Guinea Ecuatorial|Haití|Honduras|Hungría|Irlanda|Islandia|Italia|Jamaica|Kazajistán|Kosovo|Letonia|Liechtenstein|Lituania|Luxemburgo|Macedonia del Norte|Malta|México|Moldavia|Mónaco|Montenegro|Nicaragua|Noruega|Países Bajos|Panamá|Paraguay|Perú|Polonia|Portugal|Reino Unido|República Checa|República Dominicana|Rumania|Rusia|San Cristóbal y Nieves|San Marino|San Vicente y las Granadinas|Santa Lucía|Santo Tomé y Príncipe|Serbia|Suecia|Suiza|Trinidad y Tobago|Turquía|Ucrania|Uruguay|Venezuela".split("|");
-  const MESES = "Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre".split("|");
-
-  const normalizar = (t) =>
-    (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const paisDeLista = (t) => PAISES.find((p) => normalizar(p) === normalizar(t));
-  const numero = (v) => {
-    const n = parseFloat(String(v).replace(",", "."));
-    return Number.isFinite(n) ? n : undefined;
-  };
-
-  function avisar(texto, mal) {
-    const aviso = $("perfil-aviso");
-    aviso.textContent = texto;
-    aviso.classList.toggle("mal", !!mal);
-    aviso.hidden = false;
-    clearTimeout(avisar.reloj);
-    avisar.reloj = setTimeout(() => (aviso.hidden = true), mal ? 6000 : 2600);
-  }
-
-  function irAIngresar() {
-    [localStorage, sessionStorage].forEach((s) => {
-      s.removeItem("usuario");
-      s.removeItem("token");
-    });
-    window.location.href = "/login.html";
-  }
-
-  async function pedir(url, opciones) {
-    const respuesta = await fetch(url, {
-      ...opciones,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
-    });
-    if (respuesta.status === 401) {
-      avisar("Tu sesión venció. Volvé a iniciar sesión.", true);
-      setTimeout(irAIngresar, 1800);
-      throw new Error("sesion");
-    }
-    if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
-    return respuesta.json();
-  }
-
-  function recordar(datos) {
-    const { password, resetToken, resetTokenExpiration, verificationToken, ...resto } = datos;
-    usuario = { ...usuario, ...resto };
-    almacen.setItem("usuario", JSON.stringify(usuario));
-  }
+  const { avisar, irAIngresar } = sesionPerfil;
+  let usuario = sesionPerfil.usuario;
 
   async function guardar(cambios) {
-    try {
-      recordar(
-        await pedir(`${CONFIG.API_URL_UPDATE_USER}/${usuario._id}`, {
-          method: "PUT",
-          body: JSON.stringify({ ...cambios, userEmail: usuario.email }),
-        })
-      );
-      avisar("Guardado");
-      mostrar();
-      return true;
-    } catch (error) {
-      if (error.message !== "sesion") avisar("No pudimos guardar los cambios. Probá de nuevo.", true);
-      return false;
-    }
+    const listo = await sesionPerfil.guardar(cambios);
+    usuario = sesionPerfil.usuario;
+    if (listo) mostrar();
+    return listo;
   }
 
   // ---------- Listas: estudios, idiomas, exámenes y experiencia ----------
 
   const fecha = (e) =>
-    [e.endMonth && MESES[e.endMonth - 1]?.toLowerCase(), e.endYear].filter(Boolean).join(" de ");
+    [e.endMonth && MESES_PERFIL[e.endMonth - 1]?.toLowerCase(), e.endYear].filter(Boolean).join(" de ");
 
   const LISTAS = {
     estudios: {
@@ -224,14 +164,14 @@
       caja.innerHTML = "<p>Tu perfil ya está listo para comparar con las becas.</p>";
       return;
     }
-    const n = todas.filter(
-      (b) =>
-        sigueAbierta(b) &&
-        evaluarRequisitos(usuario, b).estado === "si"
-    ).length;
+    const cumple = todas.filter((b) => sigueAbierta(b) && evaluarRequisitos(usuario, b).estado === "si");
+    const n = cumple.length;
+    const justas = tieneBusqueda(usuario) ? cumple.filter((b) => interesBeca(usuario, b)).length : 0;
     caja.innerHTML = `<b>${n}</b><p>${
       n === 1 ? "beca abierta donde cumplís" : "becas abiertas donde cumplís"
-    } los requisitos</p><button type="button" class="servicio-boton">Verlas</button>`;
+    } los requisitos</p>${
+      justas ? `<p><strong>${justas}</strong> ${justas === 1 ? "va" : "van"} con lo que buscás</p>` : ""
+    }<button type="button" class="servicio-boton">Verlas</button>`;
     caja.querySelector("button").addEventListener("click", () => {
       sessionStorage.setItem("verCumplo", "1");
       window.location.href = "/index.html";
@@ -257,6 +197,7 @@
     const r = usuario.socialMedia || {};
     const algo = (...v) => v.some(Boolean);
     const opcional = (parte, hay) => ponerEstado(parte, hay ? "Listo" : "Opcional", hay ? "listo" : "");
+    ponerEstado("busqueda", tieneBusqueda(usuario) ? "Listo" : "Para elegirte mejor", tieneBusqueda(usuario) ? "listo" : "");
     opcional("documentos", algo(s.recommendationLetters, s.homeUniversitySupport, s.destinationAdmission, s.economicVulnerability));
     opcional("experiencia", usuario.experience?.length);
     opcional("redes", algo(r.linkedin, r.web, r.orcid, r.instagram, r.twitter, s.motivation));
@@ -290,7 +231,7 @@
   }
 
   function seguir(desde) {
-    const orden = ["datos", "estudios", "idiomas", "documentos", "experiencia", "redes"];
+    const orden = ["datos", "estudios", "idiomas", "busqueda", "documentos", "experiencia", "redes"];
     const f = faltantes();
     const actual = orden.indexOf(desde);
     const proxima = orden.find((o) => f[o]) || orden[actual + 1];
@@ -332,6 +273,17 @@
     );
   }
 
+  function prepararBusqueda() {
+    const busqueda = crearBusqueda($("busqueda"), usuario);
+    const boton = document.querySelector("#parte-busqueda .servicio-boton");
+    boton.addEventListener("click", async () => {
+      boton.disabled = true;
+      const cambios = { scholarshipProfile: { ...(usuario.scholarshipProfile || {}), ...busqueda.leer() } };
+      if (await guardar(cambios)) seguir("busqueda");
+      boton.disabled = false;
+    });
+  }
+
   function prepararFoto() {
     $("perfil-archivo").addEventListener("change", async (e) => {
       const archivo = e.target.files[0];
@@ -364,20 +316,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    if (!usuario || !token()) return irAIngresar();
-    $("paises").replaceChildren(...PAISES.map((p) => new Option(p, p)));
-    document.querySelectorAll('[name="endMonth"]').forEach((s) => MESES.forEach((m, i) => s.add(new Option(m, i + 1))));
+    if (!sesionPerfil.abierta()) return irAIngresar();
+    $("paises").replaceChildren(...PAISES_PERFIL.map((p) => new Option(p, p)));
+    document.querySelectorAll('[name="endMonth"]').forEach((s) => MESES_PERFIL.forEach((m, i) => s.add(new Option(m, i + 1))));
 
-    try {
-      recordar(
-        await pedir(`${CONFIG.API_URL_GET_USER}?userEmail=${encodeURIComponent(usuario.email)}&t=${Date.now()}`)
-      );
-    } catch (error) {
-      if (error.message === "sesion") return;
-      avisar("No pudimos traer tus últimos datos. Puede que veas información vieja.", true);
-    }
+    if (!(await sesionPerfil.traer())) return;
+    usuario = sesionPerfil.usuario;
     Object.keys(LISTAS).forEach(prepararLista);
     prepararFormularios();
+    prepararBusqueda();
     prepararFoto();
     prepararUniversidades();
     const f = mostrar();
