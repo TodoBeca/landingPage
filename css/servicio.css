@@ -171,3 +171,5 @@
 @media (max-width: 991px) { .uni-fila { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) { .servicio-tarjetas.uni-tres { grid-template-columns: 1fr; } }
 @media (max-width: 575px) { .uni-fila { grid-template-columns: 1fr; gap: 22px; } .uni-fila li { padding: 6px 0 0 54px; } }
+.uni-dudas { margin-top: 24px !important; }
+.uni-dudas a { color: #68d5c0; font-weight: 700; text-decoration: underline; }

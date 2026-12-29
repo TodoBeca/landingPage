@@ -16,6 +16,11 @@
       "permanent": true
     },
     {
+      "source": "/faq-universidades.html",
+      "destination": "/faq-universidades",
+      "permanent": true
+    },
+    {
       "source": "/becas/:slug([a-z0-9-]+)",
       "destination": "/:slug",
       "permanent": true
@@ -29,6 +34,10 @@
     {
       "source": "/universidades",
       "destination": "/universidades.html"
+    },
+    {
+      "source": "/faq-universidades",
+      "destination": "/faq-universidades.html"
     },
     {
       "source": "/sitemap.xml",

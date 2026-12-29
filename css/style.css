@@ -2813,6 +2813,15 @@ input:checked ~ .slider {
   margin-left: 0;
 }
 
-/* Menú: el acceso para instituciones se distingue de los de estudiantes */
-.btn-bis.btn-primary.para-uni { background: #fff; color: #050f45; box-shadow: inset 0 0 0 2px #050f45; white-space: nowrap; }
-.btn-bis.btn-primary.para-uni:hover { background: #68d5c0; }
+/* Menú: dos grupos que se despliegan, para estudiantes y para universidades */
+.site-navbar .site-menu .menu-grupo { position: relative; padding: 4px; }
+.menu-grupo > button { cursor: pointer; }
+.menu-grupo > button::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.menu-grupo > button:focus { outline: 0; }
+.menu-grupo > button:focus-visible { outline: 3px solid rgba(104, 213, 192, 0.7); outline-offset: 2px; }
+.menu-grupo > ul { position: absolute; z-index: 1000; top: 100%; left: 4px; visibility: hidden; min-width: 220px; margin: 0; padding: 8px; border: 1px solid #dfe5ec; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(5, 15, 69, 0.14); list-style: none; text-align: left; opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
+.menu-grupo:hover > ul, .menu-grupo:focus-within > ul { visibility: visible; opacity: 1; }
+.site-navbar .site-menu .menu-grupo > ul a { display: block; padding: 10px 14px; border-radius: 9px; color: #050f45; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.site-navbar .site-menu .menu-grupo > ul a:hover, .site-navbar .site-menu .menu-grupo > ul a:focus { background: #e2f6f2; }
+.site-mobile-menu-body .site-nav-wrap li.menu-titulo { padding: 18px 0 4px; color: #1d8577; font-size: 14px; font-weight: 700; }
+.site-mobile-menu-body .site-nav-wrap li.menu-hijo a { padding-left: 14px; }

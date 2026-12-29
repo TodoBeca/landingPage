@@ -75,16 +75,13 @@
         <div class="site-mobile-menu-body">
           <ul class="site-nav-wrap">
             <li><a href="/quienes-somos" class="nav-link">Quiénes somos</a></li>
-            <li>
-              <a href="/Informes.html" class="nav-link">Informes de países</a>
-            </li>
-            <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
-            <li><a href="/universidades" class="nav-link">Para universidades</a></li>
-            <li>
-              <a href="/asesoramiento.html" class="nav-link"
-                >Quiero asesoramiento</a
-              >
-            </li>
+            <li class="menu-titulo">Para estudiantes</li>
+            <li class="menu-hijo"><a href="/Informes.html" class="nav-link">Informes de países</a></li>
+            <li class="menu-hijo"><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li class="menu-hijo"><a href="/asesoramiento.html" class="nav-link">Quiero asesoramiento</a></li>
+            <li class="menu-titulo">Para universidades</li>
+            <li class="menu-hijo"><a href="/universidades" class="nav-link">Propuesta</a></li>
+            <li class="menu-hijo"><a href="/faq-universidades" class="nav-link">FAQ</a></li>
             <div id="mobileAuthContainer"></div>
           </ul>
         </div>
@@ -117,29 +114,20 @@
                       ><div class="btn-bis btn-primary">Quiénes somos</div></a
                     >
                   </li>
-                  <li>
-                    <a class="p-1" href="/Informes.html"
-                      ><div class="btn-bis btn-primary">
-                        Informes de países
-                      </div></a
-                    >
+                  <li class="menu-grupo">
+                    <button type="button" class="btn-bis btn-primary" aria-haspopup="true">Para estudiantes</button>
+                    <ul>
+                      <li><a href="/Informes.html">Informes de países</a></li>
+                      <li><a href="/FAQ.html">FAQ</a></li>
+                      <li><a href="/asesoramiento.html">Quiero asesoramiento</a></li>
+                    </ul>
                   </li>
-                  <li>
-                    <a class="p-1" href="/FAQ.html"
-                      ><div class="btn-bis btn-primary px-4">FAQ</div></a
-                    >
-                  </li>
-                  <li>
-                    <a class="p-1" href="/universidades"
-                      ><div class="btn-bis btn-primary para-uni">Para universidades</div></a
-                    >
-                  </li>
-                  <li>
-                    <a class="p-1" href="/asesoramiento.html"
-                      ><div class="btn-bis btn-primary contact">
-                        Quiero asesoramiento
-                      </div></a
-                    >
+                  <li class="menu-grupo">
+                    <button type="button" class="btn-bis btn-primary" aria-haspopup="true">Para universidades</button>
+                    <ul>
+                      <li><a href="/universidades">Propuesta</a></li>
+                      <li><a href="/faq-universidades">FAQ</a></li>
+                    </ul>
                   </li>
                 </ul>
               </nav>
