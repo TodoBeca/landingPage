@@ -174,3 +174,9 @@
 .uni-dudas a { color: #68d5c0; font-weight: 700; text-decoration: underline; }
 .preguntas .bajada { margin-bottom: 10px; }
 .preguntas .lista h3 { margin: 38px 0 14px; color: #1d8577; font-size: 19px; font-weight: 800; }
+.reservadas article > i { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: #e2f6f2; color: #1d8577; font-size: 20px; }
+.reservadas .destacado { border-color: #050f45; background: #050f45; }
+.reservadas .destacado h3, .reservadas .destacado a { color: #fff; }
+.reservadas .destacado p { color: #d5dbea; }
+.reservadas .destacado > i { background: #68d5c0; color: #050f45; }
+#lista-espera, #servicio { scroll-margin-top: 90px; }

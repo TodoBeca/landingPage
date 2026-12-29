@@ -447,41 +447,42 @@
         <div class="container">
           <h2>No solo encontramos oportunidades, las generamos</h2>
           <p class="bajada">
-            Las becas que hay, las encontrás acá. Las que faltan, las salimos a
-            buscar: queremos que las universidades guarden lugares para
-            estudiantes latinoamericanos.
+            Somos un ecosistema académico que une a estudiantes de América
+            Latina con universidades de todo el mundo.
           </p>
           <div class="reservadas">
             <article>
-              <small class="etiqueta etiqueta-hoy">Disponible hoy</small>
-              <h3>Becas de todo el mundo</h3>
-              <p>Abiertas y actualizadas, con lo que cubren y lo que piden. Te postulás y decide la institución.</p>
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <h3>Encontramos</h3>
+              <p>Becas abiertas en todo el mundo, con lo que cubren y lo que piden, en un solo lugar.</p>
               <a href="#site-section">Ver las becas</a>
             </article>
             <article>
-              <small class="etiqueta">En preparación</small>
-              <h3>Becas exclusivas del 50%</h3>
-              <p>Las conseguimos por convenio con cada universidad y las encontrás solo en TodoBeca. Si cumplís los requisitos y te admiten, pagás la mitad del arancel.</p>
+              <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
+              <h3>Acompañamos</h3>
+              <p>Te ayudamos a elegir a cuáles apuntar y a mostrar eso que te distingue del resto.</p>
+              <a href="#servicio">Ver cómo</a>
             </article>
-            <article>
-              <small class="etiqueta">En preparación</small>
-              <h3>Becas del 100%</h3>
-              <p>Nuestra meta: por cada diez estudiantes que entren con una beca exclusiva, una de arancel completo para alguien que no puede pagarlo.</p>
+            <article class="destacado">
+              <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+              <h3>Generamos</h3>
+              <p>Salimos a hablar con universidades para crear becas exclusivas, también para quienes no pueden pagar.</p>
+              <a href="#lista-espera">Enterarme primero</a>
             </article>
           </div>
-          <form class="lista-espera" method="POST" action="https://formsubmit.co/info@todobeca.com">
+          <form class="lista-espera" id="lista-espera" method="POST" action="https://formsubmit.co/info@todobeca.com">
             <input type="hidden" name="_next" value="https://todobeca.com/confirmacion.html" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_subject" value="Lista de espera: becas exclusivas" />
             <div>
-              <h3>¿Te avisamos cuando salga la primera?</h3>
-              <p>Todavía no hay lugares abiertos. Contanos qué querés estudiar y lo usamos para decidir qué programas salir a buscar.</p>
+              <h3>¿Qué beca te gustaría que exista?</h3>
+              <p>Estamos armando los primeros acuerdos con universidades. Contanos qué querés estudiar y te avisamos antes que a nadie cuando salga.</p>
             </div>
             <div class="lista-campos">
               <input type="text" class="form-control" name="Nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="given-name" maxlength="60" required />
               <input type="email" class="form-control" name="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" required />
               <input type="text" class="form-control lista-ancho" name="Quiere estudiar" placeholder="¿Qué querés estudiar y dónde?" aria-label="¿Qué querés estudiar y dónde?" maxlength="200" required />
-              <button type="submit" class="servicio-boton lista-ancho">Avisame</button>
+              <button type="submit" class="servicio-boton lista-ancho">Quiero enterarme primero</button>
             </div>
           </form>
         </div>
