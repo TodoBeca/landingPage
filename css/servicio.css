@@ -153,9 +153,6 @@
 .uni-pasos li { position: relative; padding: 0 0 24px 58px; color: #56606e; font-size: 17px; font-weight: 400; line-height: 1.5; counter-increment: paso; }
 .uni-pasos li::before { content: counter(paso); position: absolute; top: 2px; left: 0; width: 38px; height: 38px; border-radius: 50%; background: #050f45; color: #fff; font-weight: 800; line-height: 38px; text-align: center; }
 .uni-pasos strong { display: block; color: #050f45; font-size: 19px; font-weight: 800; }
-.uni-cuidamos ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; max-width: 940px; margin: 0 auto; padding: 0; list-style: none; }
-.uni-cuidamos li { padding: 4px 0 4px 18px; border-left: 4px solid #68d5c0; font-size: 17px; font-weight: 400; line-height: 1.5; }
-.uni-cuidamos li strong { display: block; color: #050f45; font-size: 18px; font-weight: 800; }
 #contacto { scroll-margin-top: 60px; }
 @media (max-width: 991px) {
   .reservadas, .lista-espera { grid-template-columns: 1fr; }
@@ -163,6 +160,13 @@
 }
 @media (max-width: 575px) {
   .lista-espera { padding: 26px 20px; }
-  .lista-campos, .uni-form, .uni-cuidamos ul { grid-template-columns: 1fr; }
-  .franja-universidades .container { flex-direction: column; align-items: flex-start; }
+  .lista-campos, .uni-form,   .franja-universidades .container { flex-direction: column; align-items: flex-start; }
 }
+.servicio-tarjetas.uni-tres { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
+.uni-como { background: #f3f8f8; }
+.uni-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 40px; }
+.uni-fila li { padding: 54px 0 0; }
+.uni-fila li::before { top: 0; }
+@media (max-width: 991px) { .uni-fila { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .servicio-tarjetas.uni-tres { grid-template-columns: 1fr; } }
+@media (max-width: 575px) { .uni-fila { grid-template-columns: 1fr; gap: 22px; } .uni-fila li { padding: 6px 0 0 54px; } }
