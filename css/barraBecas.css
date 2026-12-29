@@ -20,3 +20,6 @@
 @media (min-width: 885px) and (max-width: 991px), (min-width: 1200px) { .barra-becas { max-width: 768px; } }
 @media (min-width: 1527px) { .barra-becas { max-width: 1032px; } }
 @media (min-width: 1879px) { .barra-becas { max-width: 1296px; } }
+
+/* Marca de las becas que salen de un convenio */
+.cardBeca-exclusiva { padding: 3px 9px; border-radius: 10px; background: #fdf3dc; color: #7a5608; font-size: 12px; font-weight: 700; white-space: nowrap; }

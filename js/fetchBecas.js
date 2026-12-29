@@ -21,8 +21,8 @@ const ORDENES = {
     comparar: (a, b, sentido) => (a.dificultad - b.dificultad) * sentido,
   },
   btnOrdenDestacadas: {
-    nombre: "Destacadas",
-    opciones: ["Destacadas primero"],
+    nombre: "★ Exclusivas",
+    opciones: ["★ Exclusivas primero"],
     comparar: (a, b) => !!b.destacada - !!a.destacada,
   },
 };
@@ -585,7 +585,8 @@ async function fetchBecas() {
     becasFiltradas = [...becas];
     actualizarContadorBecas(becasFiltradas.length);
 
-    // Al destacar una beca desde el panel, el botón aparece solo
+    // "destacada" es el campo de la base: son las exclusivas, que salen de un convenio.
+    // Al marcar una desde el panel, el botón aparece solo
     document.getElementById("btnOrdenDestacadas").hidden = !becas.some(
       (beca) => beca.destacada
     );

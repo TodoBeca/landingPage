@@ -32,7 +32,7 @@ function cardBeca(beca, ReqMeet) {
               formatearFecha(beca.fechaFinAplicacion) || "No disponible"
             }</span>
             ${
-              beca.destacada ? '<span class="cardBeca-destacada">⭐</span>' : ""
+              beca.destacada ? '<span class="cardBeca-exclusiva">★ Exclusiva</span>' : ""
             }
           </div>
           <p class="card-country text-secondary">${

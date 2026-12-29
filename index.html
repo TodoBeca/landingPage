@@ -315,8 +315,8 @@
                 <span>Ordenar por</span>
                 <button type="button" id="btnOrdenVencimiento" aria-pressed="false">Fecha de cierre</button>
                 <button type="button" id="btnOrdenDificultad" aria-pressed="false">Competencia</button>
-                <!-- Se muestra solo cuando hay alguna beca destacada (fetchBecas.js) -->
-                <button type="button" id="btnOrdenDestacadas" aria-pressed="false" hidden>Destacadas</button>
+                <!-- Exclusivas: las que salen de un convenio. Se muestra solo cuando hay alguna (fetchBecas.js) -->
+                <button type="button" id="btnOrdenDestacadas" aria-pressed="false" hidden>★ Exclusivas</button>
               </div>
             </div>
             <div class="d-flex" id="becas-container"></div>
@@ -455,7 +455,7 @@
         </div>
       </div>
 
-      <section class="servicio servicio-reservadas" id="becas-reservadas">
+      <section class="servicio servicio-reservadas" id="becas-exclusivas">
         <div class="container">
           <h2>No solo encontramos oportunidades, las generamos</h2>
           <p class="bajada">
@@ -472,19 +472,19 @@
             </article>
             <article>
               <small class="etiqueta">En preparación</small>
-              <h3>Becas reservadas del 50%</h3>
-              <p>Lugares que una universidad guarda para estudiantes de TodoBeca. Si cumplís los requisitos y te admiten, pagás la mitad del arancel.</p>
+              <h3>Becas exclusivas del 50%</h3>
+              <p>Las conseguimos por convenio con cada universidad y las encontrás solo en TodoBeca. Si cumplís los requisitos y te admiten, pagás la mitad del arancel.</p>
             </article>
             <article>
               <small class="etiqueta">En preparación</small>
               <h3>Becas del 100%</h3>
-              <p>Nuestra meta: por cada diez estudiantes que entren con una beca reservada, una de arancel completo para alguien que no puede pagarlo.</p>
+              <p>Nuestra meta: por cada diez estudiantes que entren con una beca exclusiva, una de arancel completo para alguien que no puede pagarlo.</p>
             </article>
           </div>
           <form class="lista-espera" method="POST" action="https://formsubmit.co/info@todobeca.com">
             <input type="hidden" name="_next" value="https://todobeca.com/confirmacion.html" />
             <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_subject" value="Lista de espera: becas reservadas" />
+            <input type="hidden" name="_subject" value="Lista de espera: becas exclusivas" />
             <div>
               <h3>¿Te avisamos cuando salga la primera?</h3>
               <p>Todavía no hay lugares abiertos. Contanos qué querés estudiar y lo usamos para decidir qué programas salir a buscar.</p>
@@ -707,12 +707,12 @@
               <p>Sí, todos empezamos así. Vení con lo que tengas y en la reunión vemos por dónde arrancar.</p>
             </details>
             <details>
-              <summary>¿Qué son las becas reservadas?</summary>
-              <p>Lugares con beca que una universidad guarda para estudiantes de TodoBeca. Los estamos negociando y todavía no hay ninguno abierto. Vas a tener que cumplir los requisitos, y la admisión la decide la universidad.</p>
+              <summary>¿Qué son las becas exclusivas?</summary>
+              <p>Son las que surgen de un convenio entre TodoBeca y una universidad, con lugares guardados para nuestros estudiantes. Las estamos negociando y todavía no hay ninguna abierta. Cuando salgan, las vas a ver con la marca ★ Exclusiva. Vas a tener que cumplir los requisitos, y la admisión la decide la universidad.</p>
             </details>
             <details>
               <summary>¿Cómo se financia TodoBeca?</summary>
-              <p>Hoy, con el asesoramiento. Más adelante, también con lo que nos paguen las universidades por cada estudiante que se inscriba en una beca reservada. Cuando una beca venga de un acuerdo así, te lo vamos a decir.</p>
+              <p>Hoy, con el asesoramiento. Más adelante, también con lo que nos paguen las universidades por cada estudiante que se inscriba con una beca exclusiva. Cada beca exclusiva lo aclara en su ficha.</p>
             </details>
             <div class="servicio-centro">
               <a href="/FAQ.html">Ver todas las preguntas</a>

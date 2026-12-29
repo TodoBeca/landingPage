@@ -2,7 +2,9 @@
 .ficha { max-width: 1040px; margin: 0 auto; padding: 24px 24px 40px; color: #56606e; }
 .ficha h1 { margin: 26px 0 18px; color: #050f45; font-size: 36px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
 .ficha p { margin: 0; color: #56606e; font-size: 17px; font-weight: 400; line-height: 1.65; }
-.ficha .ficha-destacada { margin: 24px 0 -18px; color: #8a6100; font-size: 15px; font-weight: 600; }
+.ficha .ficha-destacada { margin: 24px 0 0; padding: 14px 18px; border-radius: 12px; background: #fdf3dc; }
+.ficha .ficha-destacada strong { color: #7a5608; font-size: 16px; font-weight: 800; }
+.ficha .ficha-destacada p { margin: 2px 0 0; color: #5c4a1c; font-size: 15px; font-weight: 400; line-height: 1.5; }
 .ficha .ficha-destacada[hidden] { display: none; }
 .ficha .ayuda-beca { margin: 0 0 32px; }
 .ficha .ayuda-beca p { font-size: 15px; line-height: 1.5; }

@@ -1,5 +1,5 @@
 // En qué orden aparecen las becas al entrar, antes de que la persona elija otro.
-// Primero las destacadas desde el panel; después, de más a menos competencia, que son las más convocantes.
+// Primero las exclusivas (campo "destacada", se marca en el panel); después, de más a menos competencia, que son las más convocantes.
 const NIVEL_CONVOCA = { Maestría: 3, Grado: 2, Posgrado: 2, Doctorado: 1 };
 const CONOCIDAS = /fulbright|chevening|daad|erasmus mundus|eiffel|gates|rhodes|schwarzman|knight-hennessy|clarendon|commonwealth|carolina|global korea|\bmext\b|stipendium|harvard|oxford|cambridge|stanford|\byale\b|\bmit\b/i;
 
