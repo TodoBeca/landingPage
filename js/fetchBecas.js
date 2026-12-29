@@ -569,7 +569,18 @@ function alternarOrden(id) {
 }
 
 Object.keys(ORDENES).forEach((id) =>
-  document.getElementById(id).addEventListener("click", () => alternarOrden(id))
+  document.getElementById(id).addEventListener("click", () => {
+    // "destacada" es el campo de la base: son las exclusivas, que salen de un convenio.
+    // Mientras no haya ninguna, el botón cuenta que están en camino.
+    const aviso = document.getElementById("aviso-exclusivas");
+    if (id === "btnOrdenDestacadas" && !becas.some((beca) => beca.destacada)) {
+      aviso.hidden = !aviso.hidden;
+      document.getElementById(id).setAttribute("aria-pressed", String(!aviso.hidden));
+      return;
+    }
+    aviso.hidden = true;
+    alternarOrden(id);
+  })
 );
 
 function actualizarContadorBecas(total) {
@@ -584,12 +595,6 @@ async function fetchBecas() {
 
     becasFiltradas = [...becas];
     actualizarContadorBecas(becasFiltradas.length);
-
-    // "destacada" es el campo de la base: son las exclusivas, que salen de un convenio.
-    // Al marcar una desde el panel, el botón aparece solo
-    document.getElementById("btnOrdenDestacadas").hidden = !becas.some(
-      (beca) => beca.destacada
-    );
 
     const container = document.getElementById("becas-container");
     document.getElementById("selected-idiomas");

@@ -303,9 +303,16 @@
                 <span>Ordenar por</span>
                 <button type="button" id="btnOrdenVencimiento" aria-pressed="false">Fecha de cierre</button>
                 <button type="button" id="btnOrdenDificultad" aria-pressed="false">Competencia</button>
-                <!-- Exclusivas: las que salen de un convenio. Se muestra solo cuando hay alguna (fetchBecas.js) -->
-                <button type="button" id="btnOrdenDestacadas" aria-pressed="false" hidden>★ Exclusivas</button>
+                <!-- Exclusivas: las que salen de un convenio. Si todavía no hay, muestra el aviso de abajo (fetchBecas.js) -->
+                <button type="button" id="btnOrdenDestacadas" class="btn-exclusivas" aria-pressed="false">★ Exclusivas</button>
               </div>
+            </div>
+            <div class="aviso-exclusivas" id="aviso-exclusivas" role="status" hidden>
+              <div>
+                <strong>★ Muy pronto, becas exclusivas</strong>
+                <p>Las estamos creando con universidades y las vas a encontrar solo acá. Todavía no hay ninguna abierta.</p>
+              </div>
+              <a href="#lista-espera" class="servicio-boton">Quiero enterarme primero</a>
             </div>
             <div class="d-flex" id="becas-container"></div>
             <div
