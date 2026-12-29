@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!agenda || !consulta) return;
   const API = "https://backend-8vsm.onrender.com/agenda";
   const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Argentina/Buenos_Aires";
-  const TEXTO = $("reunion-texto").dataset.agenda || "Charlamos 20 minutos y vemos juntos por dónde empezar. Elegí día y hora, y te llega el enlace por correo.";
+  const TEXTO = $("reunion-texto").dataset.agenda || "Nos contás qué querés estudiar y vemos si te podemos ayudar. Son 20 minutos: elegí día y hora, y te llega el enlace por correo.";
   const TEXTO_CONSULTA = $("reunion-texto").textContent;
   const dato = (n) => agenda.elements[n];
   let porDia = {};

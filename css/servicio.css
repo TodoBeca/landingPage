@@ -121,5 +121,6 @@
 .franco ul span { display: block; margin-top: 6px; color: #1d8577; font-weight: 600; }
 .franco ul span::before { content: "→"; margin-right: 8px; }
 .franco .franco-plus { color: #050f45; font-weight: 700; }
+.franco .franco-ia { margin: 32px 0 10px; font-size: 20px; font-weight: 800; }
 .servicio-franco + .servicio-dudas { background: #fff; }
 .servicio-franco + .servicio-dudas details { border: 1px solid #dfe5ec; box-shadow: none; }
