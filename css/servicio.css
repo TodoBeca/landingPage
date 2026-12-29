@@ -124,3 +124,45 @@
 .franco .franco-ia { margin: 32px 0 10px; font-size: 20px; font-weight: 800; }
 .servicio-franco + .servicio-dudas { background: #fff; }
 .servicio-franco + .servicio-dudas details { border: 1px solid #dfe5ec; box-shadow: none; }
+
+/* Becas reservadas y acuerdos con universidades */
+.servicio-reservadas .bajada, .servicio-rumbo .bajada { margin-bottom: 36px; }
+.reservadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.reservadas article { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 26px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
+.reservadas h3 { font-size: 21px; font-weight: 800; }
+.reservadas a { margin-top: auto; padding-top: 16px; color: var(--azul); font-weight: 700; text-decoration: underline; }
+.etiqueta { margin-bottom: 16px; padding: 4px 12px; border-radius: 12px; background: #fdf3dc; color: #7a5608; font-size: 13px; font-weight: 600; }
+.etiqueta-hoy { background: #e2f6f2; color: #14695e; }
+.lista-espera { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; margin-top: 30px; padding: 34px 36px; border-radius: 20px; background: #e2f6f2; }
+.lista-espera h3 { font-size: 24px; font-weight: 800; line-height: 1.25; }
+.lista-campos, .uni-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lista-ancho, .uni-ancho { grid-column: 1 / -1; }
+.lista-campos .servicio-boton, .uni-form .servicio-boton { border: 0; }
+.franja-universidades { padding: 40px 0; background: #050f45; }
+.franja-universidades .container { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.franja-universidades h2 { margin: 0 0 6px; color: #fff; font-size: 26px; font-weight: 800; }
+.franja-universidades p { margin: 0; color: #d5dbea; font-size: 17px; font-weight: 400; }
+.franja-universidades .servicio-boton { flex: none; background: #68d5c0; color: #050f45; }
+.franja-universidades .servicio-boton:hover, .franja-universidades .servicio-boton:focus { background: #8be3d2; color: #050f45; }
+.servicio-rumbo { background: #f3f8f8; }
+.rumbo-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.boton-claro { background: #fff; color: #050f45; box-shadow: inset 0 0 0 2px #050f45; }
+.uni-ganas { padding-top: 40px; }
+.uni-ganas .servicio-tarjetas > div { border: 1px solid #dfe5ec; box-shadow: none; }
+.uni-pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.uni-pasos li { position: relative; padding: 0 0 24px 58px; color: #56606e; font-size: 17px; font-weight: 400; line-height: 1.5; counter-increment: paso; }
+.uni-pasos li::before { content: counter(paso); position: absolute; top: 2px; left: 0; width: 38px; height: 38px; border-radius: 50%; background: #050f45; color: #fff; font-weight: 800; line-height: 38px; text-align: center; }
+.uni-pasos strong { display: block; color: #050f45; font-size: 19px; font-weight: 800; }
+.uni-cuidamos ul { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; max-width: 940px; margin: 0 auto; padding: 0; list-style: none; }
+.uni-cuidamos li { padding: 4px 0 4px 18px; border-left: 4px solid #68d5c0; font-size: 17px; font-weight: 400; line-height: 1.5; }
+.uni-cuidamos li strong { display: block; color: #050f45; font-size: 18px; font-weight: 800; }
+#contacto { scroll-margin-top: 60px; }
+@media (max-width: 991px) {
+  .reservadas, .lista-espera { grid-template-columns: 1fr; }
+  .lista-espera { gap: 22px; }
+}
+@media (max-width: 575px) {
+  .lista-espera { padding: 26px 20px; }
+  .lista-campos, .uni-form, .uni-cuidamos ul { grid-template-columns: 1fr; }
+  .franja-universidades .container { flex-direction: column; align-items: flex-start; }
+}

@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/universidades.html",
+      "destination": "/universidades",
+      "permanent": true
+    },
+    {
       "source": "/becas/:slug([a-z0-9-]+)",
       "destination": "/:slug",
       "permanent": true
@@ -20,6 +25,10 @@
     {
       "source": "/quienes-somos",
       "destination": "/quienes-somos.html"
+    },
+    {
+      "source": "/universidades",
+      "destination": "/universidades.html"
     },
     {
       "source": "/sitemap.xml",

@@ -109,6 +109,7 @@
               <a href="/Informes.html" class="nav-link">Informes de países</a>
             </li>
             <li><a href="/FAQ.html" class="nav-link">FAQ</a></li>
+            <li><a href="/universidades" class="nav-link">Universidades</a></li>
             <li>
               <a href="/asesoramiento.html" class="nav-link"
                 >Quiero asesoramiento</a
@@ -156,6 +157,11 @@
                   <li>
                     <a class="p-1" href="/FAQ.html"
                       ><div class="btn-bis btn-primary px-4">FAQ</div></a
+                    >
+                  </li>
+                  <li>
+                    <a class="p-1" href="/universidades"
+                      ><div class="btn-bis btn-primary">Universidades</div></a
                     >
                   </li>
                   <li>
@@ -449,6 +455,50 @@
         </div>
       </div>
 
+      <section class="servicio servicio-reservadas" id="becas-reservadas">
+        <div class="container">
+          <h2>Las becas que hay, las encontrás acá. Las que faltan, las salimos a buscar.</h2>
+          <p class="bajada">
+            Democratizar la información es el primer paso. El que sigue es
+            democratizar las oportunidades: que las universidades guarden
+            lugares para estudiantes latinoamericanos.
+          </p>
+          <div class="reservadas">
+            <article>
+              <small class="etiqueta etiqueta-hoy">Disponible hoy</small>
+              <h3>Becas de todo el mundo</h3>
+              <p>Abiertas y actualizadas, con lo que cubren y lo que piden. Te postulás y decide la institución.</p>
+              <a href="#site-section">Ver las becas</a>
+            </article>
+            <article>
+              <small class="etiqueta">En preparación</small>
+              <h3>Becas reservadas del 50%</h3>
+              <p>Lugares que una universidad guarda para estudiantes de TodoBeca. Si cumplís los requisitos y te admiten, pagás la mitad del arancel.</p>
+            </article>
+            <article>
+              <small class="etiqueta">En preparación</small>
+              <h3>Becas del 100%</h3>
+              <p>Nuestra meta: por cada diez estudiantes que entren con una beca reservada, una de arancel completo para alguien que no puede pagarlo.</p>
+            </article>
+          </div>
+          <form class="lista-espera" method="POST" action="https://formsubmit.co/info@todobeca.com">
+            <input type="hidden" name="_next" value="https://todobeca.com/confirmacion.html" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_subject" value="Lista de espera: becas reservadas" />
+            <div>
+              <h3>¿Te avisamos cuando salga la primera?</h3>
+              <p>Todavía no hay lugares abiertos. Contanos qué querés estudiar y lo usamos para decidir qué programas salir a buscar.</p>
+            </div>
+            <div class="lista-campos">
+              <input type="text" class="form-control" name="Nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="given-name" maxlength="60" required />
+              <input type="email" class="form-control" name="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" required />
+              <input type="text" class="form-control lista-ancho" name="Quiere estudiar" placeholder="¿Qué querés estudiar y dónde?" aria-label="¿Qué querés estudiar y dónde?" maxlength="200" required />
+              <button type="submit" class="servicio-boton lista-ancho">Avisame</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
       <section class="servicio servicio-franco" id="servicio">
         <div class="container">
           <div class="franco">
@@ -656,10 +706,28 @@
               <summary>No sé nada de becas, ¿puedo empezar igual?</summary>
               <p>Sí, todos empezamos así. Vení con lo que tengas y en la reunión vemos por dónde arrancar.</p>
             </details>
+            <details>
+              <summary>¿Qué son las becas reservadas?</summary>
+              <p>Lugares con beca que una universidad guarda para estudiantes de TodoBeca. Los estamos negociando y todavía no hay ninguno abierto. Vas a tener que cumplir los requisitos, y la admisión la decide la universidad.</p>
+            </details>
+            <details>
+              <summary>¿Cómo se financia TodoBeca?</summary>
+              <p>Hoy, con el asesoramiento. Más adelante, también con lo que nos paguen las universidades por cada estudiante que se inscriba en una beca reservada. Cuando una beca venga de un acuerdo así, te lo vamos a decir.</p>
+            </details>
             <div class="servicio-centro">
               <a href="/FAQ.html">Ver todas las preguntas</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="franja-universidades">
+        <div class="container">
+          <div>
+            <h2>¿Trabajás en una universidad?</h2>
+            <p>Reservá becas en tus programas y llegá a estudiantes de toda América Latina.</p>
+          </div>
+          <a href="/universidades" class="servicio-boton">Quiero saber más</a>
         </div>
       </section>
 
@@ -672,7 +740,8 @@
                 TodoBeca reúne becas de grado, posgrado e investigación en todo
                 el mundo para estudiantes de América Latina. En cada una vas a
                 encontrar qué cubre, qué requisitos pide y hasta cuándo podés
-                postularte.
+                postularte. También buscamos acuerdos con
+                universidades para abrir becas nuevas.
               </p>
             </div>
 
