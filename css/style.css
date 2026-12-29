@@ -2812,3 +2812,7 @@ input:checked ~ .slider {
   padding-left: 0;
   margin-left: 0;
 }
+
+/* Menú: el acceso para instituciones se distingue de los de estudiantes */
+.btn-bis.btn-primary.para-uni { background: #fff; color: #050f45; box-shadow: inset 0 0 0 2px #050f45; white-space: nowrap; }
+.btn-bis.btn-primary.para-uni:hover { background: #68d5c0; }
