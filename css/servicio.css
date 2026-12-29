@@ -160,7 +160,8 @@
 }
 @media (max-width: 575px) {
   .lista-espera { padding: 26px 20px; }
-  .lista-campos, .uni-form,   .franja-universidades .container { flex-direction: column; align-items: flex-start; }
+  .lista-campos, .uni-form { grid-template-columns: 1fr; }
+  .franja-universidades .container { flex-direction: column; align-items: flex-start; }
 }
 .servicio-tarjetas.uni-tres { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
 .uni-como { background: #f3f8f8; }
