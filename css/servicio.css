@@ -173,3 +173,5 @@
 @media (max-width: 575px) { .uni-fila { grid-template-columns: 1fr; gap: 22px; } .uni-fila li { padding: 6px 0 0 54px; } }
 .uni-dudas { margin-top: 24px !important; }
 .uni-dudas a { color: #68d5c0; font-weight: 700; text-decoration: underline; }
+.preguntas .bajada { margin-bottom: 10px; }
+.preguntas .lista h3 { margin: 38px 0 14px; color: #1d8577; font-size: 19px; font-weight: 800; }
