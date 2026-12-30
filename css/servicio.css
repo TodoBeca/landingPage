@@ -137,11 +137,6 @@
 .lista-campos, .uni-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .lista-ancho, .uni-ancho { grid-column: 1 / -1; }
 .lista-campos .servicio-boton, .uni-form .servicio-boton { border: 0; }
-.franja-universidades { padding: 40px 0; background: #e2f6f2; }
-.franja-universidades .container { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.franja-universidades h2 { margin: 0 0 6px; color: #050f45; font-size: 26px; font-weight: 800; }
-.franja-universidades p { margin: 0; color: #3d4757; font-size: 17px; font-weight: 400; }
-.franja-universidades .servicio-boton { --azul: #050f45; flex: none; }
 .servicio-rumbo { background: #f3f8f8; }
 .rumbo-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .boton-claro { background: #fff; color: #050f45; box-shadow: inset 0 0 0 2px #050f45; }
@@ -159,7 +154,6 @@
 @media (max-width: 575px) {
   .lista-espera { padding: 26px 20px; }
   .lista-campos, .uni-form { grid-template-columns: 1fr; }
-  .franja-universidades .container { flex-direction: column; align-items: flex-start; }
 }
 .servicio-tarjetas.uni-tres { grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
 .uni-como { background: #f3f8f8; }
