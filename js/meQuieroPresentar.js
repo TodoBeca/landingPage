@@ -8,18 +8,17 @@ async function mostrarPostular(beca, cumple) {
 
   // Solo se prometen los avisos que todavía pueden llegar
   function cuando() {
-    if (faltan === null) return "No tiene fecha de cierre fija. La guardamos en tu lista para que no la pierdas.";
+    if (faltan === null) return "No tiene fecha de cierre fija. La guardamos en tu perfil para que no la pierdas.";
     const quedan = [[30, "un mes"], [14, "dos semanas"], [3, "tres días"]].filter(([d]) => faltan > d).map(([, t]) => t);
     if (!quedan.length) return `${postulaciones.enPalabras(faltan)}. Revisá que no te falte ningún papel.`;
     return `Te escribimos ${new Intl.ListFormat("es").format(quedan)} antes de que cierre, para que llegues a tiempo.`;
   }
 
-  // Sin fecha, o con el cierre encima, ya no sale ningún recordatorio: solo se guarda
-  boton.textContent = faltan !== null && faltan > 3 ? "Mandame un recordatorio" : "Guardar en mi lista";
+  boton.textContent = postulaciones.avisamos(beca) ? "Mandame un recordatorio" : "Guardar esta beca";
 
   function pintar(anotada) {
     caja.classList.toggle("postular-si", anotada);
-    titulo.textContent = anotada ? "¡Listo! Ya está en tus postulaciones" : "¿Te vas a presentar a esta?";
+    titulo.textContent = anotada ? "¡Listo! La guardamos en tu perfil" : cumple === "no" ? "Guardala para más adelante" : "¿Te vas a presentar a esta?";
     texto.textContent = cuando();
     boton.hidden = anotada;
     listas.hidden = !anotada;
@@ -27,7 +26,7 @@ async function mostrarPostular(beca, cumple) {
   }
   const fallo = (error) => {
     if (error.estado === 401) return (window.location.href = "/login.html");
-    texto.textContent = error.codigo === "maximo" ? "Ya tenés 40 becas en tu lista. Sacá alguna para sumar esta." : "No pudimos guardarlo. Probá de nuevo en un minuto.";
+    texto.textContent = error.codigo === "maximo" ? "Ya tenés 40 becas guardadas. Sacá alguna para sumar esta." : "No pudimos guardarlo. Probá de nuevo en un minuto.";
   };
 
   boton.onclick = async () => {
@@ -50,7 +49,6 @@ async function mostrarPostular(beca, cumple) {
     try {
       await postulaciones.quitar(beca._id);
       pintar(false);
-      if (cumple === "no") caja.hidden = true;
     } catch (error) {
       fallo(error);
     }
@@ -61,6 +59,5 @@ async function mostrarPostular(beca, cumple) {
     await postulaciones.cumplirPendiente();
     anotada = await postulaciones.traer().then((l) => l.some((p) => p.beca === beca._id), () => false);
   }
-  // A quien no cumple los requisitos no lo empujamos a presentarse
-  if (anotada || cumple !== "no") pintar(anotada);
+  pintar(anotada);
 }

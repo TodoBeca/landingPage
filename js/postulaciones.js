@@ -40,7 +40,9 @@ const postulaciones = (function () {
   }
 
   const dias = (cierre) => Math.round((Date.parse(cierre) - Date.parse(hoyArgentina())) / DIA);
+  // Los recordatorios salen 30, 14 y 3 días antes: con menos que eso, o sin fecha, no llega ninguno
+  const avisamos = (beca) => !!beca.fechaFinAplicacion && dias(beca.fechaFinAplicacion.slice(0, 10)) > 3;
   const enPalabras = (n) => (n === 0 ? "Cierra hoy" : n === 1 ? "Cierra mañana" : `Faltan ${n} días`);
 
-  return { conSesion: () => !!token(), traer: () => pedir("GET"), anotar: (id) => pedir("POST", id), quitar: (id) => pedir("DELETE", id), recordar, pendiente, cumplirPendiente, dias, enPalabras };
+  return { conSesion: () => !!token(), traer: () => pedir("GET"), anotar: (id) => pedir("POST", id), quitar: (id) => pedir("DELETE", id), recordar, pendiente, cumplirPendiente, dias, avisamos, enPalabras };
 })();

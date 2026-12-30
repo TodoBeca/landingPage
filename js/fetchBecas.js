@@ -193,6 +193,7 @@ function mostrarBecasFiltradas() {
 
     card.innerHTML = cardBeca(beca, ReqMeet);
 
+    corazones.poner(card, beca);
     container.appendChild(card);
 
     const adicionalesDivs = card.querySelectorAll(".adicionales");

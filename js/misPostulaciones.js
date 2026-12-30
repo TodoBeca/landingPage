@@ -1,15 +1,24 @@
-// "Mis postulaciones" en el perfil: las becas a las que la persona se quiere presentar
+// "Mis becas guardadas" en el perfil: las del corazón y las que pidió que le recordemos
 (async function () {
   const zona = document.getElementById("mis-postulaciones");
   if (!postulaciones.conSesion()) return;
   await postulaciones.cumplirPendiente();
-  let mias = await postulaciones.traer().catch(() => []);
+  let fallo = false;
+  let mias = await postulaciones.traer().catch(() => ((fallo = true), []));
 
   const crear = (etiqueta, props) => Object.assign(document.createElement(etiqueta), props);
   const fecha = (f) => new Date(`${f}T12:00:00Z`).toLocaleDateString("es-AR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
 
   function mostrar() {
-    zona.hidden = !mias.length;
+    zona.hidden = false;
+    zona.querySelector("p").textContent = fallo
+      ? "No pudimos cargarlas. Probá de nuevo en un minuto."
+      : mias.length
+      ? "Por fecha de cierre. Te avisamos antes de que cierren."
+      : "Todavía no guardaste ninguna. Tocá el corazón en las que te interesen y te avisamos antes de que cierren.";
+    const enlace = zona.querySelector(":scope > a");
+    enlace.href = mias.length ? "/asesoramiento.html" : "/index.html#site-section";
+    enlace.textContent = mias.length ? "¿Vemos juntos cómo venís?" : "Buscar becas";
     const cerrada = (p) => !!p.cierre && postulaciones.dias(p.cierre) < 0;
     const orden = [...mias].sort((a, b) => cerrada(a) - cerrada(b) || (a.cierre || "9").localeCompare(b.cierre || "9"));
     zona.querySelector(".filas").replaceChildren(
@@ -41,5 +50,5 @@
     );
   }
   mostrar();
-  if (window.location.hash === "#mis-postulaciones" && mias.length) setTimeout(() => zona.scrollIntoView(), 600);
+  if (window.location.hash === "#mis-postulaciones") setTimeout(() => zona.scrollIntoView(), 600);
 })();
