@@ -130,7 +130,6 @@
 .reservadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .reservadas article { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 26px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
 .reservadas h3 { font-size: 21px; font-weight: 800; }
-.reservadas a { margin-top: auto; padding-top: 16px; color: var(--azul); font-weight: 700; text-decoration: underline; }
 .etiqueta { margin-bottom: 16px; padding: 4px 12px; border-radius: 12px; background: #fdf3dc; color: #7a5608; font-size: 13px; font-weight: 600; }
 .etiqueta-hoy { background: #e2f6f2; color: #14695e; }
 .lista-espera { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; margin-top: 30px; padding: 34px 36px; border-radius: 20px; background: #e2f6f2; }
@@ -174,6 +173,6 @@
 .uni-dudas a { color: #68d5c0; font-weight: 700; text-decoration: underline; }
 .preguntas .bajada { margin-bottom: 10px; }
 .preguntas .lista h3 { margin: 38px 0 14px; color: #1d8577; font-size: 19px; font-weight: 800; }
-.reservadas article > i { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: #e2f6f2; color: #1d8577; font-size: 20px; }
+.reservadas article > i { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-bottom: 20px; border-radius: 16px; background: #e2f6f2; color: #1d8577; font-size: 27px; }
 #lista-espera, #servicio { scroll-margin-top: 90px; }
 .reservadas .lema { margin-bottom: 10px; color: #14695e; font-size: 17px; font-weight: 700; line-height: 1.4; }
