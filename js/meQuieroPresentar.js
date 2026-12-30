@@ -1,4 +1,4 @@
-// El botón "Me quiero presentar" de la página de cada beca
+// El botón "Mandame un recordatorio" de la página de cada beca
 async function mostrarPostular(beca, cumple) {
   const caja = document.getElementById("postular");
   const [titulo, texto, boton, listas] = ["postular-titulo", "postular-texto", "postular-boton", "postular-lista"].map((id) => document.getElementById(id));
@@ -11,8 +11,11 @@ async function mostrarPostular(beca, cumple) {
     if (faltan === null) return "No tiene fecha de cierre fija. La guardamos en tu lista para que no la pierdas.";
     const quedan = [[30, "un mes"], [14, "dos semanas"], [3, "tres días"]].filter(([d]) => faltan > d).map(([, t]) => t);
     if (!quedan.length) return `${postulaciones.enPalabras(faltan)}. Revisá que no te falte ningún papel.`;
-    return `Te escribimos ${new Intl.ListFormat("es").format(quedan)}  antes de que cierre, para que llegues a tiempo.`;
+    return `Te escribimos ${new Intl.ListFormat("es").format(quedan)} antes de que cierre, para que llegues a tiempo.`;
   }
+
+  // Sin fecha, o con el cierre encima, ya no sale ningún recordatorio: solo se guarda
+  boton.textContent = faltan !== null && faltan > 3 ? "Mandame un recordatorio" : "Guardar en mi lista";
 
   function pintar(anotada) {
     caja.classList.toggle("postular-si", anotada);

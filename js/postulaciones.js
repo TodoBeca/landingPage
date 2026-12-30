@@ -1,4 +1,4 @@
-// "Me quiero presentar": la persona se decide por una beca y le avisamos antes de que cierre.
+// "Mandame un recordatorio": la persona se decide por una beca y le avisamos antes de que cierre.
 const postulaciones = (function () {
   const PENDIENTE = "quieroPresentarme"; // la eligió sin haber iniciado sesión
   const DIA = 864e5;
