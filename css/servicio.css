@@ -177,3 +177,4 @@
 .servicio-reunion ol li::before { content: counter(paso); flex: none; width: 34px; height: 34px; border-radius: 50%; background: #68d5c0; color: #050f45; font-weight: 800; line-height: 34px; text-align: center; }
 .servicio-reunion .reunion-nota { margin-top: 20px; font-size: 16px; }
 @media (max-width: 991px) { .reservadas { grid-template-columns: 1fr; } }
+.servicio-rumbo { margin-top: 70px; }
