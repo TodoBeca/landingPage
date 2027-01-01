@@ -1,4 +1,4 @@
-// Filtros de la home donde se escribe: país, región, nacionalidad, área y tipo de beca.
+// Filtros de la home donde se escribe: país, región, área y tipo de beca.
 // fetchBecas.js sigue armando las listas (un .dropdown-item por opción, con su clic);
 // acá solo se filtra lo que se ve, se maneja el teclado y se muestra el total.
 (function () {
@@ -112,7 +112,6 @@
     ["buscadorPaises", "dropdownPaises", "selected-paises", "No se encontró ningún país", "totalPaises", "destinos para elegir"],
     ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile", "destinos para elegir"],
     ["buscadorRegion", "dropdownRegion", "selected-region", "No se encontró ninguna región"],
-    ["buscadorNacPostulante", "dropdownNacPostulante", "selected-nacPostulante", "No se encontró ningún país"],
     ["buscadorArea", "dropdownArea", "selected-area", "No se encontró. Probá con otra palabra", "totalCarreras", "carreras y especialidades"],
     ["buscadorTipoBeca", "dropdownTipoBeca", "selected-tipoBeca", "No se encontró ningún tipo de beca"],
   ].forEach(([input, menu, elegidos, vacio, total, unidad]) =>

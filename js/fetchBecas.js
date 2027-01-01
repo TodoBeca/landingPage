@@ -453,10 +453,6 @@ function filtrarBecas() {
     document.querySelectorAll("#selected-paises-mobile .badge-item")
   ).map((badge) => badge.getAttribute("data-pais"));
 
-  const selectedNacPostulante = Array.from(
-    document.querySelectorAll("#selected-nacPostulante .badge-item")
-  ).map((badge) => badge.getAttribute("data-nacionalidad"));
-
   const selectedArea = Array.from(
     document.querySelectorAll("#selected-area .badge-item")
   ).map((badge) => badge.getAttribute("data-area"));
@@ -510,17 +506,6 @@ function filtrarBecas() {
         Array.isArray(beca.paisDestino)
           ? beca.paisDestino.includes(pais)
           : beca.paisDestino === pais
-      )
-    ) {
-      return false;
-    }
-
-    if (
-      selectedNacPostulante.length > 0 &&
-      !selectedNacPostulante.some((nac) =>
-        Array.isArray(beca.paisPostulante)
-          ? beca.paisPostulante.includes(nac)
-          : beca.paisPostulante === nac
       )
     ) {
       return false;
@@ -648,12 +633,6 @@ async function fetchBecas() {
     const selectedPaisesContainerMobile = document.getElementById(
       "selected-paises-mobile"
     );
-    const dropdownNacPostulante = document.getElementById(
-      "dropdownNacPostulante"
-    );
-    const selectedNacPostulanteContainer = document.getElementById(
-      "selected-nacPostulante"
-    );
     const dropdownArea = document.getElementById("dropdownArea");
     const selectedAreaContainer = document.getElementById("selected-area");
     const dropdownTipoBeca = document.getElementById("dropdownTipoBeca");
@@ -667,8 +646,6 @@ async function fetchBecas() {
     selectedPaisesContainer.innerHTML = "";
     dropdownPaisesMobile.innerHTML = "";
     selectedPaisesContainerMobile.innerHTML = "";
-    dropdownNacPostulante.innerHTML = "";
-    selectedNacPostulanteContainer.innerHTML = "";
     dropdownArea.innerHTML = "";
     selectedAreaContainer.innerHTML = "";
     dropdownTipoBeca.innerHTML = "";
@@ -694,12 +671,6 @@ async function fetchBecas() {
           .filter(Boolean)
       ),
     ].sort((a, b) => a.localeCompare(b));
-
-    const nacionalidades = [
-      ...new Set(becas.flatMap((beca) => beca.paisPostulante || [])),
-    ]
-      .filter((pais) => AMERICA.has(pais))
-      .sort((a, b) => a.localeCompare(b));
 
     const tiposBeca = [
       ...new Set(becas.map((beca) => beca.tipoBeca).filter(Boolean)),
@@ -745,24 +716,6 @@ async function fetchBecas() {
       });
 
       dropdownPaisesMobile.appendChild(dropdownItem);
-    });
-
-    nacionalidades.forEach((nacionalidad) => {
-      const dropdownItem = document.createElement("a");
-      dropdownItem.classList.add("dropdown-item");
-      dropdownItem.href = "#";
-      dropdownItem.textContent = nacionalidad;
-
-      dropdownItem.addEventListener("click", function (e) {
-        e.preventDefault();
-        agregarBadge(
-          nacionalidad,
-          selectedNacPostulanteContainer,
-          "nacionalidad"
-        );
-      });
-
-      dropdownNacPostulante.appendChild(dropdownItem);
     });
 
     // Cada carrera seguida de sus especialidades, que aparecen recién al escribir

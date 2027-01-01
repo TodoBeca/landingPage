@@ -55,4 +55,4 @@
 .solo-completa { margin: 20px 0 0; }
 .solo-completa small { display: block; margin-top: 1px; color: #56606e; font-size: 13.5px; font-weight: 400; }
 /* Con cuenta la columna es más alta que la pantalla: si quedara fija, no se llegaría al final */
-@media (min-width: 992px) and (max-height: 1040px) { .filter-container:has(#filtro.normal) { position: static; } }
+@media (min-width: 992px) and (max-height: 940px) { .filter-container:has(#filtro.normal) { position: static; } }
