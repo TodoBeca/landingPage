@@ -54,6 +54,14 @@
     },
     "api/avisos.js": {
       "maxDuration": 60
+    },
+    "api/compartir.js": {
+      "maxDuration": 15,
+      "includeFiles": "templateBeca.html"
+    },
+    "api/imagen.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "{fonts/og/*,data/paises.json,images/banderas/*,js/banderas.js,js/silueta.js}"
     }
   },
   "crons": [

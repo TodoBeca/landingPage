@@ -1,5 +1,7 @@
 // En qué orden aparecen las becas al entrar, antes de que la persona elija otro.
-// Primero las exclusivas (campo "destacada", se marca en el panel); después, de más a menos competencia, que son las más convocantes.
+// Primero las exclusivas (campo "destacada", se marca en el panel). Después se alternan niveles de competencia:
+// una muy convocante y enseguida otras más alcanzables, para que nadie sienta que no tiene chances.
+const RITMO = [5, 3, 4, 2, 4, 3, 5, 3]; // niveles de competencia, en el orden en que aparecen
 const NIVEL_CONVOCA = { Maestría: 3, Grado: 2, Posgrado: 2, Doctorado: 1 };
 const CONOCIDAS = /fulbright|chevening|daad|erasmus mundus|eiffel|gates|rhodes|schwarzman|knight-hennessy|clarendon|commonwealth|carolina|global korea|\bmext\b|stipendium|harvard|oxford|cambridge|stanford|\byale\b|\bmit\b/i;
 
@@ -22,22 +24,29 @@ const programa = (beca) =>
   /erasmus mundus/i.test(beca.nombreBeca) ? "erasmus" : /\bCSC\b/.test(beca.nombreBeca) ? "csc" : beca.entidadBecaria || beca.nombreBeca;
 
 function ordenInicial(becas) {
-  const nivel = (b) => (b.destacada ? 10 : Number(b.dificultad) || 0);
-  const lista = becas
-    .map((beca) => ({ beca, nivel: nivel(beca), puntos: convoca(beca), programa: programa(beca), pais: [].concat(beca.paisDestino)[0] }))
-    .sort((a, b) => b.nivel - a.nivel || b.puntos - a.puntos);
-  // En las primeras páginas se alternan programas y países, sin salir del nivel
-  const salida = [];
-  while (salida.length < 40 && lista.length) {
+  const mejores = (a, b) => b.puntos - a.puntos;
+  const lista = becas.map((beca) => ({ beca, puntos: convoca(beca), programa: programa(beca), pais: [].concat(beca.paisDestino)[0] }));
+  const salida = lista.filter((x) => x.beca.destacada).sort(mejores);
+  const porNivel = new Map();
+  lista.filter((x) => !x.beca.destacada).sort(mejores).forEach((x) => {
+    const n = Number(x.beca.dificultad) || 3;
+    porNivel.set(n, [...(porNivel.get(n) || []), x]);
+  });
+  for (let turno = 0; porNivel.size; turno++) {
+    const pedido = RITMO[turno % RITMO.length];
+    // Si de ese nivel ya no quedan, el más parecido
+    const nivel = [...porNivel.keys()].sort((a, b) => Math.abs(a - pedido) - Math.abs(b - pedido) || a - b)[0];
+    const quedan = porNivel.get(nivel);
+    // Dentro del nivel se alternan programas y países
     const cerca = salida.slice(-8);
     let mejor = 0;
     let max = -Infinity;
-    for (let i = 0; i < lista.length && lista[i].nivel === lista[0].nivel; i++) {
-      const x = lista[i];
+    quedan.forEach((x, i) => {
       const valor = x.puntos - 4 * cerca.filter((c) => c.programa === x.programa).length - 2 * cerca.filter((c) => c.pais === x.pais).length;
       if (valor > max) [mejor, max] = [i, valor];
-    }
-    salida.push(lista.splice(mejor, 1)[0]);
+    });
+    salida.push(quedan.splice(mejor, 1)[0]);
+    if (!quedan.length) porNivel.delete(nivel);
   }
-  return [...salida, ...lista].map((x) => x.beca);
+  return salida.map((x) => x.beca);
 }

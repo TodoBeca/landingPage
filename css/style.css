@@ -1979,7 +1979,6 @@ input:checked ~ .slider {
 }
 
 .cardBeca {
-  font-family: Arial, sans-serif;
   position: relative;
   flex: 1 1 calc(25% - 16px);
   max-width: 240px;

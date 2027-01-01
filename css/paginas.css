@@ -112,5 +112,9 @@
 @media (max-width: 1199px) { .mentores-lista { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 575px) { .mentores-lista { grid-template-columns: 1fr; } }
 .mentores-lista .persona-letras { width: 104px; height: 104px; }
-.mentores-lista small { margin-top: auto; padding: 4px 12px; border-radius: 12px; background: #fdf3dc; color: #7a5608; font-size: 13px; font-weight: 600; }
 .mentores-lista article p:last-of-type { margin-bottom: 18px; }
+
+.mentores-lista[hidden] { display: none; }
+.mentores-sumate { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 760px; margin: 40px auto 0; padding: 28px 32px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
+.mentores-sumate .servicio-boton { flex: none; }
+@media (max-width: 767px) { .mentores-sumate { flex-direction: column; align-items: flex-start; padding: 24px 22px; } }

@@ -16,3 +16,7 @@ const sigueAbierta = (beca) =>
 const esTodaEuropa = (beca) =>
   new Set([].concat(beca.paisDestino || [])).size > 30 &&
   [].concat(beca.regionDestino).includes("Europa");
+
+// Los países de una beca para contar cuántas tiene cada uno. Las de toda Europa no se le
+// suman a cada país: si no, el Vaticano figuraría con las mismas que Austria.
+const paisesPropios = (beca) => (esTodaEuropa(beca) ? [] : [...new Set([].concat(beca.paisDestino || []).filter(Boolean))]);

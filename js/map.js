@@ -29,23 +29,22 @@
 
   const tactil = window.matchMedia("(pointer: coarse)").matches;
   let mapa;
-  let conteo = {};
+  let conteo = {}; // becas propias de cada país
+  let europeas = {}; // programas para toda Europa, en los países que incluyen
 
   const color = (n) =>
     (NIVELES.find((nivel) => n >= nivel.desde) || { color: SIN_BECAS }).color;
 
   const etiqueta = (nombre) => {
-    const n = conteo[nombre];
-    return `<strong>${nombre}</strong><br>${n} ${n === 1 ? "beca" : "becas"}`;
+    const n = conteo[nombre] || 0;
+    const e = europeas[nombre] || 0;
+    const propias = n ? `<br>${n} ${n === 1 ? "beca" : "becas"}` : "";
+    return `<strong>${nombre}</strong>${propias}${e ? `<br>${n ? "y " : ""}${e} ${e === 1 ? "programa" : "programas"} para toda Europa` : ""}`;
   };
 
-  function contarPorPais(becas) {
+  function contarPorPais(becas, paisesDe) {
     const total = {};
-    becas.filter(sigueAbierta).forEach((beca) => {
-      [].concat(beca.paisDestino).forEach((pais) => {
-        if (pais) total[pais] = (total[pais] || 0) + 1;
-      });
-    });
+    becas.forEach((beca) => paisesDe(beca).forEach((pais) => (total[pais] = (total[pais] || 0) + 1)));
     return total;
   }
 
@@ -81,7 +80,7 @@
     formas.eachLayer((capa) => {
       const nombre = capa.feature.properties.n;
       const n = conteo[nombre];
-      if (!n) return;
+      if (!n && !europeas[nombre]) return;
       ubicados.add(nombre);
       const estilo = { fillColor: color(n), color: "#fff", weight: 0.7 };
       capa.setStyle({ ...estilo, interactive: true });
@@ -91,7 +90,7 @@
     });
 
     Object.keys(PUNTOS_EXTRA).forEach((nombre) => {
-      if (!conteo[nombre]) return;
+      if (!conteo[nombre] && !europeas[nombre]) return;
       ubicados.add(nombre);
       agregarPunto(nombre, PUNTOS_EXTRA[nombre], puntos);
     });
@@ -175,7 +174,9 @@
       crearControles();
       contenedor.appendChild(aviso);
 
-      conteo = contarPorPais(await becasPromesa);
+      const abiertas = (await becasPromesa).filter(sigueAbierta);
+      conteo = contarPorPais(abiertas, paisesPropios);
+      europeas = contarPorPais(abiertas.filter(esTodaEuropa), (b) => [...new Set(b.paisDestino.filter(Boolean))]);
       pintar(formas, puntos);
       aviso.remove();
     } catch (error) {

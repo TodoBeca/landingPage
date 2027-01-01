@@ -23,48 +23,15 @@
 
   // ---------- La silueta, con las mismas formas del mapa de la portada ----------
 
-  const caja = (anillo) => {
-    const x = anillo.map((c) => c[0]), y = anillo.map((c) => c[1]);
-    return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
-  };
   function silueta(geometria, clase) {
-    if (!geometria) return null;
-    const partes = (geometria.type === "Polygon" ? [geometria.coordinates] : geometria.coordinates)
-      .map((p) => ({ anillo: p[0], b: caja(p[0]) }))
-      .map((p) => ({ ...p, area: (p.b[2] - p.b[0]) * (p.b[3] - p.b[1]) }))
-      .sort((a, b) => b.area - a.area);
-    if (partes[0].anillo.length < 10) return null; // países muy chicos: el dibujo es un triángulo
-    // Se suman las partes cercanas a la principal. Los territorios lejanos (Guayana Francesa,
-    // Hawái, Canarias) achicarían todo lo demás.
-    const cerca = [partes[0]];
-    let t = partes[0].b;
-    let resto = partes.slice(1);
-    const esEEUU = t[0] < -120 && t[0] > -128 && t[2] > -70; // sin Alaska
-    for (let sumo = true; sumo; ) {
-      sumo = false;
-      const lado = Math.max(t[2] - t[0], t[3] - t[1]);
-      resto = resto.filter((p) => {
-        const { b } = p;
-        const hueco = Math.max(b[0] - t[2], t[0] - b[2], b[1] - t[3], t[1] - b[3], 0);
-        if (hueco > lado * (p.area > partes[0].area * 0.08 ? 0.5 : 0.1) || (esEEUU && b[2] < -128)) return true;
-        cerca.push(p);
-        t = [Math.min(t[0], b[0]), Math.min(t[1], b[1]), Math.max(t[2], b[2]), Math.max(t[3], b[3])];
-        sumo = true;
-        return false;
-      });
-    }
-    const k = Math.cos((((t[1] + t[3]) / 2) * Math.PI) / 180);
-    const ancho = (t[2] - t[0]) * k, alto = t[3] - t[1];
-    const e = 100 / Math.max(ancho, alto);
-    const d = cerca
-      .map(({ anillo }) => `M${anillo.map(([x, y]) => `${((x - t[0]) * k * e).toFixed(1)} ${((t[3] - y) * e).toFixed(1)}`).join("L")}Z`)
-      .join("");
+    const trazo = trazoPais(geometria);
+    if (!trazo) return null;
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", `0 0 ${(ancho * e).toFixed(1)} ${(alto * e).toFixed(1)}`);
+    svg.setAttribute("viewBox", `0 0 ${trazo.ancho.toFixed(1)} ${trazo.alto.toFixed(1)}`);
     svg.setAttribute("class", clase);
     svg.setAttribute("aria-hidden", "true");
     const camino = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    camino.setAttribute("d", d);
+    camino.setAttribute("d", trazo.d);
     svg.append(camino);
     return svg;
   }
@@ -101,13 +68,20 @@
   const direccion = (p) => `/Informes.html?pais=${encodeURIComponent(p.slug)}`;
   const cuantas = (n) => (n === 1 ? "1 beca abierta" : `${n} becas abiertas`);
 
+  function nombreConBandera(etiqueta, nombre) {
+    const e = crear(etiqueta, "", nombre);
+    e.insertAdjacentHTML("afterbegin", banderaHtml(nombre));
+    return e;
+  }
+
   function tarjeta(p) {
     const a = crear("a", "pais");
     a.href = direccion(p);
     const marco = crear("span", "pais-forma");
     marco.append(silueta(p.forma, "silueta") || icono("fa-earth-americas"));
     const texto = crear("span", "pais-texto");
-    texto.append(crear("strong", "", p.nombre));
+    texto.append(nombreConBandera("strong", p.nombre));
+    if (!p.becas.length && p.europeas.length) texto.append(crear("span", "", "Programas para toda Europa"));
     if (p.becas.length) texto.append(crear("span", "pais-becas", cuantas(p.becas.length)));
     if (p.costo.total) texto.append(crear("span", "", `Vivir: desde USD ${miles(p.costo.total[0])} por mes`));
     a.append(marco, texto);
@@ -288,7 +262,7 @@
 
     const tapa = crear("header", "tapa");
     const t = crear("div");
-    const h1 = crear("h1", "", p.nombre);
+    const h1 = nombreConBandera("h1", p.nombre);
     h1.tabIndex = -1;
     t.append(crear("p", "tapa-region", `Estudiar en ${g.region || p.nombre}`), h1);
     const datos = crear("ul", "tapa-datos");
@@ -299,11 +273,13 @@
       datos.append(li);
     });
     t.append(datos);
-    if (n) {
-      const boton = crear("button", "tapa-boton", n === 1 ? "Ver la beca abierta" : `Ver las ${n} becas abiertas`);
+    const e = p.europeas.length;
+    if (n || e) {
+      const boton = crear("button", "tapa-boton", n + e === 1 ? "Ver la beca abierta" : `Ver las ${n + e} becas abiertas`);
       boton.type = "button";
       boton.onclick = () => verBecas(p);
       t.append(boton);
+      if (e) t.append(crear("p", "tapa-nota", n ? `${n} en ${p.nombre} y ${e} para toda Europa` : `Son programas para toda Europa. Fijate en cada uno si incluye ${p.nombre}.`));
     }
     tapa.append(t);
     const forma = silueta(p.forma, "silueta");
@@ -336,10 +312,10 @@
     if (claves.children.length) partes.push(claves);
     partes.push(bloques);
 
-    if (n) {
+    if (n || e) {
       const s = crear("section", "cierran");
-      s.append(crear("h2", "", n === 1 ? "La beca abierta" : "Las que cierran antes"));
-      [...p.becas].sort((a, b) => (a.fechaFinAplicacion || "9").localeCompare(b.fechaFinAplicacion || "9")).slice(0, 3).forEach((b) => {
+      s.append(crear("h2", "", n + e === 1 ? "La beca abierta" : "Las que cierran antes"));
+      [...(n ? p.becas : p.europeas)].sort((a, b) => (a.fechaFinAplicacion || "9").localeCompare(b.fechaFinAplicacion || "9")).slice(0, 3).forEach((b) => {
         const a = crear("a", "fila-beca");
         a.href = b.slug ? `/${b.slug}` : `/templateBeca.html?id=${encodeURIComponent(b._id)}`;
         const cierre = b.fechaFinAplicacion?.slice(0, 10).split("-").reverse().join("/");
@@ -388,8 +364,9 @@
     const forma = new Map(formas.features.map((f) => [f.properties.n, f.geometry]));
     const abiertas = new Map();
     becas.filter(sigueAbierta).forEach((b) =>
-      new Set([].concat(b.paisDestino || [])).forEach((n) => abiertas.set(n, [...(abiertas.get(n) || []), b]))
+      paisesPropios(b).forEach((n) => abiertas.set(n, [...(abiertas.get(n) || []), b]))
     );
+    const europeas = becas.filter((b) => sigueAbierta(b) && esTodaEuropa(b));
     paises = lista.map((info) => ({
       info,
       nombre: info.nombre,
@@ -397,6 +374,7 @@
       region: info.ficha_general_pais?.region,
       forma: forma.get(info.nombre),
       becas: abiertas.get(info.nombre) || [],
+      europeas: europeas.filter((b) => b.paisDestino.includes(info.nombre)),
       costo: costo(info),
     }));
     $("cantidad-paises").textContent = paises.length;

@@ -22,6 +22,7 @@ function portadaBeca(beca) {
   portada.innerHTML = `<i class="fa-solid ${icono}" aria-hidden="true"></i><span class="portada-tipo"></span><span class="portada-destino"></span>`;
   portada.querySelector(".portada-tipo").textContent = beca.tipoBeca || "Beca";
   portada.querySelector(".portada-destino").textContent = destino;
+  portada.querySelector(".portada-destino").insertAdjacentHTML("afterbegin", banderaHtml(destino));
   return portada.outerHTML;
 }
 

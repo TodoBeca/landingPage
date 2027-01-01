@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", async function () {
   // El id viene del listado, o queda guardado en el historial al recargar
   const becaId =
     new URLSearchParams(window.location.search).get("id") ||
-    window.history.state?.becaId;
+    window.history.state?.becaId ||
+    document.querySelector('meta[name="beca-id"]')?.content; // lo pone api/compartir.js
   const porNombre = /^[a-z0-9-]+$/.test(slug);
 
   document.getElementById("beca-nombre").textContent = "Cargando la beca…";

@@ -14,14 +14,32 @@ function obtenerDescripcionDificultad(dificultad) {
   return niveles[dificultad] || { texto: "No especificado", iconos: "" };
 }
 
+// Los dos datos que más se preguntan: si llega con el tiempo y qué paga la beca
+function cuantoFalta(beca) {
+  const cierre = (beca.fechaFinAplicacion || "").slice(0, 10);
+  if (!cierre) return "Sin fecha de cierre fija";
+  const dias = Math.round((Date.parse(cierre) - Date.parse(hoyArgentina())) / 864e5);
+  return dias <= 0 ? "Cierra hoy" : dias === 1 ? "Cierra mañana" : `Faltan ${dias} días`;
+}
+
+function loQueCubre(beca) {
+  const c = beca.cobertura || {};
+  const texto =
+    c.matricula && c.estipendio ? "Matrícula y gastos"
+    : c.matricula ? "Cubre la matrícula"
+    : c.estipendio ? "Cubre tus gastos"
+    : c.alojamiento ? "Cubre el alojamiento"
+    : c.pasajes ? "Cubre los pasajes"
+    : "";
+  return texto ? `<i class="fa-solid fa-circle-check" aria-hidden="true"></i>${texto}` : "Consultá qué cubre";
+}
+
 // Tarjeta de una beca, igual en computadora y celular
 function cardBeca(beca, ReqMeet) {
   const dificultadInfo = obtenerDescripcionDificultad(beca.dificultad);
 
   return `
-<a href="/templateBeca.html?id=${
-    beca._id
-  }" class="d-block text-decoration-none text-dark">
+<a href="${beca.slug ? `/${beca.slug}` : `/templateBeca.html?id=${beca._id}`}" class="d-block text-decoration-none text-dark">
   <div class="cardBeca">
     <div class="card-inner">
       <div class="card-front">
@@ -35,19 +53,11 @@ function cardBeca(beca, ReqMeet) {
               beca.destacada ? '<span class="cardBeca-exclusiva">★ Exclusiva</span>' : ""
             }
           </div>
-          <p class="card-country text-secondary">${
-            esTodaEuropa(beca)
-              ? "Varios países"
-              : [].concat(beca.regionDestino).length > 1
-              ? "Varias regiones"
-              : [].concat(beca.regionDestino)[0] || ""
-          }</p>
+          <p class="card-country text-secondary">${cuantoFalta(beca)}</p>
           <h6 class="card-title text-primary font-weight-bold" title="${beca.nombreBeca.replace(/"/g, "&quot;")}">${
             beca.nombreBeca
           }</h6>
-          <p class="card-type text-secondary m-0 mt-2 font-weight-bold">${
-            beca.tipoBeca || "No especificado"
-          }</p>
+          <p class="card-type m-0 mt-2">${loQueCubre(beca)}</p>
           <p class="card-difficulty m-0 mt-2">
             <span class="difficulty-icons">${dificultadInfo.iconos}</span>
             <span class="difficulty-text">Competencia ${
