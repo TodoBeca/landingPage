@@ -1,17 +1,17 @@
-// Portada de las becas: país de destino y tipo de beca,
-// con un color y un ícono según el tipo.
+// Portada de las becas: país de destino y tipo de beca, con un color según el tipo
+// y el logo de TodoBeca® de fondo, igual en todas.
 const PORTADAS = {
-  Grado: ["grado", "fa-graduation-cap"],
-  Maestría: ["maestria", "fa-building-columns"],
-  Posgrado: ["maestria", "fa-building-columns"],
-  Doctorado: ["doctorado", "fa-book-open"],
-  Posdoctorado: ["posdoctorado", "fa-atom"],
-  "Estancia de investigación": ["investigacion", "fa-microscope"],
-  "Fondos para investigación": ["investigacion", "fa-flask"],
+  Grado: "grado",
+  Maestría: "maestria",
+  Posgrado: "maestria",
+  Doctorado: "doctorado",
+  Posdoctorado: "posdoctorado",
+  "Estancia de investigación": "investigacion",
+  "Fondos para investigación": "investigacion",
 };
 
 function portadaBeca(beca) {
-  const [color, icono] = PORTADAS[beca.tipoBeca] || PORTADAS["Maestría"];
+  const color = PORTADAS[beca.tipoBeca] || PORTADAS["Maestría"];
   const paises = [].concat(beca.paisDestino || []).filter(Boolean);
   const destino = esTodaEuropa(beca)
     ? "Europa"
@@ -19,7 +19,7 @@ function portadaBeca(beca) {
 
   const portada = document.createElement("div");
   portada.className = `portada portada-${color}`;
-  portada.innerHTML = `<i class="fa-solid ${icono}" aria-hidden="true"></i><span class="portada-tipo"></span><span class="portada-destino"></span>`;
+  portada.innerHTML = `<img class="portada-logo" src="/images/logo-blanco.png" alt="" /><span class="portada-tipo"></span><span class="portada-destino"></span>`;
   portada.querySelector(".portada-tipo").textContent = beca.tipoBeca || "Beca";
   portada.querySelector(".portada-destino").textContent = destino;
   portada.querySelector(".portada-destino").insertAdjacentHTML("afterbegin", banderaHtml(destino));
