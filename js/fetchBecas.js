@@ -162,11 +162,11 @@ function mostrarBecasFiltradas() {
   let grupo = null;
   becasPagina.forEach((beca) => {
     if (areasElegidas.length > 0) {
-      const nivel = cercaniaArea(beca, areasElegidas);
+      const nivel = cercaniaFiltro(beca, areasElegidas);
       if (nivel !== grupo) {
         grupo = nivel;
         const delGrupo = becasFiltradas.filter(
-          (b) => cercaniaArea(b, areasElegidas) === nivel
+          (b) => cercaniaFiltro(b, areasElegidas) === nivel
         );
         if (paginaActual === 1 && nivel > 1 && !container.children.length) {
           const aviso = document.createElement("p");
@@ -174,7 +174,7 @@ function mostrarBecasFiltradas() {
           aviso.textContent = `Hoy no hay becas específicas de ${areasElegidas.join(" ni ")}, pero estas también pueden servirte.`;
           container.appendChild(aviso);
         }
-        container.appendChild(tituloGrupoArea(nivel, delGrupo, areasElegidas));
+        container.appendChild(tituloGrupoFiltro(nivel, delGrupo, areasElegidas));
       }
     }
 
@@ -501,7 +501,7 @@ function filtrarBecas() {
       return false;
     }
 
-    if (selectedArea.length > 0 && !cercaniaArea(beca, selectedArea)) {
+    if (selectedArea.length > 0 && !cercaniaFiltro(beca, selectedArea)) {
       return false;
     }
 
@@ -528,7 +528,7 @@ function filtrarBecas() {
   becasFiltradas.sort((a, b) => {
     // Primero las del área elegida, después las cercanas y al final las abiertas
     if (selectedArea.length > 0) {
-      const dif = cercaniaArea(a, selectedArea) - cercaniaArea(b, selectedArea);
+      const dif = cercaniaFiltro(a, selectedArea) - cercaniaFiltro(b, selectedArea);
       if (dif) return dif;
     }
 
@@ -726,12 +726,19 @@ async function fetchBecas() {
       dropdownNacPostulante.appendChild(dropdownItem);
     });
 
-    CARRERAS.forEach(({ nombre: area, otras }) => {
+    // Cada carrera seguida de sus especialidades, que aparecen recién al escribir
+    const carrerasYEspecialidades = CARRERAS.flatMap((c) => [
+      c,
+      ...ESPECIALIDADES.filter((e) => e.carrera === c.nombre),
+    ]);
+    carrerasYEspecialidades.forEach(({ nombre: area, otras, carrera }) => {
       const dropdownItem = document.createElement("a");
       dropdownItem.classList.add("dropdown-item");
       dropdownItem.href = "#";
       dropdownItem.textContent = area;
-      dropdownItem.dataset.buscar = `${area} ${otras}`;
+      dropdownItem.dataset.buscar = `${area} ${otras} ${carrera || ""}`;
+      if (carrera) dropdownItem.dataset.de = carrera;
+      if (carrera && !area.startsWith(carrera)) dropdownItem.dataset.rotulo = carrera;
 
       dropdownItem.addEventListener("click", function (e) {
         e.preventDefault();

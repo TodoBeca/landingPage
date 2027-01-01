@@ -49,3 +49,4 @@
 @media (max-width: 575px) {
   .filter-container { padding: 22px 18px; }
 }
+.filtro .dropdown-item[data-rotulo]::after { content: attr(data-rotulo); display: block; color: #7a8391; font-size: 13px; }

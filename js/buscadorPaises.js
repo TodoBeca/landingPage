@@ -36,6 +36,8 @@
       items().forEach((item) => {
         item.hidden =
           yaElegidos.includes(item.textContent) ||
+          // Las especialidades, recién cuando se escribe
+          (!buscado && !!item.dataset.de) ||
           // Coincide con el comienzo de alguna palabra
           !` ${normalizar(item.dataset.buscar || item.textContent).replace(/[,(-]/g, " ")}`.includes(` ${buscado}`);
       });
@@ -111,7 +113,7 @@
     ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile"],
     ["buscadorRegion", "dropdownRegion", "selected-region", "No se encontró ninguna región"],
     ["buscadorNacPostulante", "dropdownNacPostulante", "selected-nacPostulante", "No se encontró ningún país"],
-    ["buscadorArea", "dropdownArea", "selected-area", "No se encontró. Probá con otra palabra", "totalCarreras", "carreras para elegir"],
+    ["buscadorArea", "dropdownArea", "selected-area", "No se encontró. Probá con otra palabra", "totalCarreras", "carreras y especialidades"],
     ["buscadorTipoBeca", "dropdownTipoBeca", "selected-tipoBeca", "No se encontró ningún tipo de beca"],
   ].forEach(([input, menu, elegidos, vacio, total, unidad]) =>
     iniciar({

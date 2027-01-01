@@ -25,7 +25,7 @@ function showMobilePopup() {
     <div class="row align-items-center justify-content-center register-card" style="width: 100%;">
       <div class="col-md-8 mx-auto" data-aos="fade-up" data-aos-delay="500">
         <div class="card p-5 shadow-lg bg-white rounded text-center">
-          <h2 class="mb-3">Bienvenido a TodoBeca.com</h2>
+          <h2 class="mb-3">Bienvenido a TodoBeca®</h2>
           <p class="text-primary mb-4">
             Para una mejor experiencia, por favor, abre nuestra página web en una computadora o tablet.
           </p>
