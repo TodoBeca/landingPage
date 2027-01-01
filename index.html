@@ -365,6 +365,11 @@
               <div id="selected-area" class="selected-items-container"></div>
             </div>
 
+            <label class="solo-cumplo solo-completa" for="filtroCompleta">
+              <span>Solo cobertura completa<small>Matrícula y dinero para vivir</small></span>
+              <input type="checkbox" id="filtroCompleta" />
+            </label>
+
             <button
               type="button"
               class="mas-filtros"
@@ -406,6 +411,15 @@
                     <div class="dropdown-menu" id="dropdownTipoBeca"></div>
                   </div>
                   <div id="selected-tipoBeca" class="selected-items-container"></div>
+                </div>
+                <div class="filtro">
+                  <label id="rotulo-cierre">Cuándo cierra</label>
+                  <div class="fichas-cierre" id="filtroCierre" role="group" aria-labelledby="rotulo-cierre">
+                    <button type="button" data-cierre="mes" aria-pressed="false">Hasta 1 mes</button>
+                    <button type="button" data-cierre="trimestre" aria-pressed="false">1 a 3 meses</button>
+                    <button type="button" data-cierre="despues" aria-pressed="false">Más adelante</button>
+                    <button type="button" data-cierre="sin" aria-pressed="false">Sin fecha</button>
+                  </div>
                 </div>
                 <div class="filtro">
                   <label for="buscadorRegion">Región de destino</label>

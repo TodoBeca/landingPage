@@ -40,14 +40,14 @@ const medicion = (function () {
   const PAGINAS = { "/": "inicio", "/index.html": "inicio", "/quienes-somos": "quienes-somos", "/Informes.html": "informes", "/FAQ.html": "faq", "/asesoramiento.html": "asesoramiento", "/register.html": "registro" };
   if (PAGINAS[location.pathname]) mandar("pagina", PAGINAS[location.pathname]);
 
-  // Qué país o carrera se buscó en el filtro: cada uno se cuenta una vez por página abierta
+  // Qué país, carrera o cobertura se buscó en el filtro: cada uno se cuenta una vez por página abierta
   const buscadas = new Set();
 
   return {
     busqueda(tipo, valor) {
-      if (!["pais", "area"].includes(tipo) || buscadas.has(tipo + valor)) return;
+      if (!["pais", "area", "cobertura"].includes(tipo) || buscadas.has(tipo + valor)) return;
       buscadas.add(tipo + valor);
-      mandar(tipo === "pais" ? "busca_pais" : "busca_carrera", valor);
+      mandar({ pais: "busca_pais", area: "busca_carrera", cobertura: "busca_cobertura" }[tipo], valor);
     },
     beca(id) {
       mandar("pagina", "beca");
