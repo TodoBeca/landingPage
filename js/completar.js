@@ -310,6 +310,12 @@
 
     if (!lecturas.length) return pasoBusco();
 
+    if (!p.residenceCountry)
+      preguntar('<label class="campo">¿En qué país vivís? <small>opcional</small><input type="text" class="form-control" name="residenceCountry" list="paises" placeholder="Escribí el país" autocomplete="off" /></label>', (d, c) => {
+        const pais = d.querySelector("input").value.trim();
+        if (pais) personal(c).residenceCountry = paisDeLista(pais) || pais;
+      });
+
     // El promedio solo se pide si ya hay que contestar otra cosa
     const orden = TITULOS.map(([v]) => v);
     const universitarios = estudios.map((e, i) => ({ e, i })).filter(({ e }) => e.degree !== "Secundario").sort((a, b) => orden.indexOf(b.e.degree) - orden.indexOf(a.e.degree));

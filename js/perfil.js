@@ -285,6 +285,10 @@ const perfilOrden = (function () {
     opcional("documentos", algo(s.recommendationLetters, s.homeUniversitySupport, s.destinationAdmission, s.economicVulnerability));
     opcional("experiencia", usuario.experience?.length);
     opcional("redes", algo(r.linkedin, r.web, r.orcid, r.instagram, r.twitter, s.motivation));
+    const sumados = ["documentos", "experiencia", "redes"].filter((x) => $(`parte-${x}`).querySelector(".estado").textContent === "Listo").length;
+    const grupo = document.querySelector("#grupo-destacarte > summary .estado");
+    grupo.textContent = sumados ? `${sumados} de 3` : "Opcional";
+    grupo.classList.toggle("listo", sumados === 3);
     mostrarResultado(Object.values(f).filter((x) => !x).length);
     return f;
   }
@@ -330,6 +334,8 @@ const perfilOrden = (function () {
   function abrirParte(nombre) {
     const parte = $(`parte-${nombre}`);
     parte.open = true;
+    const grupo = parte.parentElement.closest("details");
+    if (grupo) grupo.open = true;
     const arriba = parte.getBoundingClientRect().top + window.pageYOffset - 110;
     window.scrollTo({ top: arriba, behavior: "smooth" });
   }
@@ -348,6 +354,7 @@ const perfilOrden = (function () {
           p.nationality = nacionalidad;
           const otra = p.additionalCitizenship;
           if (otra && !paisDeLista(otra)) return avisar("Elegí tu otra nacionalidad de la lista, o dejala vacía.", true);
+          p.residenceCountry = paisDeLista(p.residenceCountry) || p.residenceCountry;
           p.additionalCitizenship = otra ? [paisDeLista(otra)] : [];
         }
         const boton = form.querySelector("[type=submit]");
@@ -394,6 +401,23 @@ const perfilOrden = (function () {
     });
   }
 
+  // El cambio de la política de privacidad se avisa antes de que empiece a valer. Sacarlo en abril de 2027.
+  function avisarPrivacidad() {
+    const CLAVE = "privacidad-2027-01";
+    const aviso = $("aviso-privacidad");
+    try {
+      aviso.hidden = !!localStorage.getItem(CLAVE);
+    } catch {
+      aviso.hidden = false;
+    }
+    aviso.querySelector("button").onclick = () => {
+      aviso.hidden = true;
+      try {
+        localStorage.setItem(CLAVE, "1");
+      } catch {}
+    };
+  }
+
   // Sugerencias de universidades: la lista se baja una sola vez, al empezar a escribir
   function prepararUniversidades() {
     const input = document.querySelector('[data-lista="estudios"] [name="institution"]');
@@ -422,6 +446,7 @@ const perfilOrden = (function () {
     const primera = Object.keys(f).find((k) => f[k]);
     if (primera) $(`parte-${primera}`).open = true;
     perfilOrden.estaba = !primera;
+    avisarPrivacidad();
     $("perfil").hidden = false;
   });
 })();

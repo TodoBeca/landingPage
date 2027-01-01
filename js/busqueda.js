@@ -11,6 +11,14 @@ const REGIONES_BUSQUEDA = [
   "Europa", "América Latina", "América del Norte", "Asia", "Oceanía", "África", "Centroamérica y Caribe",
 ];
 
+const PARTES_PAGO = [
+  [0, "Nada: necesito una beca completa"],
+  [25, "Hasta el 25%"],
+  [50, "Hasta el 50%"],
+  [75, "Hasta el 75%"],
+  [100, "Todo, si la universidad me interesa"],
+];
+
 function crearBusqueda(caja, usuario) {
   const guardado = usuario.scholarshipProfile || {};
   const anio = new Date().getMonth() > 9 ? new Date().getFullYear() + 1 : new Date().getFullYear();
@@ -32,6 +40,8 @@ function crearBusqueda(caja, usuario) {
     <div class="pregunta-busqueda"><b>¿Qué te gustaría hacer?</b><div class="fichas" data-campo="tipos"></div></div>
     <div class="pregunta-busqueda"><b>¿Dónde?</b><div class="fichas" data-campo="regiones"></div></div>
     <div class="pregunta-busqueda"><b>¿Cuándo querés empezar?</b><div class="fichas" data-campo="cuando"></div></div>
+    <div class="pregunta-busqueda"><b>¿Qué parte de la cuota podrías o querrías pagar? <small>opcional</small></b>
+      <p>No cambia las becas que te mostramos. Nos ayuda a negociar mejores becas con las universidades.</p><div class="fichas" data-campo="pago"></div></div>
     <label class="tilde aviso-mail"><input type="checkbox" /><span>Avisame por mail cuando haya becas nuevas para mí<small>Como mucho, un mail por semana. Lo cortás cuando quieras.</small></span></label>`;
 
   const ficha = (valor, texto, elegida, alTocar) => {
@@ -74,6 +84,15 @@ function crearBusqueda(caja, usuario) {
       ficha(c, /^\d/.test(c) ? `En ${c}` : c, guardado.when === c, (b) =>
         [...grupo("cuando").children].forEach((x) => marcar(x, x === b))
       )
+    )
+  );
+  // Opcional: tocar de nuevo la elegida la saca
+  PARTES_PAGO.forEach(([valor, texto]) =>
+    grupo("pago").append(
+      ficha(String(valor), texto, guardado.payShare === valor, (b) => {
+        const estaba = marcada(b);
+        [...grupo("pago").children].forEach((x) => marcar(x, x === b && !estaba));
+      })
     )
   );
   const tilde = caja.querySelector(".aviso-mail input");
@@ -166,6 +185,7 @@ function crearBusqueda(caja, usuario) {
       scholarshipTypes: elegidos("tipos"),
       regionsOfInterest: elegidos("regiones"),
       when: elegidos("cuando")[0] || "",
+      payShare: elegidos("pago").length ? Number(elegidos("pago")[0]) : null,
       alerts: tilde.checked,
     }),
   };

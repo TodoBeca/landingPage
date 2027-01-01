@@ -153,6 +153,11 @@
             <h1 id="perfil-titulo">Tu perfil</h1>
             <p class="perfil-bajada" id="perfil-bajada"></p>
 
+            <div class="aviso-privacidad" id="aviso-privacidad" hidden>
+              <p>Desde el 15 de enero de 2027 vamos a hacer informes para universidades con totales y porcentajes. Nunca con tu nombre ni tus datos de contacto. <a href="/Privacidad.html#para-que">Ver el cambio</a></p>
+              <button type="button" class="enlace">Entendido</button>
+            </div>
+
             <section class="para-vos" id="para-vos" hidden>
               <h2>Becas para vos</h2>
               <p></p>
@@ -195,6 +200,9 @@
                     </label>
                     <label class="campo">Otra nacionalidad <small>opcional</small>
                       <input type="text" class="form-control" name="personalData.additionalCitizenship" list="paises" placeholder="Si tenés doble ciudadanía" autocomplete="off" />
+                    </label>
+                    <label class="campo">País donde vivís <small>opcional</small>
+                      <input type="text" class="form-control" name="personalData.residenceCountry" list="paises" placeholder="Escribí el país" autocomplete="off" />
                     </label>
                     <label class="campo">Ciudad donde vivís <small>opcional</small>
                       <input type="text" class="form-control" name="personalData.currentCity" autocomplete="address-level2" />
@@ -347,8 +355,9 @@
                 </div>
               </details>
 
-              <h2>Para destacarte</h2>
-              <p>Es opcional, pero suma mucho al armar tu postulación.</p>
+              <details class="parte grupo" id="grupo-destacarte">
+                <summary><span>Para destacarte<small>Opcional. Tu experiencia, tus avales y tu motivación: suman mucho en la postulación.</small></span><em class="estado"></em></summary>
+                <div class="parte-cuerpo">
               <details class="parte" id="parte-documentos">
                 <summary><span>Lo que algunas becas piden</span><em class="estado"></em></summary>
                 <div class="parte-cuerpo">
@@ -431,6 +440,8 @@
                   </div>
                   <div class="acciones"><button type="submit" class="servicio-boton">Guardar</button></div>
                 </form>
+                </div>
+              </details>
                 </div>
               </details>
             </section>

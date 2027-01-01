@@ -123,6 +123,7 @@ function agregarBadge(text, container, type) {
 
   container.appendChild(badge);
   filtrarBecas();
+  medicion.busqueda(type, text);
 }
 
 function mostrarBecasFiltradas() {

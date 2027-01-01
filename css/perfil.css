@@ -192,3 +192,15 @@
 .para-vos .corazon { top: 50%; right: 18px; transform: translateY(-50%); box-shadow: none; background: #f3f8f8; }
 .para-vos .acciones { margin-top: 18px; }
 .perfil-cv { margin-bottom: 34px; }
+
+/* "Para destacarte": tres partes dentro de una */
+.grupo { margin-top: 26px; }
+.grupo > summary small { display: block; margin-top: 2px; color: #56606e; font-size: 14px; font-weight: 400; line-height: 1.45; }
+.grupo > .parte-cuerpo > .parte:last-child { margin-bottom: 0; }
+.pregunta-busqueda p { margin: -4px 0 12px; font-size: 14px; font-weight: 400; line-height: 1.5; }
+
+/* Cambio en la política de privacidad */
+.aviso-privacidad { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; padding: 14px 20px; border-radius: 14px; background: #eef1f5; color: #2b3444; font-size: 15px; font-weight: 400; line-height: 1.5; }
+.aviso-privacidad a { color: #050f45; font-weight: 700; text-decoration: underline; }
+.aviso-privacidad p { flex: 1; margin: 0; }
+@media (max-width: 575px) { .aviso-privacidad { flex-direction: column; align-items: flex-start; gap: 8px; } }
