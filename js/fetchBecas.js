@@ -437,18 +437,9 @@ function tituloSinCobertura(cuantas) {
   return div;
 }
 
-function cuandoCierra(beca) {
-  const cierre = (beca.fechaFinAplicacion || "").slice(0, 10);
-  if (!cierre) return "sin";
-  const dias = (Date.parse(cierre) - Date.parse(hoyArgentina())) / 864e5;
-  return dias <= 31 ? "mes" : dias <= 92 ? "trimestre" : "despues";
-}
-const botonesCierre = [...document.querySelectorAll("#filtroCierre button")];
-
 function filtrarBecas() {
   paginaActual = 1;
   const completa = soloCompleta();
-  const cierres = botonesCierre.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.cierre);
 
   const selectedRegion = Array.from(
     document.querySelectorAll("#selected-region .badge-item")
@@ -547,7 +538,6 @@ function filtrarBecas() {
     }
 
     if (completa && !coberturaCompleta(beca)) return false;
-    if (cierres.length && !cierres.includes(cuandoCierra(beca))) return false;
 
     if (filtroCumpleRequisitos && usuario) {
       // Si falta un dato del perfil no se puede afirmar que cumple
@@ -583,7 +573,6 @@ function filtrarBecas() {
   document.getElementById("limpiar-filtros").hidden =
     !filtroCumpleRequisitos &&
     !completa &&
-    !cierres.length &&
     !document.querySelector("#filter-container-1 .badge-item");
 }
 
@@ -593,7 +582,6 @@ document.getElementById("limpiar-filtros").addEventListener("click", () => {
     .forEach((badge) => badge.remove());
   document.getElementById("filtroCumpleRequisitos").checked = false;
   document.getElementById("filtroCompleta").checked = false;
-  botonesCierre.forEach((b) => b.setAttribute("aria-pressed", "false"));
   filtrarBecas();
 });
 
@@ -601,12 +589,6 @@ document.getElementById("filtroCompleta").addEventListener("change", () => {
   filtrarBecas();
   if (soloCompleta()) medicion.busqueda("cobertura", "completa");
 });
-botonesCierre.forEach((b) =>
-  b.addEventListener("click", () => {
-    b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
-    filtrarBecas();
-  })
-);
 
 // Un clic ordena, otro invierte y el siguiente vuelve al orden original
 function alternarOrden(id) {
