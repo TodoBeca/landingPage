@@ -187,8 +187,8 @@
 .uni-muestra li { padding: 2px 0 2px 18px; border-left: 4px solid #68d5c0; font-size: 17px; font-weight: 400; line-height: 1.5; }
 .uni-muestra li + li { margin-top: 20px; }
 .uni-muestra li strong { display: block; color: #050f45; font-size: 19px; font-weight: 800; }
-.muestra { position: relative; display: flex; justify-content: center; padding: 48px 20px 40px; border-radius: 24px; background: #e2f6f2; }
-.muestra-rotulo { position: absolute; top: 14px; left: 20px; color: #14695e; font-size: 14px; font-weight: 700; }
+.muestra { position: relative; display: flex; justify-content: center; padding: 48px 20px 40px; border-radius: 24px; background: #fdf3dc; }
+.muestra-rotulo { position: absolute; top: 14px; left: 20px; color: #7a5608; font-size: 14px; font-weight: 700; }
 .muestra .cardBeca { flex: 0 1 300px; max-width: 300px; height: auto; padding: 15px 15px 20px; cursor: default; }
 .muestra .cardBeca:hover { transform: none; }
 .muestra .portada { height: 126px; padding: 15px 17px; }

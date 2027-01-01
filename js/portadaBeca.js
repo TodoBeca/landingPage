@@ -1,5 +1,5 @@
 // Portada de las becas: país de destino y tipo de beca, con un color según el tipo
-// y el logo de TodoBeca® de fondo, igual en todas.
+// y el logo de TodoBeca® de fondo, igual en todas. Las exclusivas van en dorado.
 const PORTADAS = {
   Grado: "grado",
   Maestría: "maestria",
@@ -11,7 +11,7 @@ const PORTADAS = {
 };
 
 function portadaBeca(beca) {
-  const color = PORTADAS[beca.tipoBeca] || PORTADAS["Maestría"];
+  const color = beca.destacada ? "exclusiva" : PORTADAS[beca.tipoBeca] || PORTADAS["Maestría"];
   const paises = [].concat(beca.paisDestino || []).filter(Boolean);
   const destino = esTodaEuropa(beca)
     ? "Europa"
