@@ -2827,6 +2827,8 @@ input:checked ~ .slider {
 .site-mobile-menu-body .site-nav-wrap li.menu-hijo a { padding-left: 14px; }
 
 /* Canal de WhatsApp, en el pie */
-.boton-whatsapp { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 20px; padding: 11px 20px; border-radius: 24px; background: #e2f6f2; color: #14695e; font-size: 16px; font-weight: 700; }
+.boton-whatsapp { border: 0; cursor: pointer; display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 20px; padding: 11px 20px; border-radius: 24px; background: #e2f6f2; color: #14695e; font-size: 16px; font-weight: 700; }
 .boton-whatsapp i { font-size: 22px; }
 .boton-whatsapp:hover, .boton-whatsapp:focus { background: #bfe9df; color: #050f45; }
+.aviso-whatsapp { margin: 10px 0 0; color: #14695e; font-size: 15px; font-weight: 500; }
+.aviso-whatsapp:empty { display: none; }
