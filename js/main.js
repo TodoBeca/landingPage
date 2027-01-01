@@ -364,14 +364,16 @@ jQuery(function ($) {
   });
 });
 
-// Canal de WhatsApp, en el pie de todas las páginas. Mientras no haya enlace, el botón avisa que está por salir
+// Canal de WhatsApp, un ícono más entre las redes del pie. Mientras no haya enlace, avisa que está por salir
 const CANAL_WHATSAPP = "";
 document.querySelectorAll(".footer-section .fa-instagram").forEach((icono) => {
+  const redes = icono.closest("div");
   const boton = document.createElement(CANAL_WHATSAPP ? "a" : "button");
-  boton.className = "boton-whatsapp";
-  boton.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i>Becas nuevas por WhatsApp';
-  const columna = icono.closest("div");
-  columna.append(boton);
+  boton.className = "mr-3 text-secondary red-whatsapp";
+  boton.title = "Becas nuevas por WhatsApp";
+  boton.setAttribute("aria-label", "Becas nuevas por WhatsApp");
+  boton.innerHTML = '<i class="fab fa-whatsapp fa-lg" aria-hidden="true"></i>';
+  redes.append(boton);
   if (CANAL_WHATSAPP) {
     boton.href = CANAL_WHATSAPP;
     boton.target = "_blank";
@@ -382,8 +384,8 @@ document.querySelectorAll(".footer-section .fa-instagram").forEach((icono) => {
   const aviso = document.createElement("p");
   aviso.className = "aviso-whatsapp";
   aviso.setAttribute("role", "status");
-  columna.append(aviso);
+  redes.append(aviso);
   boton.addEventListener("click", () => {
-    aviso.textContent = "Muy pronto. Estamos armando el canal.";
+    aviso.textContent = "Muy pronto, becas nuevas por WhatsApp.";
   });
 });
