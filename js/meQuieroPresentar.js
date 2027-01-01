@@ -18,7 +18,7 @@ async function mostrarPostular(beca, cumple) {
     if (faltan === null) return "No tiene fecha de cierre fija. Guardala para no perderla de vista.";
     if (!hayAvisos) return `${postulaciones.enPalabras(faltan)}. Revisá que no te falte ningún papel.`;
     if (estado?.avisar) return `Te vamos a mandar ${avisos()}`;
-    return `${estado ? "Si querés, también" : "Guardala en Favoritos o pedí el recordatorio:"} te mandamos ${avisos()}`;
+    return `${estado ? "Si querés, también" : "Guardala en Favoritos y, si querés que te la recordemos,"} te mandamos ${avisos()}`;
   }
 
   function marcar(boton, si, icono, textos) {
