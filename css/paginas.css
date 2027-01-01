@@ -115,6 +115,3 @@
 .mentores-lista article p:last-of-type { margin-bottom: 18px; }
 
 .mentores-lista[hidden] { display: none; }
-.mentores-sumate { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 760px; margin: 40px auto 0; padding: 28px 32px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
-.mentores-sumate .servicio-boton { flex: none; }
-@media (max-width: 767px) { .mentores-sumate { flex-direction: column; align-items: flex-start; padding: 24px 22px; } }

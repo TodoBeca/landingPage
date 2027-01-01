@@ -45,7 +45,7 @@
     },
     {
       "source": "/:slug([a-z0-9-]+)",
-      "destination": "/templateBeca.html"
+      "destination": "/api/compartir?slug=:slug"
     }
   ],
   "functions": {
