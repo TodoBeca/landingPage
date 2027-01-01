@@ -363,3 +363,17 @@ jQuery(function ($) {
     toggleMenu();
   });
 });
+
+// Canal de WhatsApp: con el enlace puesto acá, el botón aparece en el pie de todas las páginas
+const CANAL_WHATSAPP = "";
+if (CANAL_WHATSAPP) {
+  document.querySelectorAll(".footer-section .fa-instagram").forEach((icono) => {
+    const boton = document.createElement("a");
+    boton.href = CANAL_WHATSAPP;
+    boton.target = "_blank";
+    boton.rel = "noopener noreferrer";
+    boton.className = "boton-whatsapp";
+    boton.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i>Becas nuevas por WhatsApp';
+    icono.closest("div").append(boton);
+  });
+}
