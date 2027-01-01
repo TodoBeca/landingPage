@@ -202,14 +202,23 @@
   }
 
   function bloqueUniversidades(rankings) {
+    // Cada universidad una sola vez, con su mejor puesto, aunque esté escrita distinto en cada
+    // ranking: "Universidad Nacional de La Plata (UNLP)" y "… La Plata (banda 1801-2000)".
     const juntas = new Map();
+    const porSigla = new Map();
     (rankings || []).forEach((r) => {
       const corto = /QS/i.test(r.nombreRanking) ? "QS" : /times|THE/i.test(r.nombreRanking) ? "THE" : r.nombreRanking;
       (r.universidades || []).forEach((u) => {
-        const fila = juntas.get(u.nombre) || { nombre: u.nombre, mejor: Infinity, en: [] };
-        fila.en.push([corto, u.posicion]);
-        fila.mejor = Math.min(fila.mejor, u.posicion);
-        juntas.set(u.nombre, fila);
+        const banda = /\(\s*banda\s+([^)]+)\)/i.exec(u.nombre)?.[1].trim();
+        const nombre = u.nombre.replace(/\s*\(\s*banda[^)]*\)/i, "").trim();
+        const sigla = /\(([^)]{2,12})\)/.exec(nombre)?.[1].toUpperCase();
+        const simple = normalizar(nombre.replace(/\([^)]*\)/g, "")).replace(/^the /, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const clave = juntas.has(simple) ? simple : (sigla && porSigla.get(sigla)) || simple;
+        if (sigla) porSigla.set(sigla, clave);
+        const fila = juntas.get(clave) || { nombre, mejor: Infinity };
+        if (nombre.length > fila.nombre.length && sigla) fila.nombre = nombre;
+        if (u.posicion < fila.mejor) Object.assign(fila, { mejor: u.posicion, ranking: corto, puesto: banda ? `${corto} ${banda}` : `${corto} ${u.posicion}°` });
+        juntas.set(clave, fila);
       });
     });
     if (!juntas.size) return null;
@@ -220,13 +229,14 @@
     [...juntas.values()].sort((a, b) => a.mejor - b.mejor).forEach((u) => {
       const li = crear("li");
       const puestos = crear("span");
-      puestos.append(...u.en.map(([r, n]) => crear("em", "", `${r} ${n}°`)));
+      puestos.append(crear("em", "", u.puesto));
       li.append(crear("strong", "", u.nombre), puestos);
       ul.append(li);
     });
     s.append(h, ul);
-    if ([...juntas.values()].some((u) => u.en.some(([r]) => r === "QS" || r === "THE")))
-      s.append(crear("p", "aclara", "QS: QS World University Rankings. THE: Times Higher Education."));
+    const usados = [...juntas.values()].map((u) => u.ranking);
+    const nota = [usados.includes("QS") && "QS: QS World University Rankings.", usados.includes("THE") && "THE: Times Higher Education."].filter(Boolean).join(" ");
+    if (nota) s.append(crear("p", "aclara", `El mejor puesto de cada una. ${nota}`));
     return s;
   }
 
