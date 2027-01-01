@@ -344,6 +344,26 @@
               <div id="selected-paises" class="selected-items-container"></div>
             </div>
 
+            <div class="filtro">
+              <label for="buscadorArea">¿Qué querés estudiar?</label>
+              <div class="dropdown buscador-paises">
+                <input
+                  type="text"
+                  id="buscadorArea"
+                  class="form-control"
+                  placeholder="Escribí una carrera"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dropdownArea"
+                />
+                <div class="dropdown-menu" id="dropdownArea"></div>
+                <small id="totalCarreras" class="total-paises"></small>
+              </div>
+              <div id="selected-area" class="selected-items-container"></div>
+            </div>
+
             <button
               type="button"
               class="mas-filtros"
@@ -358,7 +378,7 @@
               <div id="leyenda-filtro" class="leyenda-filtro">
                 <div class="invitacion">
                   <strong>Mirá solo las que van con vos</strong>
-                  <span>Con tu cuenta filtrás por lo que querés estudiar y por lo que cumplís.</span>
+                  <span>Con tu cuenta ves en cuáles cumplís los requisitos y usás todos los filtros.</span>
                   <a href="/register.html" class="invitacion-boton">Crear cuenta gratis</a>
                   <a href="/login.html">Ya tengo cuenta</a>
                 </div>
@@ -368,25 +388,6 @@
                   <span>Solo donde cumplo los requisitos</span>
                   <input type="checkbox" id="filtroCumpleRequisitos" />
                 </label>
-                <div class="filtro">
-                  <label for="buscadorArea">¿Qué querés estudiar?</label>
-                  <div class="dropdown buscador-paises">
-                    <input
-                      type="text"
-                      id="buscadorArea"
-                      class="form-control"
-                      placeholder="Escribí una carrera"
-                      autocomplete="off"
-                      role="combobox"
-                      aria-autocomplete="list"
-                      aria-expanded="false"
-                      aria-controls="dropdownArea"
-                    />
-                    <div class="dropdown-menu" id="dropdownArea"></div>
-                    <small id="totalCarreras" class="total-paises"></small>
-                  </div>
-                  <div id="selected-area" class="selected-items-container"></div>
-                </div>
                 <div class="filtro">
                   <label for="buscadorTipoBeca">Tipo de beca</label>
                   <div class="dropdown buscador-paises">
