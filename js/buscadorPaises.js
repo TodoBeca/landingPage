@@ -109,8 +109,8 @@
 
   const porId = (id) => document.getElementById(id);
   [
-    ["buscadorPaises", "dropdownPaises", "selected-paises", "No se encontró ningún país", "totalPaises"],
-    ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile"],
+    ["buscadorPaises", "dropdownPaises", "selected-paises", "No se encontró ningún país", "totalPaises", "destinos para elegir"],
+    ["buscadorPaisesMobile", "dropdownPaisesMobile", "selected-paises-mobile", "No se encontró ningún país", "totalPaisesMobile", "destinos para elegir"],
     ["buscadorRegion", "dropdownRegion", "selected-region", "No se encontró ninguna región"],
     ["buscadorNacPostulante", "dropdownNacPostulante", "selected-nacPostulante", "No se encontró ningún país"],
     ["buscadorArea", "dropdownArea", "selected-area", "No se encontró. Probá con otra palabra", "totalCarreras", "carreras y especialidades"],
