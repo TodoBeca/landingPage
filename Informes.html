@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>
-      TodoBeca® | Becas para Latinoamérica - Encontrá tu oportunidad
-    </title>
+    <title>Informes de países: costo de vida, visa y universidades | TodoBeca®</title>
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -11,7 +9,7 @@
     />
     <meta
       name="description"
-      content="TodoBeca® es el portal de becas para estudiantes latinoamericanos. Mirá en cuáles cumplís los requisitos y recibí asesoramiento personalizado."
+      content="Cuánto cuesta vivir, qué visa piden y cómo se estudia en cada país, con las becas abiertas para latinoamericanos."
     />
     <meta
       name="keywords"
@@ -20,17 +18,17 @@
     <meta name="author" content="TodoBeca" />
     <meta
       property="og:title"
-      content="TodoBeca® - El portal de becas para estudiantes latinoamericanos"
+      content="¿Cómo es estudiar afuera? Informes de países de TodoBeca®"
     />
     <meta
       property="og:description"
-      content="Accedé a convocatorias de becas actualizadas y asesoramiento personalizado para estudiar en el exterior."
+      content="Cuánto cuesta vivir, qué visa piden y qué becas hay abiertas en cada país."
     />
     <meta
       property="og:image"
       content="https://todobeca.com/images/banner-og.jpg"
     />
-    <meta property="og:url" content="https://todobeca.com/" />
+    <meta property="og:url" content="https://todobeca.com/Informes.html" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/images/Favicon.png" type="image/x-icon" />
 
@@ -52,16 +50,9 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/paginas.css" />
-    <style>
-      .buscador-pais { position: relative; max-width: 420px; margin: 0 auto; text-align: left; }
-      .buscador-pais input { height: 48px; padding: 0 44px; text-align: center; border-radius: 30px; font-size: 16px; }
-      #limpiar-pais { position: absolute; top: 0; right: 6px; width: 40px; height: 48px; border: 0; background: none; font-size: 24px; color: #6c757d; cursor: pointer; }
-      #total-paises { display: block; margin-top: 6px; text-align: center; color: #6c757d; }
-      #lista-paises { position: absolute; z-index: 20; top: 54px; left: 0; right: 0; max-height: 280px; overflow-y: auto; background: #fff; border: 1px solid #dee2e6; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
-      #lista-paises div { padding: 10px 20px; color: #343a40; }
-      #lista-paises [role="option"] { cursor: pointer; }
-      #lista-paises [aria-selected="true"] { background: #e9ecef; }
-    </style>
+    <link rel="stylesheet" href="css/servicio.css" />
+    <link rel="stylesheet" href="css/informes.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   </head>
   <body class="pagina-limpia" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
     <div class="site-wrap">
@@ -143,312 +134,75 @@
         </div>
       </header>
 
-      <div class="intro-section-register" id="home-section">
-        <div
-          class="row align-items-center justify-content-center register-card"
-        >
-          <div
-            class="col-md-10 mx-auto"
-            data-aos="fade-up"
-            data-aos-delay="500"
-          >
-            <div class="card p-3 p-md-5 shadow-lg bg-white rounded">
-              <h2 class="mb-3">Informes de países</h2>
-              <p class="text-secondary m-0 text-justify w-100 mb-3">
-                Buscá un país y mirá cuánto cuesta vivir, qué visa piden y cómo se estudia.
+      <main class="informes">
+        <div id="todos-los-paises">
+          <h1>¿Cómo es estudiar afuera?</h1>
+          <p class="bajada">Cuánto cuesta vivir, qué visa piden y cómo se estudia en <span id="cantidad-paises">más de 100</span> países.</p>
+          <div class="controles">
+            <div class="buscar-pais"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="buscar-pais" placeholder="Escribí un país" aria-label="Buscar un país" autocomplete="off" /></div>
+            <label class="orden">Ordenar por
+              <select id="orden-paises"><option value="becas">Más becas abiertas</option><option value="costo">Más barato para vivir</option><option value="nombre">Nombre</option></select>
+            </label>
+            <div id="regiones" role="group" aria-label="Elegir una región"></div>
+          </div>
+          <div id="paises"></div>
+          <p id="sin-paises" hidden>No encontramos ese país. Probá con otro nombre o con todas las regiones.</p>
+          <div class="mas-paises"><button type="button" class="servicio-boton" id="mas-paises" hidden></button></div>
+        </div>
+        <article id="ficha-pais" hidden></article>
+        <p id="cargando-paises" role="status">Buscando los países…</p>
+      </main>
+
+      <footer class="footer-section bg-white">
+        <div class="container">
+          <div class="row col-12 justify-content-between">
+            <div class="col-md-7">
+              <h3 class="text-primary">Sobre TodoBeca®</h3>
+              <p class="text-secondary">
+                TodoBeca® es un ecosistema académico para América Latina.
+                Reunimos becas de todo el mundo, acompañamos a los estudiantes y
+                salimos a generar oportunidades nuevas con las universidades.
               </p>
+            </div>
 
-              <!-- Selector de País -->
-              <div class="filter-container text-center mb-4">
-                <div class="buscador-pais">
-                  <input
-                    type="text"
-                    id="buscador-pais"
-                    class="form-control"
-                    placeholder="Escribí el nombre de un país"
-                    aria-label="Buscar país"
-                    autocomplete="off"
-                    role="combobox"
-                    aria-autocomplete="list"
-                    aria-expanded="false"
-                    aria-controls="lista-paises"
-                  />
-                  <button
-                    type="button"
-                    id="limpiar-pais"
-                    aria-label="Borrar país"
-                    hidden
-                  >
-                    &times;
-                  </button>
-                  <div id="lista-paises" role="listbox" hidden></div>
-                  <small id="total-paises"></small>
-                </div>
+            <div class="col-md-4">
+
+              <!-- Redes sociales -->
+              <div class="social-icons text-left">
+                <h3 class="mb-2 text-primary">Seguinos en nuestras redes</h3>
+                <a
+                  href="https://www.instagram.com/todo_beca"
+                  class="mr-3 text-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fab fa-instagram fa-lg"></i>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/todobeca/"
+                  class="mr-3 text-secondary"
+                  ><i class="fab fa-linkedin fa-lg"></i
+                ></a>
               </div>
+            </div>
+          </div>
 
-              <!-- Información del País -->
-              <div id="pais-info">
-                <div class="col-md-12 mb-5 pt-3 pt-md-0">
-                  <!-- Ficha General -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">Ficha general</h4>
-                    <div class="row">
-                      <div class="col-lg-6">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Capital:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="capital"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">Región:</p>
-                          &nbsp;
-                          <p class="text-secondary" id="region"></p>
-                        </div>
-                      </div>
-                      <div class="col-lg-6">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Idiomas oficiales:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="idiomas"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Población total:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="poblacion"></p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="filter-divider w-100 my-4" />
-
-                  <!-- Costo de Vida -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">Costo de vida</h4>
-                    <div class="row">
-                      <div class="col-lg-6">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">Moneda:</p>
-                          &nbsp;
-                          <p class="text-secondary" id="moneda"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Tipo de cambio (USD):
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="tipo-cambio"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Residencia universitaria (USD):
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="residencia"></p>
-                        </div>
-                      </div>
-                      <div class="col-lg-6">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Supermercado mensual (USD):
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="supermercado"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Transporte público (USD):
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="transporte"></p>
-                        </div>
-                      </div>
-                      <div class="col-lg-12">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Seguro médico obligatorio:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="seguro"></p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="filter-divider w-100 my-4" />
-
-                  <!-- Sistema de Educación -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">
-                      Sistema de educación
-                    </h4>
-                    <div class="row">
-                      <div class="col-lg-12">
-                        <div class="d-flex flex-wrap">
-                          <p class="text-secondary font-weight-bold">
-                            Descripción general:
-                          </p>
-                          &nbsp;
-                          <p
-                            class="text-secondary text-justify"
-                            id="descripcion-educacion"
-                          ></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Idiomas de instrucción:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="idiomas-educacion"></p>
-                        </div>
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Calendario académico:
-                          </p>
-                          &nbsp;
-                          <p class="text-secondary" id="calendario"></p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div id="ranking-section">
-                    <hr class="filter-divider w-100 my-4" />
-
-                    <!-- Universidades -->
-                    <div class="section mb-4">
-                      <h4 class="text-primary font-weight-bold">
-                        Universidades mejor rankeadas
-                      </h4>
-                      <div class="row">
-                        <div class="col-lg-12">
-                          <div id="universidades" class="rankings-container">
-                            <!-- Rankings will be dynamically inserted here -->
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="filter-divider w-100 my-4" />
-
-                  <!-- Comunidad Estudiantil -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">
-                      Comunidad estudiantil internacional
-                    </h4>
-                    <div class="row">
-                      <div class="col-lg-12">
-                        <div class="d-flex">
-                          <p class="text-secondary font-weight-bold">
-                            Porcentaje de estudiantes internacionales:
-                          </p>
-                          &nbsp;
-                          <p
-                            class="text-secondary"
-                            id="porcentaje-internacionales"
-                          ></p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="filter-divider w-100 my-4" />
-
-                  <!-- Visa y Requisitos -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">
-                      Visa y requisitos migratorios
-                    </h4>
-                    <div>
-                      <div class="d-flex">
-                        <p class="text-secondary font-weight-bold">
-                          Tipo de visa estudiante:
-                        </p>
-                        &nbsp;
-                        <p class="text-secondary" id="tipo-visa"></p>
-                      </div>
-                      <div class="d-flex">
-                        <p class="text-secondary font-weight-bold">
-                          Trabajo con visa de estudiante:
-                        </p>
-                        &nbsp;
-                        <p class="text-secondary" id="trabajo-visa"></p>
-                      </div>
-                      <div class="d-flex flex-wrap">
-                        <p class="text-secondary font-weight-bold">
-                          Documentación necesaria:
-                        </p>
-                        &nbsp;
-                        <p
-                          class="text-secondary text-justify"
-                          id="documentacion"
-                        ></p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <hr class="filter-divider w-100 my-4" />
-
-                  <!-- Clima y Estilo de Vida -->
-                  <div class="section mb-4">
-                    <h4 class="text-primary font-weight-bold">
-                      Clima y estilo de vida
-                    </h4>
-                    <div class="d-flex">
-                      <p class="text-secondary font-weight-bold">
-                        Clima promedio:
-                      </p>
-                      &nbsp;
-                      <p class="text-secondary" id="clima"></p>
-                    </div>
-                    <div class="d-flex">
-                      <p class="text-secondary font-weight-bold">
-                        Nivel de seguridad:
-                      </p>
-                      &nbsp;
-                      <p class="text-secondary" id="seguridad"></p>
-                    </div>
-                    <div class="d-flex">
-                      <p class="text-secondary font-weight-bold">
-                        Enchufes y voltaje:
-                      </p>
-                      &nbsp;
-                      <p class="text-secondary" id="enchufes"></p>
-                    </div>
-                    <div class="d-flex">
-                      <p class="text-secondary font-weight-bold">
-                        Oferta cultural y recreativa:
-                      </p>
-                      &nbsp;
-                      <p
-                        class="text-secondary text-justify"
-                        id="oferta-cultural"
-                      ></p>
-                    </div>
-                  </div>
-
-                  <div class="row justify-content-center mt-4">
-                    <div class="col-md-3 mb-2">
-                      <a
-                        href="/index.html"
-                        class="btn-template btn-secondary btn-block btn-pill text-center"
-                        >Volver a inicio</a
-                      >
-                    </div>
-                  </div>
-                </div>
+          <div class="row pt-5 mt-5 text-center">
+            <div class="col-md-12">
+              <div class="border-top pt-5">
+                <p>
+                  Copyright &copy;
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  Todos los derechos reservados | TodoBeca®
+                </p>
+                <p class="pie-legal"><a href="/Condiciones.html">Términos y condiciones</a> &nbsp;·&nbsp; <a href="/Privacidad.html">Privacidad</a> &nbsp;·&nbsp; <a href="/Condiciones.html#arrepentimiento">Botón de arrepentimiento</a></p>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </footer>
     </div>
 
     <script src="js/medicion.js"></script>
@@ -467,8 +221,10 @@
     <script src="js/jquery.sticky.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/fetchPaises.js"></script>
     <script src="config.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/becasApi.js"></script>
+    <script src="js/informes.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

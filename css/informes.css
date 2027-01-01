@@ -1,0 +1,112 @@
+/* Informes de países */
+.informes { max-width: 1120px; margin: 0 auto; padding: 130px 20px 90px; color: #56606e; font-size: 16px; font-weight: 400; line-height: 1.55; }
+.informes [hidden] { display: none !important; }
+.informes h1 { margin: 0; color: #050f45; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+.informes h1:focus { outline: 0; }
+.informes h2 { margin: 0; color: #050f45; font-size: 21px; font-weight: 800; line-height: 1.3; }
+.informes p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.55; }
+.informes ul { margin: 0; padding: 0; list-style: none; }
+.informes a { text-decoration: none; }
+.informes a:focus-visible, .informes button:focus-visible, .informes select:focus-visible { outline: 3px solid #68d5c0; outline-offset: 2px; }
+.informes .bajada { max-width: 620px; margin: 14px 0 32px; font-size: 19px; }
+
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 26px; }
+.controles .buscar-pais { position: relative; flex: 1 1 280px; max-width: 400px; }
+.buscar-pais i { position: absolute; top: 17px; left: 20px; color: #1d8577; }
+.buscar-pais input { width: 100%; height: 50px; padding: 0 20px 0 48px; border: 1px solid #ccd5e0; border-radius: 25px; background: #fff; color: #050f45; font-size: 17px; }
+.buscar-pais input:focus { border-color: #1d8577; outline: 0; box-shadow: 0 0 0 3px rgba(104, 213, 192, 0.3); }
+.controles label.orden { display: flex; align-items: center; gap: 10px; margin: 0; color: #56606e; font-size: 15px; }
+.orden select { height: 42px; padding: 0 12px; border: 1px solid #ccd5e0; border-radius: 21px; background: #fff; color: #050f45; font-size: 15px; font-weight: 600; }
+#regiones { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+#regiones button { padding: 8px 16px; border: 1px solid #ccd5e0; border-radius: 20px; background: #fff; color: #2b3444; font-size: 15px; font-weight: 500; cursor: pointer; }
+#regiones button:hover { border-color: #1d8577; }
+#regiones button[aria-pressed="true"] { border-color: #050f45; background: #050f45; color: #fff; }
+
+#paises { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+.pais { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; transition: border-color 0.2s, transform 0.2s; }
+.pais:hover { border-color: #1d8577; transform: translateY(-3px); }
+.pais-forma { display: flex; align-items: center; justify-content: center; height: 148px; padding: 20px; background: #e2f6f2; color: #1d8577; font-size: 46px; }
+.pais-forma .silueta { width: 100%; height: 100%; fill: #1d8577; transition: fill 0.2s; }
+.pais:hover .silueta { fill: #050f45; }
+.pais-texto { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px 18px; color: #56606e; font-size: 15px; }
+.pais-texto strong { color: #050f45; font-size: 19px; font-weight: 800; line-height: 1.3; }
+.pais-texto .pais-becas { color: #17694a; font-weight: 700; }
+.mas-paises { margin-top: 30px; text-align: center; }
+.informes .servicio-boton { --azul: #050f45; border: 0; cursor: pointer; }
+#cargando-paises { padding: 40px 0; }
+
+.volver { display: inline-block; margin-bottom: 18px; color: #050f45; font-weight: 700; }
+.volver i { margin-right: 9px; color: #1d8577; }
+.volver:hover { color: #1d8577; }
+.tapa { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 320px; padding: 44px 52px; border-radius: 24px; background: #050f45; color: #d5dcf0; }
+.tapa > div { position: relative; z-index: 1; min-width: 0; }
+.tapa .tapa-region { color: #68d5c0; font-weight: 700; }
+.tapa h1 { margin: 4px 0 18px; color: #fff; font-size: 56px; overflow-wrap: break-word; }
+.tapa-datos { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.tapa-datos i { margin-right: 9px; color: #68d5c0; }
+.tapa-boton { margin-top: 28px; padding: 14px 28px; border: 0; border-radius: 28px; background: #68d5c0; color: #050f45; font-size: 16px; font-weight: 700; cursor: pointer; }
+.tapa-boton:hover { background: #8fe3d2; }
+.tapa .silueta { flex: none; width: 290px; height: 230px; fill: #2b6f94; }
+
+.claves { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+.informes .claves { padding: 30px 52px; }
+.claves li { font-size: 15px; }
+.claves strong { display: block; color: #050f45; font-size: 31px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+
+.bloques { columns: 2; column-gap: 20px; }
+.bloque { break-inside: avoid; margin-bottom: 20px; padding: 26px 28px; border: 1px solid #dfe5ec; border-radius: 16px; background: #fff; }
+.bloque h2 i { width: 30px; color: #1d8577; font-size: 19px; }
+.bloque dl { margin: 0; }
+.bloque dl > div { margin-top: 16px; }
+.bloque dt { color: #050f45; font-size: 15px; font-weight: 700; }
+.bloque dd { margin: 0; overflow-wrap: anywhere; }
+.bloque dd li { position: relative; padding-left: 20px; }
+.bloque dd li + li { margin-top: 4px; }
+.bloque dd li::before { content: ""; position: absolute; top: 10px; left: 3px; width: 6px; height: 6px; border-radius: 50%; background: #1d8577; }
+.informes .costo-total { margin: 12px 0 4px; }
+.costo-total strong { display: block; color: #050f45; font-size: 29px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.gasto { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; margin-top: 16px; }
+.gasto-nombre i { width: 26px; color: #1d8577; }
+.gasto b { color: #050f45; font-weight: 700; text-align: right; }
+.gasto-barra { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: #eaf0f1; overflow: hidden; }
+.gasto-barra i { display: block; height: 100%; border-radius: 4px; background: #3aa899; }
+.gasto small { grid-column: 1 / -1; color: #56606e; font-size: 14px; font-weight: 400; }
+.unis { margin-top: 10px !important; }
+.unis li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #e9edf2; }
+.unis li:first-child { border-top: 0; }
+.unis strong { color: #2b3444; font-weight: 600; line-height: 1.35; }
+.unis span { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 50%; }
+.unis em { padding: 3px 10px; border-radius: 12px; background: #e2f6f2; color: #17594f; font-size: 14px; font-style: normal; font-weight: 700; white-space: nowrap; }
+.informes .aclara { margin-top: 12px; font-size: 14px; }
+
+.cierran { margin: 22px 0 34px; }
+.cierran h2 { margin-bottom: 14px; }
+.fila-beca { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 10px; padding: 16px 22px; border: 1px solid #dfe5ec; border-radius: 14px; }
+.fila-beca:hover { border-color: #1d8577; }
+.fila-beca strong { display: block; color: #050f45; font-weight: 700; line-height: 1.4; }
+.fila-beca small { color: #56606e; font-size: 14px; font-weight: 400; }
+.fila-beca i { color: #1d8577; }
+.ayuda-pais { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 36px; border-radius: 18px; background: #e2f6f2; }
+.ayuda-pais .servicio-boton { flex: none; }
+
+@media (max-width: 767px) {
+  .informes { padding-top: 105px; }
+  .informes h1 { font-size: 34px; }
+  .informes .bajada { margin: 12px 0 24px; font-size: 17px; }
+  #regiones { flex-wrap: nowrap; margin: 0 -20px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+  #regiones button { flex: none; }
+  #paises { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pais-forma { height: 104px; padding: 14px; }
+  .pais-texto { padding: 12px 13px 14px; font-size: 14px; }
+  .pais-texto strong { font-size: 16px; }
+  .tapa { min-height: 0; padding: 30px 24px; border-radius: 18px; overflow: hidden; }
+  .tapa h1 { font-size: 38px; }
+  .tapa .silueta { position: absolute; top: 18px; right: -24px; width: 170px; height: 150px; opacity: 0.55; }
+  .tapa-datos { flex-direction: column; }
+  .informes .claves { gap: 16px 32px; padding: 24px 4px; }
+  .claves strong { font-size: 25px; }
+  .bloques { columns: 1; }
+  .bloque { padding: 22px 20px; }
+  .ayuda-pais { flex-direction: column; align-items: flex-start; padding: 26px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .pais, .silueta { transition: none !important; } .pais:hover { transform: none; } }
