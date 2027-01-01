@@ -1,0 +1,10 @@
+/* El corazón para guardar */
+.con-corazon { position: relative; }
+.corazon { position: absolute; z-index: 5; top: 20px; right: 20px; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #050f45; font-size: 19px; line-height: 1; box-shadow: 0 2px 8px rgba(5, 15, 69, 0.25); cursor: pointer; }
+.corazon:hover { background: #e2f6f2; }
+.corazon:focus { outline: 0; }
+.corazon:focus-visible { outline: 3px solid #68d5c0; outline-offset: 2px; }
+.corazon[aria-pressed="true"] { color: #d23b55; }
+.cartel-guardada { position: fixed; z-index: 3000; bottom: 24px; left: 50%; visibility: hidden; width: max-content; max-width: calc(100vw - 32px); padding: 14px 22px; border-radius: 14px; background: #050f45; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.4; box-shadow: 0 8px 26px rgba(5, 15, 69, 0.3); opacity: 0; transform: translateX(-50%); transition: opacity 0.2s, visibility 0.2s; }
+.cartel-guardada.se-ve { visibility: visible; opacity: 1; }
+.cartel-guardada a { color: #68d5c0; font-weight: 700; text-decoration: underline; }

@@ -35,6 +35,7 @@ const corazones = (function () {
     try {
       await (guardar ? postulaciones.anotar(beca._id, false) : postulaciones.quitar(beca._id));
       guardadas[guardar ? "add" : "delete"](beca._id);
+      document.dispatchEvent(new CustomEvent("favoritos"));
       decir(guardar ? "Guardada en tus Favoritos." : "La sacaste de tus Favoritos.", guardar);
     } catch (error) {
       pintar(boton, !guardar);
@@ -72,5 +73,11 @@ const corazones = (function () {
     document.querySelectorAll(".corazon").forEach((b) => pintar(b, guardadas.has(b.dataset.beca)));
   })();
 
-  return { poner };
+  // La quitaron desde "Mis Favoritos"
+  function soltar(id) {
+    guardadas.delete(id);
+    document.querySelectorAll(`.corazon[data-beca="${id}"]`).forEach((b) => pintar(b, false));
+  }
+
+  return { poner, soltar };
 })();

@@ -181,3 +181,14 @@
 @media (max-width: 575px) { .mis-postulaciones { padding: 20px 18px; } .mis-postulaciones .fila { flex-wrap: wrap; gap: 6px 14px; } .mis-postulaciones .fila > div { flex: 1 1 100%; } }
 .mis-postulaciones .campana i { margin-right: 6px; }
 .mis-postulaciones .campana[aria-pressed="true"] { color: #17694a; }
+
+/* Becas para vos, al completar los datos */
+.perfil #para-vos h2, .perfil #tus-datos > h2:first-child { margin-top: 0; }
+.para-vos, #tus-datos { margin-bottom: 34px; }
+.para-vos .enlace { display: inline; }
+.para-vos .resultado-beca { padding-right: 76px; }
+.para-vos .resultado-beca small { margin-right: 10px; }
+.para-vos .resultado-beca .estado { display: inline-block; margin-top: 6px; }
+.para-vos .corazon { top: 50%; right: 18px; transform: translateY(-50%); box-shadow: none; background: #f3f8f8; }
+.para-vos .acciones { margin-top: 18px; }
+.perfil-cv { margin-bottom: 34px; }

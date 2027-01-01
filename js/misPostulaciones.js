@@ -11,6 +11,7 @@
 
   function mostrar() {
     zona.hidden = false;
+    perfilOrden.favoritos(mias.length);
     zona.querySelector("p").textContent = fallo
       ? "No pudimos cargarlas. Probá de nuevo en un minuto."
       : mias.length
@@ -54,6 +55,7 @@
           try {
             await postulaciones.quitar(p.beca);
             mias = mias.filter((x) => x !== p);
+            corazones.soltar(p.beca);
             mostrar();
           } catch {
             quitar.disabled = false;
@@ -66,5 +68,10 @@
     );
   }
   mostrar();
+  // Guardó o sacó una con el corazón, en "Becas para vos"
+  document.addEventListener("favoritos", async () => {
+    mias = await postulaciones.traer().catch(() => mias);
+    mostrar();
+  });
   if (window.location.hash === "#mis-postulaciones") setTimeout(() => zona.scrollIntoView(), 600);
 })();

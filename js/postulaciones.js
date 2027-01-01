@@ -30,7 +30,9 @@ const postulaciones = (function () {
     }
   }
   // Al entrar a su cuenta se anota lo que había elegido
-  async function cumplirPendiente() {
+  let cumpliendo; // el perfil lo pide dos veces a la vez
+  const cumplirPendiente = () => (cumpliendo = cumpliendo || cumplir());
+  async function cumplir() {
     const p = pendiente();
     if (!p || !token()) return;
     try {

@@ -1,4 +1,25 @@
 // Página de perfil. Lo que se guarda acá es lo que compara calculoMatch.js con cada beca.
+
+// El orden de la página según la persona. Sin los datos completos: CV, datos y Favoritos
+// (arriba de todo si ya guardó alguna). Con los datos completos: sus becas, Favoritos y los datos.
+const perfilOrden = (function () {
+  const $ = (id) => document.getElementById(id);
+  let listo = false, guardadas = 0;
+  function ordenar() {
+    const orden = listo ? ["para-vos", "mis-postulaciones", "tus-datos", "perfil-cv"]
+      : guardadas ? ["mis-postulaciones", "perfil-cv", "tus-datos"]
+      : ["perfil-cv", "tus-datos", "mis-postulaciones"];
+    const columna = $("para-vos").parentElement;
+    const actual = [...columna.children].map((e) => e.id).filter((id) => orden.includes(id));
+    if (actual.join() !== orden.join()) columna.append(...orden.map($));
+  }
+  return {
+    estaba: false, // si ya tenía los datos completos al entrar
+    datos: (si) => ((listo = si), ordenar()),
+    favoritos: (n) => ((guardadas = n), ordenar()),
+  };
+})();
+
 (function () {
   const $ = (id) => document.getElementById(id);
   const { avisar, irAIngresar } = sesionPerfil;
@@ -149,33 +170,96 @@
     chip.className = `estado ${clase || ""}`;
   }
 
+  const saludo = (texto) => {
+    const nombre = (usuario.personalData?.firstName || "").trim().split(" ")[0];
+    $("perfil-titulo").textContent = nombre ? `Hola, ${nombre}` : "Tu perfil";
+    $("perfil-bajada").textContent = texto;
+  };
+
   async function mostrarResultado(completas) {
     const caja = $("perfil-resultado");
-    if (completas < 3) {
+    const zona = $("para-vos");
+    const listo = completas === 3;
+    caja.hidden = listo;
+    zona.hidden = !listo;
+    perfilOrden.datos(listo);
+    $("datos-titulo").textContent = listo ? "Tus datos" : "Para saber qué becas podés pedir";
+    $("datos-titulo").nextElementSibling.textContent = listo
+      ? "Mantenelos al día: con esto te decimos en qué becas cumplís."
+      : "Edad, nacionalidad, título e idioma: es lo que piden casi todas.";
+    $("perfil-cv").querySelector("strong").textContent = listo ? "¿Tenés un CV más nuevo?" : "Completalo con tu CV o tu LinkedIn";
+    $("perfil-cv").querySelector("small").textContent = listo ? "Subilo y actualizamos tus datos." : "Lo leemos y llenamos los datos por vos.";
+    if (!listo) {
+      saludo("Completá tres partes y te decimos en qué becas cumplís los requisitos.");
       caja.innerHTML = `<div class="perfil-barra"><i style="width:${Math.round((completas / 3) * 100)}%"></i></div>
         <strong>${completas} de 3 partes listas</strong>
-        <p>Cuando termines, te decimos en qué becas cumplís los requisitos.</p>`;
+        <p>Cuando termines, acá ves tus becas.</p>`;
       return;
     }
     let todas;
     try {
       todas = await becasPromesa;
     } catch {
-      caja.innerHTML = "<p>Tu perfil ya está listo para comparar con las becas.</p>";
+      saludo("Tu perfil está listo para comparar con las becas.");
+      zona.hidden = true;
       return;
     }
-    const cumple = todas.filter((b) => sigueAbierta(b) && evaluarRequisitos(usuario, b).estado === "si");
+    mostrarBecas(todas.filter((b) => sigueAbierta(b) && evaluarRequisitos(usuario, b).estado === "si"));
+  }
+
+  // Primero las que van con lo que busca y, entre esas, las que cierran antes
+  function mostrarBecas(cumple) {
     const n = cumple.length;
-    const justas = tieneBusqueda(usuario) ? cumple.filter((b) => interesBeca(usuario, b)).length : 0;
-    caja.innerHTML = `<b>${n}</b><p>${
-      n === 1 ? "beca abierta donde cumplís" : "becas abiertas donde cumplís"
-    } los requisitos</p>${
-      justas ? `<p><strong>${justas}</strong> ${justas === 1 ? "va" : "van"} con lo que buscás</p>` : ""
-    }<button type="button" class="servicio-boton">Verlas</button>`;
-    caja.querySelector("button").addEventListener("click", () => {
-      sessionStorage.setItem("verCumplo", "1");
-      window.location.href = "/index.html";
-    });
+    const busca = tieneBusqueda(usuario);
+    const orden = cumple
+      .map((beca) => ({ beca, interes: (busca && interesBeca(usuario, beca)) || 9 }))
+      .sort((a, b) => a.interes - b.interes || (a.beca.fechaFinAplicacion || "9").localeCompare(b.beca.fechaFinAplicacion || "9"));
+    const justas = orden.filter((v) => v.interes < 9).length;
+    saludo(
+      !n ? "Hoy no hay ninguna beca abierta que puedas pedir con estos datos."
+      : n === 1 ? "Hoy cumplís los requisitos de 1 beca abierta."
+      : `Hoy cumplís los requisitos de ${n} becas abiertas.`
+    );
+    const texto = $("para-vos").querySelector("p");
+    if (!n) texto.textContent = "Hablemos y vemos cómo prepararte para la próxima.";
+    else if (!busca) {
+      texto.textContent = "Las que cierran antes. ";
+      const contar = Object.assign(document.createElement("button"), { type: "button", className: "enlace", textContent: "Contanos qué buscás" });
+      contar.onclick = () => abrirParte("busqueda");
+      texto.append(contar, " y te mostramos primero las que van con vos.");
+    } else
+      texto.textContent = !justas
+        ? "Hoy no hay ninguna justo de lo que buscás, pero cumplís los requisitos de estas."
+        : justas === 1 ? "1 va con lo que buscás. La ves primero." : `${justas} van con lo que buscás. Las ves primero.`;
+    $("para-vos").querySelector(".lista").replaceChildren(...orden.slice(0, 4).map(({ beca }) => tarjeta(beca)));
+    const boton = $("para-vos").querySelector(".servicio-boton");
+    boton.parentElement.hidden = n > 0 && n <= 4;
+    boton.textContent = n ? `Ver las ${n}` : "Quiero asesoramiento";
+    boton.onclick = () => {
+      if (n) sessionStorage.setItem("verCumplo", "1");
+      window.location.href = n ? "/index.html" : "/asesoramiento.html";
+    };
+  }
+
+  function tarjeta(beca) {
+    const caja = document.createElement("div");
+    caja.className = "beca-para-vos";
+    const a = document.createElement("a");
+    a.className = "resultado-beca";
+    a.href = beca.slug ? `/${beca.slug}` : `/templateBeca.html?id=${encodeURIComponent(beca._id)}`;
+    a.innerHTML = "<strong></strong><small></small>";
+    a.firstChild.textContent = beca.nombreBeca;
+    const paises = [...new Set([].concat(beca.paisDestino || []))];
+    const donde = esTodaEuropa(beca) ? "Europa" : paises.length > 2 ? `${paises.length} países` : paises.join(" y ");
+    a.lastChild.textContent = [beca.tipoBeca, donde].filter(Boolean).join(" · ");
+    const cierre = beca.fechaFinAplicacion?.slice(0, 10);
+    if (cierre) {
+      const n = postulaciones.dias(cierre);
+      a.append(Object.assign(document.createElement("em"), { className: `estado ${n <= 14 ? "falta" : "listo"}`, textContent: postulaciones.enPalabras(n) }));
+    }
+    caja.append(a);
+    corazones.poner(caja, beca);
+    return caja;
   }
 
   function mostrar() {
@@ -234,10 +318,17 @@
     const orden = ["datos", "estudios", "idiomas", "busqueda", "documentos", "experiencia", "redes"];
     const f = faltantes();
     const actual = orden.indexOf(desde);
+    const recien = !perfilOrden.estaba && !Object.values(f).some(Boolean);
+    perfilOrden.estaba = perfilOrden.estaba || recien;
     const proxima = orden.find((o) => f[o]) || orden[actual + 1];
     $(`parte-${desde}`).open = false;
-    if (!proxima) return window.scrollTo({ top: 0, behavior: "smooth" });
-    const parte = $(`parte-${proxima}`);
+    // Recién completó las tres partes: arriba están sus becas
+    if (!proxima || recien) return window.scrollTo({ top: 0, behavior: "smooth" });
+    abrirParte(proxima);
+  }
+
+  function abrirParte(nombre) {
+    const parte = $(`parte-${nombre}`);
     parte.open = true;
     const arriba = parte.getBoundingClientRect().top + window.pageYOffset - 110;
     window.scrollTo({ top: arriba, behavior: "smooth" });
@@ -330,6 +421,7 @@
     const f = mostrar();
     const primera = Object.keys(f).find((k) => f[k]);
     if (primera) $(`parte-${primera}`).open = true;
+    perfilOrden.estaba = !primera;
     $("perfil").hidden = false;
   });
 })();
