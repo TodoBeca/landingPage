@@ -1,9 +1,9 @@
-// El corazón de cada tarjeta: guarda la beca en el perfil y pide el recordatorio (es lo mismo)
+// El corazón de cada tarjeta: guarda la beca en Favoritos
 const corazones = (function () {
   let guardadas = new Set();
   const pintar = (boton, si) => {
     boton.setAttribute("aria-pressed", String(si));
-    boton.title = si ? "Sacar de mis guardadas" : "Guardar";
+    boton.title = si ? "Sacar de Favoritos" : "Guardar en Favoritos";
     boton.firstChild.className = `fa-${si ? "solid" : "regular"} fa-heart`;
   };
 
@@ -16,7 +16,7 @@ const corazones = (function () {
       document.body.append(cartel);
     }
     cartel.textContent = texto;
-    if (conEnlace) cartel.append(" ", Object.assign(document.createElement("a"), { href: "/profile.html#mis-postulaciones", textContent: "Ver mis guardadas" }));
+    if (conEnlace) cartel.append(" ", Object.assign(document.createElement("a"), { href: "/profile.html#mis-postulaciones", textContent: "Ver mis Favoritos" }));
     cartel.classList.add("se-ve");
     clearTimeout(reloj);
     reloj = setTimeout(() => cartel.classList.remove("se-ve"), 6000);
@@ -25,7 +25,7 @@ const corazones = (function () {
   async function tocar(boton, beca) {
     // Sin cuenta: se guarda sola cuando la crea o entra
     if (!postulaciones.conSesion()) {
-      postulaciones.recordar(beca);
+      postulaciones.recordar(beca, false);
       window.location.href = "/register.html";
       return;
     }
@@ -33,14 +33,14 @@ const corazones = (function () {
     boton.disabled = true;
     pintar(boton, guardar);
     try {
-      await (guardar ? postulaciones.anotar(beca._id) : postulaciones.quitar(beca._id));
+      await (guardar ? postulaciones.anotar(beca._id, false) : postulaciones.quitar(beca._id));
       guardadas[guardar ? "add" : "delete"](beca._id);
-      decir(!guardar ? "La sacaste de tus guardadas." : postulaciones.avisamos(beca) ? "Guardada. Te avisamos antes de que cierre." : "Guardada en tu perfil.", guardar);
+      decir(guardar ? "Guardada en tus Favoritos." : "La sacaste de tus Favoritos.", guardar);
     } catch (error) {
       pintar(boton, !guardar);
       if (error.estado === 401) return (window.location.href = "/login.html");
       decir(
-        error.codigo === "maximo" ? "Ya tenés 40 becas guardadas. Sacá alguna para sumar esta."
+        error.codigo === "maximo" ? "Ya tenés 40 becas en Favoritos. Sacá alguna para sumar esta."
         : error.codigo === "cerrada" ? "Esta beca ya cerró."
         : "No pudimos hacerlo. Probá de nuevo en un minuto.",
         error.codigo === "maximo"
@@ -55,7 +55,7 @@ const corazones = (function () {
     boton.type = "button";
     boton.className = "corazon";
     boton.dataset.beca = beca._id;
-    boton.setAttribute("aria-label", `Guardar ${beca.nombreBeca}`);
+    boton.setAttribute("aria-label", `Guardar en Favoritos: ${beca.nombreBeca}`);
     boton.append(document.createElement("i"));
     boton.firstChild.setAttribute("aria-hidden", "true");
     pintar(boton, guardadas.has(beca._id));

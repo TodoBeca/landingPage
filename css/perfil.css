@@ -179,3 +179,5 @@
 .mis-postulaciones .estado.falta { background: #fdf3dc; color: #7a5608; }
 .mis-postulaciones > a { display: inline-block; margin-top: 10px; color: #1d8577; font-size: 15px; font-weight: 700; text-decoration: underline; }
 @media (max-width: 575px) { .mis-postulaciones { padding: 20px 18px; } .mis-postulaciones .fila { flex-wrap: wrap; gap: 6px 14px; } .mis-postulaciones .fila > div { flex: 1 1 100%; } }
+.mis-postulaciones .campana i { margin-right: 6px; }
+.mis-postulaciones .campana[aria-pressed="true"] { color: #17694a; }

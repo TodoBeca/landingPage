@@ -1,64 +1,66 @@
-// El botón "Mandame un recordatorio" de la página de cada beca
+// "Guardar en Favoritos" y "Mandame un recordatorio", en la página de cada beca
 async function mostrarPostular(beca, cumple) {
-  const caja = document.getElementById("postular");
-  const [titulo, texto, boton, listas] = ["postular-titulo", "postular-texto", "postular-boton", "postular-lista"].map((id) => document.getElementById(id));
+  const $ = (id) => document.getElementById(`postular${id}`);
+  const [caja, titulo, texto, favorita, recordar] = ["", "-titulo", "-texto", "-favorita", "-recordar"].map($);
   if (!sigueAbierta(beca)) return;
   const cierre = (beca.fechaFinAplicacion || "").slice(0, 10);
   const faltan = cierre ? postulaciones.dias(cierre) : null;
+  const hayAvisos = postulaciones.avisamos(beca);
+  let estado = null; // null: sin guardar · { avisar }: guardada, con o sin recordatorio
 
   // Solo se prometen los avisos que todavía pueden llegar
-  function cuando(anotada) {
-    if (faltan === null) return "No tiene fecha de cierre fija. La guardamos en tu perfil para que no la pierdas.";
+  function avisos() {
     const quedan = [[30, "un mes"], [14, "dos semanas"], [3, "tres días"]].filter(([d]) => faltan > d).map(([, t]) => t);
-    if (!quedan.length) return `${postulaciones.enPalabras(faltan)}. Revisá que no te falte ningún papel.`;
     const cuantos = ["un recordatorio", "dos recordatorios", "tres recordatorios"][quedan.length - 1];
-    return `${anotada ? "Te vamos a mandar" : "Hacé clic y te mandamos"} ${cuantos} por correo: ${new Intl.ListFormat("es").format(quedan)} antes de que cierre.`;
+    return `${cuantos} por correo: ${new Intl.ListFormat("es").format(quedan)} antes de que cierre.`;
+  }
+  function explicar() {
+    if (faltan === null) return "No tiene fecha de cierre fija. Guardala para no perderla de vista.";
+    if (!hayAvisos) return `${postulaciones.enPalabras(faltan)}. Revisá que no te falte ningún papel.`;
+    if (estado?.avisar) return `Te vamos a mandar ${avisos()}`;
+    return `${estado ? "Si querés, también" : "Guardala en Favoritos o pedí el recordatorio:"} te mandamos ${avisos()}`;
   }
 
-  boton.textContent = postulaciones.avisamos(beca) ? "Mandame un recordatorio" : "Guardar esta beca";
-
-  function pintar(anotada) {
-    caja.classList.toggle("postular-si", anotada);
-    titulo.textContent = anotada ? "¡Listo! La guardamos en tu perfil" : cumple === "no" ? "Guardala para más adelante" : "¿Te interesa presentarte a esta?";
-    texto.textContent = cuando(anotada);
-    boton.hidden = anotada;
-    listas.hidden = !anotada;
+  function marcar(boton, si, icono, textos) {
+    boton.setAttribute("aria-pressed", String(si));
+    boton.querySelector("i").className = `fa-${si ? "solid" : "regular"} ${icono}`;
+    boton.querySelector("span").textContent = textos[si ? 1 : 0];
+  }
+  function pintar() {
+    titulo.textContent = estado?.avisar && hayAvisos ? "¡Listo! Te la vamos a recordar" : estado ? "¡Listo! Está en tus Favoritos" : cumple === "no" ? "Guardala para más adelante" : "¿Te interesa presentarte a esta?";
+    texto.textContent = explicar();
+    marcar(favorita, !!estado, "fa-heart", ["Guardar en Favoritos", "En Favoritos"]);
+    marcar(recordar, !!estado?.avisar, "fa-bell", ["Mandame un recordatorio", "Recordatorio activado"]);
+    recordar.hidden = !hayAvisos;
+    $("-ver").hidden = !estado;
     caja.hidden = false;
   }
-  const fallo = (error) => {
-    if (error.estado === 401) return (window.location.href = "/login.html");
-    texto.textContent = error.codigo === "maximo" ? "Ya tenés 40 becas guardadas. Sacá alguna para sumar esta." : "No pudimos guardarlo. Probá de nuevo en un minuto.";
-  };
 
-  boton.onclick = async () => {
+  async function cambiar(accion, avisar) {
     if (!postulaciones.conSesion()) {
-      postulaciones.recordar(beca);
+      postulaciones.recordar(beca, avisar);
       window.location.href = "/register.html";
       return;
     }
-    boton.disabled = true;
+    favorita.disabled = recordar.disabled = true;
     try {
-      await postulaciones.anotar(beca._id);
-      pintar(true);
-      document.getElementById("postular-ver").focus({ preventScroll: true });
+      const guardada = await accion();
+      estado = guardada.beca ? { avisar: guardada.avisar } : null;
+      pintar();
     } catch (error) {
-      fallo(error);
+      if (error.estado === 401) return (window.location.href = "/login.html");
+      texto.textContent = error.codigo === "maximo" ? "Ya tenés 40 becas en Favoritos. Sacá alguna para sumar esta." : "No pudimos hacerlo. Probá de nuevo en un minuto.";
+    } finally {
+      favorita.disabled = recordar.disabled = false;
     }
-    boton.disabled = false;
-  };
-  document.getElementById("postular-quitar").onclick = async () => {
-    try {
-      await postulaciones.quitar(beca._id);
-      pintar(false);
-    } catch (error) {
-      fallo(error);
-    }
-  };
+  }
+  // Sacarla de Favoritos también corta los recordatorios; cortar el recordatorio la deja guardada
+  favorita.onclick = () => cambiar(() => (estado ? postulaciones.quitar(beca._id) : postulaciones.anotar(beca._id, false)), false);
+  recordar.onclick = () => cambiar(() => postulaciones.anotar(beca._id, !estado?.avisar), true);
 
-  let anotada = false;
   if (postulaciones.conSesion()) {
     await postulaciones.cumplirPendiente();
-    anotada = await postulaciones.traer().then((l) => l.some((p) => p.beca === beca._id), () => false);
+    estado = await postulaciones.traer().then((l) => l.find((p) => p.beca === beca._id) || null, () => null);
   }
-  pintar(anotada);
+  pintar();
 }

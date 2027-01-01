@@ -1,4 +1,4 @@
-// "Mis becas guardadas" en el perfil: las del corazón y las que pidió que le recordemos
+// "Mis Favoritos" en el perfil: las becas guardadas y, en cada una, si pidió el recordatorio
 (async function () {
   const zona = document.getElementById("mis-postulaciones");
   if (!postulaciones.conSesion()) return;
@@ -14,8 +14,8 @@
     zona.querySelector("p").textContent = fallo
       ? "No pudimos cargarlas. Probá de nuevo en un minuto."
       : mias.length
-      ? "Por fecha de cierre. Te avisamos antes de que cierren."
-      : "Todavía no guardaste ninguna. Tocá el corazón en las que te interesen y te avisamos antes de que cierren.";
+      ? "Por fecha de cierre. Activá el recordatorio en las que quieras y te escribimos antes de que cierren."
+      : "Todavía no guardaste ninguna. Tocá el corazón en las que te interesen.";
     const enlace = zona.querySelector(":scope > a");
     enlace.href = mias.length ? "/asesoramiento.html" : "/index.html#site-section";
     enlace.textContent = mias.length ? "¿Vemos juntos cómo venís?" : "Buscar becas";
@@ -31,6 +31,22 @@
         datos.append(nombre, !p.cierre ? "Sin fecha de cierre fija" : n < 0 ? `Cerró el ${fecha(p.cierre)}` : `Cierra el ${fecha(p.cierre)}`);
         fila.append(datos);
         if (n !== null && n >= 0) fila.append(crear("em", { className: `estado${n <= 14 ? " falta" : ""}`, textContent: postulaciones.enPalabras(n) }));
+        if (postulaciones.avisamos({ fechaFinAplicacion: p.cierre })) {
+          const campana = crear("button", { type: "button", className: "enlace campana", innerHTML: `<i class="fa-${p.avisar ? "solid" : "regular"} fa-bell" aria-hidden="true"></i>${p.avisar ? "Recordatorio activado" : "Recordármela"}` });
+          campana.setAttribute("aria-pressed", String(p.avisar));
+          campana.setAttribute("aria-label", `Recordatorio de ${p.nombre}`);
+          campana.onclick = async () => {
+            campana.disabled = true;
+            try {
+              p.avisar = (await postulaciones.anotar(p.beca, !p.avisar)).avisar;
+              mostrar();
+            } catch {
+              campana.disabled = false;
+              sesionPerfil.avisar("No pudimos cambiarlo. Probá de nuevo.", true);
+            }
+          };
+          fila.append(campana);
+        }
         const quitar = crear("button", { type: "button", className: "enlace", textContent: "Quitar" });
         quitar.setAttribute("aria-label", `Quitar ${p.nombre}`);
         quitar.onclick = async () => {

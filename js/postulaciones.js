@@ -1,4 +1,4 @@
-// "Mandame un recordatorio": la persona se decide por una beca y le avisamos antes de que cierre.
+// Favoritos: las becas que guarda cada persona. Si además pide el recordatorio, le escribimos antes del cierre.
 const postulaciones = (function () {
   const PENDIENTE = "quieroPresentarme"; // la eligió sin haber iniciado sesión
   const DIA = 864e5;
@@ -14,9 +14,11 @@ const postulaciones = (function () {
     return datos;
   }
 
-  const recordar = (beca) => {
+  const anotar = (id, avisar) => pedir("POST", `${id}?avisar=${avisar ? "si" : "no"}`);
+
+  const recordar = (beca, avisar) => {
     try {
-      localStorage.setItem(PENDIENTE, JSON.stringify({ id: beca._id, url: beca.slug ? `/${beca.slug}` : `/templateBeca.html?id=${beca._id}`, cuando: Date.now() }));
+      localStorage.setItem(PENDIENTE, JSON.stringify({ avisar, id: beca._id, url: beca.slug ? `/${beca.slug}` : `/templateBeca.html?id=${beca._id}`, cuando: Date.now() }));
     } catch {} // sin almacenamiento, la vuelve a tocar después de entrar
   };
   function pendiente() {
@@ -32,7 +34,7 @@ const postulaciones = (function () {
     const p = pendiente();
     if (!p || !token()) return;
     try {
-      await pedir("POST", p.id);
+      await anotar(p.id, p.avisar !== false);
     } catch (error) {
       if (!error.codigo) return; // sin conexión o sesión vencida: queda para la próxima
     }
@@ -44,5 +46,5 @@ const postulaciones = (function () {
   const avisamos = (beca) => !!beca.fechaFinAplicacion && dias(beca.fechaFinAplicacion.slice(0, 10)) > 3;
   const enPalabras = (n) => (n === 0 ? "Cierra hoy" : n === 1 ? "Cierra mañana" : `Faltan ${n} días`);
 
-  return { conSesion: () => !!token(), traer: () => pedir("GET"), anotar: (id) => pedir("POST", id), quitar: (id) => pedir("DELETE", id), recordar, pendiente, cumplirPendiente, dias, avisamos, enPalabras };
+  return { conSesion: () => !!token(), traer: () => pedir("GET"), anotar, quitar: (id) => pedir("DELETE", id), recordar, pendiente, cumplirPendiente, dias, avisamos, enPalabras };
 })();

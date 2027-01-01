@@ -15,11 +15,11 @@
       if (r.ok) {
         $("avisos-icono").className = "fa-solid fa-check cuenta-icono";
         $("avisos-titulo").textContent = "Listo, no te escribimos más";
-        $("avisos-texto").textContent = dePostulaciones ? "Tus becas guardadas siguen en tu perfil. Fijate bien las fechas." : "Si cambiás de idea, lo volvés a activar en tu perfil.";
+        $("avisos-texto").textContent = dePostulaciones ? "Tus Favoritos siguen en tu perfil. Fijate bien las fechas." : "Si cambiás de idea, lo volvés a activar en tu perfil.";
         boton.hidden = true;
       } else if (r.estado === 400) {
         $("avisos-titulo").textContent = "Este enlace no sirve";
-        $("avisos-texto").textContent = dePostulaciones ? "Entrá a tu perfil y quitá las becas de “Mis becas guardadas”." : "Entrá a tu perfil y destildá los avisos en “Qué buscás”.";
+        $("avisos-texto").textContent = dePostulaciones ? "Entrá a tu perfil y quitá las becas de “Mis Favoritos”." : "Entrá a tu perfil y destildá los avisos en “Qué buscás”.";
         boton.hidden = true;
       } else $("avisos-texto").textContent = "No pudimos hacerlo en este momento. Probá de nuevo en un minuto.";
     })
